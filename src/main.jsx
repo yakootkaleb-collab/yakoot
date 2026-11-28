@@ -81,6 +81,7 @@ function App() {
     if (!pr.error) setProducts((pr.data || []).map(normalizeProduct));
     if (!cr.error) setCategories(cr.data || []);
     if (ord && !ord.error) setOrders(ord.data || []);
+    return !pr.error && !cr.error && (!ord || !ord.error);
   };
 
   useEffect(() => {
@@ -105,14 +106,14 @@ function App() {
         if (!cancelled) setIsAdmin(false);
         return;
       }
-      const { data, error } = await sb.from('yakoot_admins').select('user_id').eq('user_id', session.user.id).maybeSingle();
+      const { data, error } = await sb.from('yakoot_admins').select('user_id').eq('user_id', session.user.id).limit(1);
       if (cancelled) return;
       if (error) {
         setIsAdmin(false);
         notify(`خطأ التحقق من الإدارة: ${error.message}`);
         return;
       }
-      setIsAdmin(!!data);
+      setIsAdmin(Array.isArray(data) && data.length > 0);
     };
     checkAdmin();
     return () => { cancelled = true; };
@@ -139,14 +140,17 @@ function App() {
     if (!sb || !files?.length) return [];
     const inserted = [];
     for (const file of files) {
+      if (!file || !file.type || (!file.type.startsWith('image/') && !file.type.startsWith('video/'))) {
+        throw new Error(`نوع الملف غير مدعوم: ${file?.name || 'ملف غير معروف'}`);
+      }
       const type = file.type.startsWith('video/') ? 'video' : 'image';
       const path = `${productId}/${Date.now()}-${crypto.randomUUID()}-${fileSafeName(file.name)}`;
-      const { error: uploadError } = await sb.storage.from(mediaBucket).upload(path, file, { cacheControl: '3600', upsert: false });
+      const { error: uploadError } = await sb.storage.from(mediaBucket).upload(path, file, { cacheControl: '3600', upsert: false, contentType: file.type });
       if (uploadError) throw new Error(`فشل رفع ${file.name}: ${uploadError.message}`);
       const { data: publicData } = sb.storage.from(mediaBucket).getPublicUrl(path);
       const mediaRow = { product_id: productId, media_url: publicData.publicUrl, media_type: type, sort_order: inserted.length };
       const { data, error } = await sb.from('product_media').insert(mediaRow).select().single();
-      if (error) throw new Error(`تم رفع الملف لكن فشل تسجيله بالمنتج: ${error.message}`);
+      if (error) throw new Error(`تم رفع ${file.name} لكن فشل تسجيله بالمنتج: ${error.message}`);
       inserted.push(data);
     }
     return inserted;
@@ -181,7 +185,16 @@ function App() {
         }
         const { error: vError } = await sb.from('product_variants').insert({ product_id: productId, color: draft.colors || 'متعدد', size: draft.sizes || 'متعدد', stock: Number(draft.stock || 0), sku: null });
         if (vError) throw vError;
-        await uploadMedia(productId, mediaFiles);
+        if (mediaFiles.length) {
+          try {
+            await uploadMedia(productId, mediaFiles);
+          } catch (mediaError) {
+            await loadData();
+            setDraft(emptyDraft); setEditing(null); setMediaFiles([]);
+            notify(`تم حفظ المنتج، لكن رفع الملفات لم يكتمل: ${mediaError.message || mediaError}`);
+            return;
+          }
+        }
       } else {
         const product = { ...dbProduct, id: editing || crypto.randomUUID(), category: draft.category, stock: Number(draft.stock || 0), sizes: draft.sizes, colors: draft.colors, image: '', media: [] };
         productId = product.id;
