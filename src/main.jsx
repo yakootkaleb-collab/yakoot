@@ -102,8 +102,37 @@ function App() {
   useEffect(() => {
     if (!sb) localStorage.setItem(localOrdersKey, JSON.stringify(orders));
   }, [orders]);
-  useEffect(() => {
-    if (!sb || !session?.user?.id) { setIsAdmin(false); return; }
+useEffect(() => {
+  let cancelled = false;
+
+  const checkAdmin = async () => {
+    if (!sb || !session?.user?.id) {
+      if (!cancelled) setIsAdmin(false);
+      return;
+    }
+
+    const { count, error } = await sb
+      .from('yakoot_admins')
+      .select('user_id', { count: 'exact', head: true })
+      .eq('user_id', session.user.id);
+
+    if (cancelled) return;
+
+    if (error) {
+      setIsAdmin(false);
+      notify(`خطأ التحقق من الإدارة: ${error.message}`);
+      return;
+    }
+
+    setIsAdmin((count ?? 0) > 0);
+  };
+
+  checkAdmin();
+
+  return () => {
+    cancelled = true;
+  };
+}, [session]); { setIsAdmin(false); return; }
     sb.from('yakoot_admins').select('user_id').eq('user_id', session.user.id).maybeSingle()
       .then(({ data, error }) => { setIsAdmin(!error && !!data); if (error) notify('تعذر التأكد من صلاحيات الإدارة.'); });
   }, [session]);
