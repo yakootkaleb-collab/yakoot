@@ -362,6 +362,9 @@ const grandTotal = total + (shippingFee ?? 0);
   const submitOrder = async e => {
     e.preventDefault();
     if (!cart.length) return;
+    if (shippingFee === null) {
+  return notify('من فضلك اكتب اسم محافظة صحيحة لحساب مصاريف الشحن.');
+}
     if (!form.name.trim() || !form.phone.trim() || !form.governorate.trim() ||
         !form.city.trim() || !form.address.trim()) return notify('من فضلك أكمل بيانات الطلب.');
     setBusy(true);
@@ -551,7 +554,10 @@ const grandTotal = total + (shippingFee ?? 0);
             <div className="stepper"><button onClick={() => changeQty(item.id, -1)}><Minus size={14}/></button>{item.qty}<button onClick={() => changeQty(item.id, 1)}><Plus size={14}/></button></div>
           </div><button className="icon-btn" onClick={() => removeFromCart(item.id)}><Trash2 size={17}/></button>
         </div>)}</div>
-        <div className="total"><span>قيمة المنتجات</span><strong>{money(total)}</strong></div>
+        <div className="total">
+  <span>الشحن</span>
+  <strong>يُحدد بعد إدخال المحافظة</strong>
+</div>
         <div className="total"><span>الشحن</span><strong>{money(shippingFee)}</strong></div>
         <div className="total"><span>الإجمالي</span><strong>{money(grandTotal)}</strong></div>
         <button className="gold wide" onClick={() => setCheckout(true)}>إتمام الطلب</button>
@@ -687,7 +693,19 @@ const grandTotal = total + (shippingFee ?? 0);
 
     {checkout && <div className="modal-back"><form className="checkout" onSubmit={submitOrder}>
       <button type="button" className="close" onClick={() => setCheckout(false)}>×</button>
-      <h2>بيانات الطلب</h2><p>الإجمالي شامل الشحن: <b>{money(grandTotal)}</b></p>
+      <h2>بيانات الطلب</h2>
+<div className="total">
+  <span>قيمة المنتجات</span>
+  <strong>{money(total)}</strong>
+</div>
+<div className="total">
+  <span>مصاريف الشحن</span>
+  <strong>{shippingFee === null ? 'أدخل المحافظة' : money(shippingFee)}</strong>
+</div>
+<div className="total">
+  <span>الإجمالي شامل الشحن</span>
+  <strong>{money(grandTotal)}</strong>
+</div>
       <div className="fields">
         <input placeholder="الاسم بالكامل" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} required/>
         <input placeholder="رقم الهاتف" value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} required/>
