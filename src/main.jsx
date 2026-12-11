@@ -34,7 +34,47 @@ const defaultSettings = {
   shipping_fee: '0',
   payment_methods: 'cash_on_delivery,vodafone_cash,instapay,bank_transfer'
 };
+const getShippingFee = governorate => {
+  const name = String(governorate || '')
+    .trim()
+    .replace(/^محافظة\s*/u, '')
+    .replace(/[أإآ]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/\s+/g, '');
 
+  if (!name) return null;
+
+  if (name === 'القاهره') return 65;
+
+  if (name === 'الجيزه') return 75;
+
+  const shipping130 = [
+    'جنوبسيناء', 'شرمالشيخ', 'البحرالاحمر',
+    'الغردقه', 'الوادىالجديد', 'الواديالجديد',
+    'مطروح', 'مرسىمطروح', 'شمالسيناء'
+  ];
+
+  if (shipping130.includes(name)) return 130;
+
+  const shipping90 = [
+    'السويس', 'بورسعيد',
+    'الفيوم', 'بنىسويف', 'بني سويف',
+    'المنيا', 'اسيوط', 'سوهاج',
+    'قنا', 'الاقصر', 'اسوان'
+  ];
+
+  if (shipping90.includes(name)) return 90;
+
+  const shipping75 = [
+    'الاسكندريه', 'البحيره', 'كفرالشيخ',
+    'الغربيه', 'المنوفيه', 'الدقهليه',
+    'دمياط', 'الشرقيه', 'القليوبيه'
+  ];
+
+  if (shipping75.includes(name)) return 75;
+
+  return null;
+};
 function App() {
   const [products, setProducts] = useState([]);
   const [orders, setOrders] = useState([]);
@@ -175,8 +215,8 @@ function App() {
     (category === 'الكل' || p.category === category) &&
     `${p.name} ${p.category} ${p.description || ''}`.toLowerCase().includes(search.toLowerCase()));
   const total = cart.reduce((sum, item) => sum + Number(item.price || 0) * item.qty, 0);
-  const shippingFee = Number(settings.shipping_fee || 0);
-  const grandTotal = total + shippingFee;
+  const shippingFee = getShippingFee(form.governorate);
+const grandTotal = total + (shippingFee ?? 0);
   const addToCart = p => setCart(current => {
     const found = current.find(item => item.id === p.id);
     return found
