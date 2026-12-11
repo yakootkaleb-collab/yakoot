@@ -118,23 +118,32 @@ function App() {
   const notify = msg => setNotice(msg);
 
   const normalizeProduct = p => {
-    const variants = p.product_variants || [];
-    const media = (p.product_media || []).slice()
-      .sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0));
-    const sizeChart = p.size_chart || {};
-    return {
-      ...p,
-      category: p.categories?.name || p.category || 'منتجات',
-      stock: variants.reduce((sum, v) => sum + Number(v.stock || 0), 0),
-      sizes: Array.isArray(sizeChart.sizes)
-  ? sizeChart.sizes.join(',')
-  : (sizeChart.sizes || p.sizes || ''),
-      colors: sizeChart.colors || p.colors || '',
-      image: media[0]?.media_url || p.media_urls?.[0] || p.image || '',
-      media,
-      oldPrice: p.old_price || p.oldPrice || 0
-    };
+  const variants = p.product_variants || [];
+
+  const media = (p.product_media || []).slice()
+    .sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0));
+
+  const sizeChart = p.size_chart || {};
+
+  const variantSizes = variants
+    .map(v => v.size)
+    .filter(size => size && size !== 'متعدد');
+
+  const sizes = Array.isArray(sizeChart.sizes)
+    ? sizeChart.sizes.join(',')
+    : (sizeChart.sizes || p.sizes || variantSizes.join(','));
+
+  return {
+    ...p,
+    category: p.categories?.name || p.category || 'منتجات',
+    stock: variants.reduce((sum, v) => sum + Number(v.stock || 0), 0),
+    sizes,
+    colors: sizeChart.colors || p.colors || '',
+    image: media[0]?.media_url || p.media_urls?.[0] || p.image || '',
+    media,
+    oldPrice: p.old_price || p.oldPrice || 0
   };
+};
 
   const loadSettings = async () => {
     if (!sb) {
