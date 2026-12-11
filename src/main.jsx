@@ -21,6 +21,11 @@ const slugify = value => String(value || '').trim().toLowerCase()
 const localRead = (key, fallback) => {
   try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
 };
+const getProductSizes = p =>
+  String(p.sizes || '')
+    .split(/[,،]/)
+    .map(s => s.trim())
+    .filter(Boolean);
 const fileSafeName = name => String(name || 'file').replace(/[^\p{L}\p{N}._-]+/gu, '-');
 const defaultSettings = {
   store_name: 'YAKOOT STORE',
@@ -80,6 +85,7 @@ function App() {
   const [orders, setOrders] = useState([]);
   const [categories, setCategories] = useState([]);
   const [cart, setCart] = useState([]);
+  const [selectedSizes, setSelectedSizes] = useState({});
   const [favorites, setFavorites] = useState([]);
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('الكل');
@@ -224,10 +230,59 @@ const grandTotal = total + (shippingFee ?? 0);
         ? { ...item, qty: Math.min(item.qty + 1, Math.max(Number(p.stock || 0), 1)) } : item)
       : [...current, { ...p, qty: 1 }];
   });
-  const removeFromCart = id => setCart(current => current.filter(item => item.id !== id));
-  const changeQty = (id, amount) => setCart(current => current.map(item =>
-    item.id === id ? { ...item, qty: Math.max(1, Math.min(item.qty + amount, Number(item.stock || item.qty + amount))) } : item
+  const addToCart = (p, size) => {
+  if (!size) return notify('من فضلك اختر المقاس أولًا.');
+
+  const productQty = cart
+    .filter(item => item.id === p.id)
+    .reduce((sum, item) => sum + item.qty, 0);
+
+  const stock = Number(p.stock || 0);
+
+  if (productQty >= stock) {
+    return notify('الكمية المطلوبة غير متاحة في المخزون.');
+  }
+
+  const cartKey = `${p.id}::${size}`;
+
+  setCart(current => {
+    const found = current.find(item => item.cartKey === cartKey);
+
+    return found
+      ? current.map(item =>
+          item.cartKey === cartKey
+            ? { ...item, qty: item.qty + 1 }
+            : item
+        )
+      : [...current, { ...p, size, cartKey, qty: 1 }];
+  });
+
+  notify(`تمت إضافة ${p.name} - مقاس ${size} للسلة.`);
+};
+
+const removeFromCart = cartKey =>
+  setCart(current => current.filter(item => item.cartKey !== cartKey));
+
+const changeQty = (cartKey, amount) => {
+  const item = cart.find(x => x.cartKey === cartKey);
+  if (!item) return;
+
+  if (amount > 0) {
+    const productQty = cart
+      .filter(x => x.id === item.id)
+      .reduce((sum, x) => sum + x.qty, 0);
+
+    if (productQty >= Number(item.stock || 0)) {
+      return notify('وصلت للكمية المتاحة من المنتج.');
+    }
+  }
+
+  setCart(current => current.map(x =>
+    x.cartKey === cartKey
+      ? { ...x, qty: Math.max(1, x.qty + amount) }
+      : x
   ));
+};
 
   const getCategoryId = async name => {
     const existing = categories.find(c => c.name === name);
@@ -374,7 +429,7 @@ const grandTotal = total + (shippingFee ?? 0);
       const orderNumber = `YK-${Date.now().toString().slice(-8)}`;
       const orderItems = cart.map(item => ({
         order_id: orderId, product_id: item.id, product_name: item.name,
-        color: '', size: '', quantity: item.qty, unit_price: Number(item.price),
+        color: '', size: item.size || 'مقاس موحد', quantity: item.qty, unit_price: Number(item.price),
         line_total: Number(item.price) * item.qty
       }));
       if (sb) {
@@ -538,8 +593,44 @@ const grandTotal = total + (shippingFee ?? 0);
           </div>
           <div className="product-info"><small>{p.category}</small><h3>{p.name}</h3>
             <div className="price">{money(p.price)}{Number(p.oldPrice || p.old_price) > Number(p.price) && <del>{money(p.oldPrice || p.old_price)}</del>}</div>
-            <div className="meta">{p.sizes && <span>المقاسات: {p.sizes}</span>}<span>متاح: {p.stock ?? '—'}</span></div>
-            <button className="add" disabled={!Number(p.stock)} onClick={() => addToCart(p)}>{Number(p.stock) ? 'أضف للسلة' : 'نفد المخزون'} <Plus size={16}/></button>
+            <div className="meta">
+  {p.sizes && <span>المقاسات: {p.sizes}</span>}
+  <span>متاح: {p.stock ?? '—'}</span>
+</div>
+
+{getProductSizes(p).length > 0 && (
+  <select
+    className="size-select"
+    value={selectedSizes[p.id] || ''}
+    onChange={e =>
+      setSelectedSizes(prev => ({
+        ...prev,
+        [p.id]: e.target.value
+      }))
+    }
+  >
+    <option value="">اختر المقاس</option>
+    {getProductSizes(p).map(size => (
+      <option key={size} value={size}>{size}</option>
+    ))}
+  </select>
+)}
+
+<button
+  className="add"
+  disabled={!Number(p.stock)}
+  onClick={() =>
+    addToCart(
+      p,
+      getProductSizes(p).length
+        ? selectedSizes[p.id]
+        : 'مقاس موحد'
+    )
+  }
+>
+  {Number(p.stock) ? 'أضف للسلة' : 'نفد المخزون'}
+  <Plus size={16}/>
+</button>
           </div>
         </article>)}</div>
         {filtered.length === 0 && <p className="empty">لا توجد منتجات مطابقة</p>}
@@ -548,11 +639,18 @@ const grandTotal = total + (shippingFee ?? 0);
 
     {page === 'cart' && <main className="panel"><h2>سلة التسوق</h2>
       {!cart.length ? <p className="empty">السلة فارغة حاليًا.</p> : <>
-        <div className="cart-list">{cart.map(item => <div className="cart-row" key={item.id}>
+        <div className="cart-list">{cart.map(item => <div className="cart-row" key={item.cartKey}>
           <div className="mini-img">{(item.image || item.image_url) ? <img src={item.image || item.image_url} alt={item.name}/> : <span>Y</span>}</div>
           <div className="grow"><b>{item.name}</b><small>{money(item.price)}</small>
-            <div className="stepper"><button onClick={() => changeQty(item.id, -1)}><Minus size={14}/></button>{item.qty}<button onClick={() => changeQty(item.id, 1)}><Plus size={14}/></button></div>
-          </div><button className="icon-btn" onClick={() => removeFromCart(item.id)}><Trash2 size={17}/></button>
+            <div className="stepper">
+  <button onClick={() => changeQty(item.cartKey, -1)}><Minus size={14}/></button>
+  {item.qty}
+  <button onClick={() => changeQty(item.cartKey, 1)}><Plus size={14}/></button>
+</div>
+</div>
+<button className="icon-btn" onClick={() => removeFromCart(item.cartKey)}>
+  <Trash2 size={17}/>
+</button>
         </div>)}</div>
         <div className="total">
   <span>الشحن</span>
@@ -614,7 +712,10 @@ const grandTotal = total + (shippingFee ?? 0);
           <div className="admin-products"><h3>المنتجات ({products.length})</h3>
             {products.map(p => <div className="admin-product" key={p.id}>
               <div className="mini-img">{mainMedia(p) ? <img src={mainMedia(p)} alt={p.name}/> : <span>Y</span>}</div>
-              <div className="grow"><b>{p.name}</b><small>{money(p.price)} · المخزون {p.stock || 0} · ملفات {p.media?.length || 0}</small>
+              <div className="grow">
+  <b>{item.name}</b>
+  <small>المقاس: {item.size}</small>
+  <small>{money(item.price)}</small>
                 {p.media?.length > 0 && <div className="media-thumb-row">{p.media.map(m => <div className="media-thumb" key={m.id}>
                   {m.media_type === 'video' ? <Video size={16}/> : <img src={m.media_url} alt=""/>}
                   <button title="حذف الملف" onClick={() => deleteMedia(m)}><X size={13}/></button>
