@@ -126,7 +126,9 @@ function App() {
       ...p,
       category: p.categories?.name || p.category || 'منتجات',
       stock: variants.reduce((sum, v) => sum + Number(v.stock || 0), 0),
-      sizes: sizeChart.sizes || p.sizes || '',
+      sizes: Array.isArray(sizeChart.sizes)
+  ? sizeChart.sizes.join(',')
+  : (sizeChart.sizes || p.sizes || ''),
       colors: sizeChart.colors || p.colors || '',
       image: media[0]?.media_url || p.media_urls?.[0] || p.image || '',
       media,
