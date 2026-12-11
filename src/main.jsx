@@ -11,7 +11,7 @@ import './style.css';
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 const sb = supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabaseKey) : null;
-const mediaBucket = 'yakoot-media';
+const mediaBucket = 'yakoot-products';
 const localProductsKey = 'yakoot_products_local_v2';
 const localOrdersKey = 'yakoot_orders_local_v2';
 const localSettingsKey = 'yakoot_store_settings_v1';
