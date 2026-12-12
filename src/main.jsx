@@ -239,7 +239,6 @@ function App() {
   const total = cart.reduce((sum, item) => sum + Number(item.price || 0) * item.qty, 0);
   const shippingFee = getShippingFee(form.governorate);
 const grandTotal = total + (shippingFee ?? 0);
-  const addToCart = p => setCart(current => {
     const found = current.find(item => item.id === p.id);
     return found
       ? current.map(item => item.id === p.id
@@ -729,8 +728,8 @@ const changeQty = (cartKey, amount) => {
             {products.map(p => <div className="admin-product" key={p.id}>
               <div className="mini-img">{mainMedia(p) ? <img src={mainMedia(p)} alt={p.name}/> : <span>Y</span>}</div>
               <div className="grow">
-  <b>{item.name}</b>
-  <small>المقاس: {item.size}</small>
+  <b>{p.name}</b>
+<small>المقاسات: {p.sizes || 'غير محدد'}</small>
   <small>{money(item.price)}</small>
                 {p.media?.length > 0 && <div className="media-thumb-row">{p.media.map(m => <div className="media-thumb" key={m.id}>
                   {m.media_type === 'video' ? <Video size={16}/> : <img src={m.media_url} alt=""/>}
