@@ -23,7 +23,7 @@ const localRead = (key, fallback) => {
 };
 const getProductSizes = p =>
   String(p.sizes || '')
-    .split(/[,،]/)
+    .split(/[/,،]/)
     .map(s => s.trim())
     .filter(Boolean);
 const fileSafeName = name => String(name || 'file').replace(/[^\p{L}\p{N}._-]+/gu, '-');
