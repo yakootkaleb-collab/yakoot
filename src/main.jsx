@@ -21,11 +21,16 @@ const slugify = value => String(value || '').trim().toLowerCase()
 const localRead = (key, fallback) => {
   try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
 };
-const getProductSizes = p =>
-  String(p.sizes || '')
+const getProductSizes = p => {
+  const chart = p.size_chart || {};
+
+  const sizes = chart.sizes || p.sizes || '';
+
+  return String(sizes)
     .split(/[/,،]/)
     .map(s => s.trim())
     .filter(Boolean);
+};
 const fileSafeName = name => String(name || 'file').replace(/[^\p{L}\p{N}._-]+/gu, '-');
 const defaultSettings = {
   store_name: 'YAKOOT STORE',
