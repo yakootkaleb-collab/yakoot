@@ -239,12 +239,35 @@ function App() {
   const total = cart.reduce((sum, item) => sum + Number(item.price || 0) * item.qty, 0);
   const shippingFee = getShippingFee(form.governorate);
 const grandTotal = total + (shippingFee ?? 0);
-    const found = current.find(item => item.id === p.id);
+    const addToCart = (p, size) => {
+  if (!size) return notify('من فضلك اختر المقاس أولًا.');
+
+  const productQty = cart
+    .filter(item => item.id === p.id)
+    .reduce((sum, item) => sum + item.qty, 0);
+
+  const stock = Number(p.stock || 0);
+
+  if (productQty >= stock) {
+    return notify('الكمية المطلوبة غير متاحة في المخزون.');
+  }
+
+  const cartKey = `${p.id}::${size}`;
+
+  setCart(current => {
+    const found = current.find(item => item.cartKey === cartKey);
+
     return found
-      ? current.map(item => item.id === p.id
-        ? { ...item, qty: Math.min(item.qty + 1, Math.max(Number(p.stock || 0), 1)) } : item)
-      : [...current, { ...p, qty: 1 }];
+      ? current.map(item =>
+          item.cartKey === cartKey
+            ? { ...item, qty: item.qty + 1 }
+            : item
+        )
+      : [...current, { ...p, size, cartKey, qty: 1 }];
   });
+
+  notify(`تمت إضافة ${p.name} - مقاس ${size} للسلة.`);
+};
   const addToCart = (p, size) => {
   if (!size) return notify('من فضلك اختر المقاس أولًا.');
 
@@ -730,7 +753,7 @@ const changeQty = (cartKey, amount) => {
               <div className="grow">
   <b>{p.name}</b>
 <small>المقاسات: {p.sizes || 'غير محدد'}</small>
-  <small>{money(item.price)}</small>
+  <small>{money(p.price)}</small>
                 {p.media?.length > 0 && <div className="media-thumb-row">{p.media.map(m => <div className="media-thumb" key={m.id}>
                   {m.media_type === 'video' ? <Video size={16}/> : <img src={m.media_url} alt=""/>}
                   <button title="حذف الملف" onClick={() => deleteMedia(m)}><X size={13}/></button>
