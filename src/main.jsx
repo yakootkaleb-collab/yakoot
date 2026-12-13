@@ -298,7 +298,7 @@ const changeQty = (cartKey, amount) => {
     if (existing) return existing.id;
     if (!sb) return null;
     const { data, error } = await sb.from('categories')
-      .insert({ name, slug: slugify(name), is_active: true }).select('id').single();
+      .insert({ name, slug: `${slugify(draft.name)}-${Date.now()}`, is_active: true }).select('id').single();
     if (error) throw error;
     return data.id;
   };
