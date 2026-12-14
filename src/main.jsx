@@ -255,20 +255,19 @@ function App() {
   const total = cart.reduce((sum, item) => sum + Number(item.price || 0) * item.qty, 0);
   const shippingFee = getShippingFee(form.governorate);
 const grandTotal = total + (shippingFee ?? 0);
-  const addToCart = (p, size) => {
+  const addToCart = (p, size, color) => {
   if (!size) return notify('من فضلك اختر المقاس أولًا.');
+  if (!color) return notify('من فضلك اختر اللون أولًا.');
 
   const productQty = cart
     .filter(item => item.id === p.id)
     .reduce((sum, item) => sum + item.qty, 0);
 
-  const stock = Number(p.stock || 0);
-
-  if (productQty >= stock) {
+  if (productQty >= Number(p.stock || 0)) {
     return notify('الكمية المطلوبة غير متاحة في المخزون.');
   }
 
-  const cartKey = `${p.id}::${size}`;
+  const cartKey = `${p.id}::${color}::${size}`;
 
   setCart(current => {
     const found = current.find(item => item.cartKey === cartKey);
@@ -279,8 +278,17 @@ const grandTotal = total + (shippingFee ?? 0);
             ? { ...item, qty: item.qty + 1 }
             : item
         )
-      : [...current, { ...p, size, cartKey, qty: 1 }];
+      : [...current, {
+          ...p,
+          size,
+          color,
+          cartKey,
+          qty: 1
+        }];
   });
+
+  notify(`تمت إضافة ${p.name} - ${color} - ${size} للسلة.`);
+};
 
   notify(`تمت إضافة ${p.name} - مقاس ${size} للسلة.`);
 };
