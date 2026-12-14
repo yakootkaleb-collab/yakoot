@@ -107,6 +107,7 @@ function App() {
   const [categories, setCategories] = useState([]);
   const [cart, setCart] = useState([]);
   const [selectedSizes, setSelectedSizes] = useState({});
+  const [selectedImages, setSelectedImages] = useState({});
   const [favorites, setFavorites] = useState([]);
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('الكل');
