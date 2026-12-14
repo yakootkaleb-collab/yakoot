@@ -623,6 +623,25 @@ const changeQty = (cartKey, amount) => {
         <div className="chips">{categoriesForView.map(c => <button key={c} className={category === c ? 'selected' : ''} onClick={() => setCategory(c)}>{c}</button>)}</div>
         <div className="products">{filtered.map(p => <article className="product" key={p.id}>
           <div className="product-img">{mainMedia(p) ? <img src={mainMedia(p)} alt={p.name}/> : <div className="image-placeholder"><span>YAKOOT</span><Package size={40}/></div>}
+            {getProductImages(p).length > 1 && (
+  <div className="media-thumb-row">
+    {getProductImages(p).map((url, index) => (
+      <button
+        type="button"
+        className="media-thumb"
+        key={`${p.id}-${index}`}
+        onClick={() =>
+          setSelectedImages(prev => ({
+            ...prev,
+            [p.id]: url
+          }))
+        }
+      >
+        <img src={url} alt={`${p.name} - صورة ${index + 1}`} />
+      </button>
+    ))}
+  </div>
+)}
             <button className="heart" onClick={() => setFavorites(f => f.includes(p.id) ? f.filter(x => x !== p.id) : [...f, p.id])}><Heart size={17} fill={favorites.includes(p.id) ? 'currentColor' : 'none'}/></button>
           </div>
           <div className="product-info"><small>{p.category}</small><h3>{p.name}</h3>
