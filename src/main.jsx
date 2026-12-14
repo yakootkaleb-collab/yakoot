@@ -594,7 +594,8 @@ const changeQty = (cartKey, amount) => {
     } else setOrders(prev => prev.map(order => order.id === id ? { ...order, order_status: status } : order));
   };
   const adminOpen = () => { setPage('admin'); setAdminTab('products'); };
-  const mainMedia = p => p.media?.[0]?.media_url || p.image || '';
+  const mainMedia = p =>
+  selectedImages[p.id] || getProductImages(p)[0] || '';
   const enabledPayments = String(settings.payment_methods ?? defaultSettings.payment_methods).split(',').filter(Boolean);
   const draftEnabledPayments = String(draftSettings.payment_methods ?? defaultSettings.payment_methods).split(',').filter(Boolean);
 
