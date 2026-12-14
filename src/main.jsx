@@ -289,10 +289,6 @@ const grandTotal = total + (shippingFee ?? 0);
 
   notify(`تمت إضافة ${p.name} - ${color} - ${size} للسلة.`);
 };
-
-  notify(`تمت إضافة ${p.name} - مقاس ${size} للسلة.`);
-};
-
 const removeFromCart = cartKey =>
   setCart(current => current.filter(item => item.cartKey !== cartKey));
 
