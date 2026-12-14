@@ -666,7 +666,23 @@ const changeQty = (cartKey, amount) => {
     ))}
   </select>
 )}
-
+{getProductColors(p).length > 0 && (
+  <select
+    className="size-select"
+    value={selectedColors[p.id] || ''}
+    onChange={e =>
+      setSelectedColors(prev => ({
+        ...prev,
+        [p.id]: e.target.value
+      }))
+    }
+  >
+    <option value="">اختر اللون</option>
+    {getProductColors(p).map(color => (
+      <option key={color} value={color}>{color}</option>
+    ))}
+  </select>
+)}
 <button
   className="add"
   disabled={!Number(p.stock)}
