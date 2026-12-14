@@ -31,6 +31,22 @@ const getProductSizes = p => {
     .map(s => s.trim())
     .filter(Boolean);
 };
+const getProductColors = p =>
+  [...new Set(
+    String(p.colors || '')
+      .split(/[,،/]/)
+      .map(c => c.trim())
+      .filter(c => c && c !== 'متعدد')
+  )];
+
+const getProductImages = p => {
+  const images = (p.media || [])
+    .filter(m => m.media_type !== 'video')
+    .map(m => m.media_url)
+    .filter(Boolean);
+
+  return images.length ? images : (p.image ? [p.image] : []);
+};
 const fileSafeName = name => String(name || 'file').replace(/[^\p{L}\p{N}._-]+/gu, '-');
 const defaultSettings = {
   store_name: 'YAKOOT STORE',
