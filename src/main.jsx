@@ -1128,22 +1128,18 @@ createRoot(document.getElementById('root')).render(<App />);
 }
 
 .delete-order-btn {
-  display: flex;
+  display: flex !important;
+  visibility: visible !important;
   align-items: center;
   justify-content: center;
   gap: 8px;
   width: 100%;
-  padding: 13px;
-  border: 1px solid #c62828;
-  border-radius: 10px;
+  padding: 14px;
   background: #fff;
   color: #c62828;
+  border: 1px solid #c62828;
+  border-radius: 10px;
   font-size: 16px;
   font-weight: bold;
   cursor: pointer;
-}
-
-.delete-order-btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
 }
