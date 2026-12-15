@@ -691,7 +691,10 @@ const changeQty = (cartKey, amount) => {
       p,
       getProductSizes(p).length
         ? selectedSizes[p.id]
-        : 'مقاس موحد'
+        : 'مقاس موحد',
+      getProductColors(p).length
+        ? selectedColors[p.id]
+        : 'متعدد'
     )
   }
 >
