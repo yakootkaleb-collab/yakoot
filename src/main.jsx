@@ -1146,3 +1146,36 @@ const deleteOrder = async id => {
 }
 
 createRoot(document.getElementById('root')).render(<App />);
+      
+.order-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.order-actions select {
+  width: 100%;
+}
+
+.delete-order-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #c62828;
+  border-radius: 10px;
+  background: #fff;
+  color: #c62828;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.delete-order-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
