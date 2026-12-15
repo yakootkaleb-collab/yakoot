@@ -614,7 +614,75 @@ const trackOrder = async () => {
     if (sb) await sb.auth.signOut();
     setSession(null); setIsAdmin(false); setPage('store');
   };
-  const updateOrder = async (id, status) => {
+  
+const updateOrder = async (id, status) => {
+  if (sb) {
+    if (!isAdmin) return notify('غير مسموح.');
+
+    const { error } = await sb
+      .from('orders')
+      .update({ order_status: status })
+      .eq('id', id);
+
+    if (error) return notify(error.message);
+
+    await loadData();
+    notify('تم تحديث حالة الطلب.');
+  } else {
+    setOrders(prev =>
+      prev.map(order =>
+        order.id === id
+          ? { ...order, order_status: status }
+          : order
+      )
+    );
+
+    notify('تم تحديث حالة الطلب.');
+  }
+};
+
+const deleteOrder = async id => {
+  if (!isAdmin && sb) {
+    return notify('غير مسموح بحذف الطلبات.');
+  }
+
+  if (!confirm('هل أنت متأكد من حذف هذا الطلب نهائيًا؟')) {
+    return;
+  }
+
+  setBusy(true);
+
+  try {
+    if (sb) {
+      // حذف تفاصيل الطلب أولًا
+      const { error: itemsError } = await sb
+        .from('order_items')
+        .delete()
+        .eq('order_id', id);
+
+      if (itemsError) throw itemsError;
+
+      // حذف الطلب
+      const { error: orderError } = await sb
+        .from('orders')
+        .delete()
+        .eq('id', id);
+
+      if (orderError) throw orderError;
+
+      await loadData();
+    } else {
+      setOrders(prev => prev.filter(order => order.id !== id));
+    }
+
+    notify('تم حذف الطلب بنجاح.');
+  } catch (err) {
+    notify(`تعذر حذف الطلب: ${err.message || err}`);
+  } finally {
+    setBusy(false);
+  }
+};
+
     const trackOrder = async e => {
   e.preventDefault();
 
