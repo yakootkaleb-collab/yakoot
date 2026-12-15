@@ -774,61 +774,6 @@ const trackOrder = async () => {
         {filtered.length === 0 && <p className="empty">لا توجد منتجات مطابقة</p>}
       </section>
     </>}
-{page === 'tracking' && (
-  <main className="panel">
-    <h2>متابعة الطلب</h2>
-    <p>اكتب رقم الطلب ورقم الهاتف المسجل عند الشراء.</p>
-
-    <form onSubmit={e => {
-      e.preventDefault();
-      trackOrder();
-    }}>
-      <div className="fields">
-        <input
-          placeholder="رقم الطلب مثال YK-12345678"
-          value={trackingNumber}
-          onChange={e => setTrackingNumber(e.target.value)}
-          required
-        />
-
-        <input
-          type="tel"
-          placeholder="رقم الهاتف"
-          value={trackingPhone}
-          onChange={e => setTrackingPhone(e.target.value)}
-          required
-        />
-      </div>
-
-      <button className="gold wide" disabled={trackingBusy}>
-        {trackingBusy ? 'جارٍ البحث...' : 'ابحث عن طلبي'}
-      </button>
-    </form>
-
-    {trackingResult && (
-      <div className="order">
-        <h3>تفاصيل طلبك</h3>
-        <p>رقم الطلب: <b>{trackingResult.order_number}</b></p>
-        <p>
-          حالة الطلب: <b>
-            {{
-              new: 'طلب جديد',
-              processing: 'قيد التجهيز',
-              shipped: 'تم الشحن',
-              delivered: 'تم التسليم',
-              cancelled: 'ملغي'
-            }[trackingResult.order_status] || trackingResult.order_status}
-          </b>
-        </p>
-        <p>إجمالي الطلب: <b>{money(trackingResult.total)}</b></p>
-        <p>
-          تاريخ الطلب: {' '}
-          {new Date(trackingResult.created_at).toLocaleString('ar-EG')}
-        </p>
-      </div>
-    )}
-  </main>
-)}
     {page === 'cart' && <main className="panel"><h2>سلة التسوق</h2>
       {!cart.length ? <p className="empty">السلة فارغة حاليًا.</p> : <>
         <div className="cart-list">{cart.map(item => <div className="cart-row" key={item.cartKey}>
