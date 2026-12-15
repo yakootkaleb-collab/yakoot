@@ -128,10 +128,6 @@ const [trackingBusy, setTrackingBusy] = useState(false);
   const [busy, setBusy] = useState(false);
   const [checkout, setCheckout] = useState(false);
   const [mediaFiles, setMediaFiles] = useState([]);
-  const [trackingOrderNumber, setTrackingOrderNumber] = useState('');
-const [trackingPhone, setTrackingPhone] = useState('');
-const [trackedOrder, setTrackedOrder] = useState(null);
-const [trackingBusy, setTrackingBusy] = useState(false);
   const [form, setForm] = useState({
     name: '', phone: '', phone2: '', governorate: '', city: '', address: '', notes: '',
     payment_method: 'cash_on_delivery'
