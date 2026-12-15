@@ -124,6 +124,10 @@ const [selectedImages, setSelectedImages] = useState({});
   const [busy, setBusy] = useState(false);
   const [checkout, setCheckout] = useState(false);
   const [mediaFiles, setMediaFiles] = useState([]);
+  const [trackingOrderNumber, setTrackingOrderNumber] = useState('');
+const [trackingPhone, setTrackingPhone] = useState('');
+const [trackedOrder, setTrackedOrder] = useState(null);
+const [trackingBusy, setTrackingBusy] = useState(false);
   const [form, setForm] = useState({
     name: '', phone: '', phone2: '', governorate: '', city: '', address: '', notes: '',
     payment_method: 'cash_on_delivery'
@@ -584,6 +588,37 @@ const changeQty = (cartKey, amount) => {
     setSession(null); setIsAdmin(false); setPage('store');
   };
   const updateOrder = async (id, status) => {
+    const trackOrder = async e => {
+  e.preventDefault();
+
+  if (!trackingOrderNumber.trim() || !trackingPhone.trim()) {
+    return notify('اكتب رقم الطلب ورقم الموبايل.');
+  }
+
+  if (!sb) return notify('تعذر الاتصال بقاعدة البيانات.');
+
+  setTrackingBusy(true);
+  setTrackedOrder(null);
+
+  try {
+    const { data, error } = await sb.rpc('get_yakoot_order_status', {
+      p_order_number: trackingOrderNumber.trim(),
+      p_phone: trackingPhone.trim()
+    });
+
+    if (error) throw error;
+
+    if (!data) {
+      notify('لم نجد طلبًا بهذه البيانات. راجع رقم الطلب والموبايل.');
+    } else {
+      setTrackedOrder(data);
+    }
+  } catch (err) {
+    notify(`تعذر متابعة الطلب: ${err.message}`);
+  } finally {
+    setTrackingBusy(false);
+  }
+};
     if (sb) {
       if (!isAdmin) return notify('غير مسموح.');
       const { error } = await sb.from('orders').update({ order_status: status }).eq('id', id);
@@ -604,6 +639,12 @@ const changeQty = (cartKey, amount) => {
         <button className={page === 'store' ? 'active' : ''} onClick={() => setPage('store')}><Store size={16}/> المتجر</button>
         <button className={page === 'cart' ? 'active' : ''} onClick={() => setPage('cart')}><ShoppingBag size={16}/> السلة <em>{cart.reduce((s, x) => s + x.qty, 0)}</em></button>
         <button className={page === 'admin' ? 'active' : ''} onClick={adminOpen}><LayoutDashboard size={16}/> الإدارة</button>
+        <button
+  className={page === 'tracking' ? 'active' : ''}
+  onClick={() => setPage('tracking')}
+>
+  <Package size={16}/> متابعة الطلب
+</button>
       </nav>
     </header>
 
