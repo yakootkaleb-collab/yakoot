@@ -682,38 +682,6 @@ const deleteOrder = async id => {
     setBusy(false);
   }
 };
-
-    const trackOrder = async e => {
-  e.preventDefault();
-
-  if (!trackingOrderNumber.trim() || !trackingPhone.trim()) {
-    return notify('اكتب رقم الطلب ورقم الموبايل.');
-  }
-
-  if (!sb) return notify('تعذر الاتصال بقاعدة البيانات.');
-
-  setTrackingBusy(true);
-  setTrackedOrder(null);
-
-  try {
-    const { data, error } = await sb.rpc('get_yakoot_order_status', {
-      p_order_number: trackingOrderNumber.trim(),
-      p_phone: trackingPhone.trim()
-    });
-
-    if (error) throw error;
-
-    if (!data) {
-      notify('لم نجد طلبًا بهذه البيانات. راجع رقم الطلب والموبايل.');
-    } else {
-      setTrackedOrder(data);
-    }
-  } catch (err) {
-    notify(`تعذر متابعة الطلب: ${err.message}`);
-  } finally {
-    setTrackingBusy(false);
-  }
-};
     if (sb) {
       if (!isAdmin) return notify('غير مسموح.');
       const { error } = await sb.from('orders').update({ order_status: status }).eq('id', id);
