@@ -109,6 +109,10 @@ function App() {
   const [selectedSizes, setSelectedSizes] = useState({});
 const [selectedColors, setSelectedColors] = useState({});
 const [selectedImages, setSelectedImages] = useState({});
+  const [trackingNumber, setTrackingNumber] = useState('');
+const [trackingPhone, setTrackingPhone] = useState('');
+const [trackingResult, setTrackingResult] = useState(null);
+const [trackingBusy, setTrackingBusy] = useState(false);
   const [favorites, setFavorites] = useState([]);
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('الكل');
@@ -448,7 +452,6 @@ const changeQty = (cartKey, amount) => {
     if (error) notify(error.message);
     else { await loadData(); notify('تم حذف الملف.'); }
   };
-
   const submitOrder = async e => {
     e.preventDefault();
     if (!cart.length) return;
@@ -507,7 +510,35 @@ const changeQty = (cartKey, amount) => {
       notify(`تعذر تسجيل الطلب: ${err.message || err}`);
     } finally { setBusy(false); }
   };
+const trackOrder = async () => {
+  if (!trackingNumber.trim() || !trackingPhone.trim()) {
+    return notify('اكتب رقم الطلب ورقم الهاتف.');
+  }
 
+  if (!sb) return notify('الاتصال بقاعدة البيانات غير متاح.');
+
+  setTrackingBusy(true);
+  setTrackingResult(null);
+
+  try {
+    const { data, error } = await sb.rpc('track_yakoot_order', {
+      p_order_number: trackingNumber.trim(),
+      p_phone: trackingPhone.trim()
+    });
+
+    if (error) throw error;
+
+    if (!data?.found) {
+      notify('لم يتم العثور على طلب بهذه البيانات.');
+    } else {
+      setTrackingResult(data);
+    }
+  } catch (err) {
+    notify(`تعذر متابعة الطلب: ${err.message || err}`);
+  } finally {
+    setTrackingBusy(false);
+  }
+};
   const saveCategories = async e => {
     e?.preventDefault();
     const name = categoryDraft.trim();
@@ -747,7 +778,61 @@ const changeQty = (cartKey, amount) => {
         {filtered.length === 0 && <p className="empty">لا توجد منتجات مطابقة</p>}
       </section>
     </>}
+{page === 'tracking' && (
+  <main className="panel">
+    <h2>متابعة الطلب</h2>
+    <p>اكتب رقم الطلب ورقم الهاتف المسجل عند الشراء.</p>
 
+    <form onSubmit={e => {
+      e.preventDefault();
+      trackOrder();
+    }}>
+      <div className="fields">
+        <input
+          placeholder="رقم الطلب مثال YK-12345678"
+          value={trackingNumber}
+          onChange={e => setTrackingNumber(e.target.value)}
+          required
+        />
+
+        <input
+          type="tel"
+          placeholder="رقم الهاتف"
+          value={trackingPhone}
+          onChange={e => setTrackingPhone(e.target.value)}
+          required
+        />
+      </div>
+
+      <button className="gold wide" disabled={trackingBusy}>
+        {trackingBusy ? 'جارٍ البحث...' : 'ابحث عن طلبي'}
+      </button>
+    </form>
+
+    {trackingResult && (
+      <div className="order">
+        <h3>تفاصيل طلبك</h3>
+        <p>رقم الطلب: <b>{trackingResult.order_number}</b></p>
+        <p>
+          حالة الطلب: <b>
+            {{
+              new: 'طلب جديد',
+              processing: 'قيد التجهيز',
+              shipped: 'تم الشحن',
+              delivered: 'تم التسليم',
+              cancelled: 'ملغي'
+            }[trackingResult.order_status] || trackingResult.order_status}
+          </b>
+        </p>
+        <p>إجمالي الطلب: <b>{money(trackingResult.total)}</b></p>
+        <p>
+          تاريخ الطلب: {' '}
+          {new Date(trackingResult.created_at).toLocaleString('ar-EG')}
+        </p>
+      </div>
+    )}
+  </main>
+)}
     {page === 'cart' && <main className="panel"><h2>سلة التسوق</h2>
       {!cart.length ? <p className="empty">السلة فارغة حاليًا.</p> : <>
         <div className="cart-list">{cart.map(item => <div className="cart-row" key={item.cartKey}>
