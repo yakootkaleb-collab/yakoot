@@ -1008,16 +1008,55 @@ const deleteOrder = async id => {
           </div>
         </>}
 
-        {adminTab === 'orders' && <div className="orders"><h3>الطلبات ({orders.length})</h3>
-          {orders.length === 0 ? <p className="empty">لا توجد طلبات بعد</p> : orders.map(order => <div className="order" key={order.id}>
-            <div><b>{order.customer_name}</b><small>{order.order_number || order.id} · {order.phone} · {order.governorate} / {order.city}</small>
-              <small>{order.address}</small><strong>{money(order.total)}</strong></div>
-            <select value={order.order_status || 'new'} onChange={e => updateOrder(order.id, e.target.value)}>
-              <option value="new">جديد</option><option value="processing">قيد التجهيز</option>
-              <option value="shipped">تم الشحن</option><option value="delivered">تم التسليم</option><option value="cancelled">ملغي</option>
-            </select>
-          </div>)}
-        </div>}
+        
+{adminTab === 'orders' && (
+  <div className="orders">
+    <h3>الطلبات ({orders.length})</h3>
+
+    {orders.length === 0 ? (
+      <p className="empty">لا توجد طلبات بعد</p>
+    ) : (
+      orders.map(order => (
+        <div className="order" key={order.id}>
+          <div>
+            <b>{order.customer_name}</b>
+
+            <small>
+              {order.order_number || order.id} · {order.phone} ·
+              {' '}{order.governorate} / {order.city}
+            </small>
+
+            <small>{order.address}</small>
+
+            <strong>{money(order.total)}</strong>
+          </div>
+
+          <select
+            value={order.order_status || 'new'}
+            onChange={e => updateOrder(order.id, e.target.value)}
+          >
+            <option value="new">جديد</option>
+            <option value="processing">قيد التجهيز</option>
+            <option value="shipped">تم الشحن</option>
+            <option value="delivered">تم التسليم</option>
+            <option value="cancelled">ملغي</option>
+          </select>
+
+          <button
+            type="button"
+            className="icon-btn"
+            title="حذف الطلب"
+            disabled={busy}
+            onClick={() => deleteOrder(order.id)}
+          >
+            <Trash2 size={17} />
+          </button>
+        </div>
+      ))
+    )}
+  </div>
+)}
+
 
         {adminTab === 'categories' && <>
           <form className="product-form" onSubmit={saveCategories}><h3>{editingCategory ? 'تعديل القسم' : 'إضافة قسم'}</h3>
