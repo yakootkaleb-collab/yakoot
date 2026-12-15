@@ -460,7 +460,7 @@ const changeQty = (cartKey, amount) => {
       const orderNumber = `YK-${Date.now().toString().slice(-8)}`;
       const orderItems = cart.map(item => ({
         order_id: orderId, product_id: item.id, product_name: item.name,
-        color: '', size: item.size || 'مقاس موحد', quantity: item.qty, unit_price: Number(item.price),
+        color: item.color || 'متعدد', size: item.size || 'مقاس موحد', quantity: item.qty, unit_price: Number(item.price),
         line_total: Number(item.price) * item.qty
       }));
       if (sb) {
