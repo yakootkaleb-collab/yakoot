@@ -799,17 +799,24 @@ const trackOrder = async () => {
       </>}
     </main>}
 
+
 {page === 'tracking' && (
   <main className="panel">
     <h2>متابعة طلبك</h2>
     <p>اكتب رقم الطلب ورقم الموبايل المسجل عند الشراء.</p>
 
-    <form onSubmit={trackOrder} className="fields">
+    <form
+      onSubmit={e => {
+        e.preventDefault();
+        trackOrder();
+      }}
+      className="fields"
+    >
       <input
         className="full"
         placeholder="رقم الطلب مثل YK-12345678"
-        value={trackingOrderNumber}
-        onChange={e => setTrackingOrderNumber(e.target.value)}
+        value={trackingNumber}
+        onChange={e => setTrackingNumber(e.target.value)}
         required
       />
 
@@ -826,9 +833,9 @@ const trackOrder = async () => {
       </button>
     </form>
 
-    {trackedOrder && (
+    {trackingResult && (
       <div className="order">
-        <h3>طلب رقم: {trackedOrder.order_number}</h3>
+        <h3>طلب رقم: {trackingResult.order_number}</h3>
 
         <p>
           حالة الطلب:
@@ -839,14 +846,15 @@ const trackOrder = async () => {
               shipped: 'تم الشحن',
               delivered: 'تم التسليم',
               cancelled: 'ملغي'
-            }[trackedOrder.order_status] || trackedOrder.order_status}
+            }[trackingResult.order_status] || trackingResult.order_status}
           </strong>
         </p>
 
-        <p>الإجمالي: {money(trackedOrder.total)}</p>
+        <p>الإجمالي: {money(trackingResult.total)}</p>
 
         <h4>المنتجات:</h4>
-        {(trackedOrder.items || []).map((item, index) => (
+
+        {(trackingResult.items || []).map((item, index) => (
           <p key={index}>
             {item.product_name} - {item.color} - {item.size}
             {' '} × {item.quantity}
@@ -857,6 +865,7 @@ const trackOrder = async () => {
           className="outline"
           onClick={trackOrder}
           type="button"
+          disabled={trackingBusy}
         >
           تحديث حالة الطلب
         </button>
@@ -864,6 +873,7 @@ const trackOrder = async () => {
     )}
   </main>
 )}
+
 
     {page === 'admin' && <main className="admin">
       <div className="admin-head"><div><small>CONTROL CENTER</small><h2>لوحة الإدارة</h2></div>
