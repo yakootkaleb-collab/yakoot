@@ -773,6 +773,72 @@ const changeQty = (cartKey, amount) => {
       </>}
     </main>}
 
+{page === 'tracking' && (
+  <main className="panel">
+    <h2>متابعة طلبك</h2>
+    <p>اكتب رقم الطلب ورقم الموبايل المسجل عند الشراء.</p>
+
+    <form onSubmit={trackOrder} className="fields">
+      <input
+        className="full"
+        placeholder="رقم الطلب مثل YK-12345678"
+        value={trackingOrderNumber}
+        onChange={e => setTrackingOrderNumber(e.target.value)}
+        required
+      />
+
+      <input
+        className="full"
+        placeholder="رقم الموبايل"
+        value={trackingPhone}
+        onChange={e => setTrackingPhone(e.target.value)}
+        required
+      />
+
+      <button className="gold wide" disabled={trackingBusy}>
+        {trackingBusy ? 'جارٍ البحث...' : 'عرض حالة الطلب'}
+      </button>
+    </form>
+
+    {trackedOrder && (
+      <div className="order">
+        <h3>طلب رقم: {trackedOrder.order_number}</h3>
+
+        <p>
+          حالة الطلب:
+          <strong>
+            {{
+              new: 'جديد',
+              processing: 'قيد التجهيز',
+              shipped: 'تم الشحن',
+              delivered: 'تم التسليم',
+              cancelled: 'ملغي'
+            }[trackedOrder.order_status] || trackedOrder.order_status}
+          </strong>
+        </p>
+
+        <p>الإجمالي: {money(trackedOrder.total)}</p>
+
+        <h4>المنتجات:</h4>
+        {(trackedOrder.items || []).map((item, index) => (
+          <p key={index}>
+            {item.product_name} - {item.color} - {item.size}
+            {' '} × {item.quantity}
+          </p>
+        ))}
+
+        <button
+          className="outline"
+          onClick={trackOrder}
+          type="button"
+        >
+          تحديث حالة الطلب
+        </button>
+      </div>
+    )}
+  </main>
+)}
+
     {page === 'admin' && <main className="admin">
       <div className="admin-head"><div><small>CONTROL CENTER</small><h2>لوحة الإدارة</h2></div>
         {session && <button className="outline" onClick={logout}><LogOut size={16}/> خروج</button>}
