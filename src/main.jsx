@@ -1031,33 +1031,29 @@ const deleteOrder = async id => {
             <strong>{money(order.total)}</strong>
           </div>
 
-          <select
-            value={order.order_status || 'new'}
-            onChange={e => updateOrder(order.id, e.target.value)}
-          >
-            <option value="new">جديد</option>
-            <option value="processing">قيد التجهيز</option>
-            <option value="shipped">تم الشحن</option>
-            <option value="delivered">تم التسليم</option>
-            <option value="cancelled">ملغي</option>
-          </select>
+          
+<div className="order-actions">
+  <select
+    value={order.order_status || 'new'}
+    onChange={e => updateOrder(order.id, e.target.value)}
+  >
+    <option value="new">جديد</option>
+    <option value="processing">قيد التجهيز</option>
+    <option value="shipped">تم الشحن</option>
+    <option value="delivered">تم التسليم</option>
+    <option value="cancelled">ملغي</option>
+  </select>
 
-          <button
-            type="button"
-            className="icon-btn"
-            title="حذف الطلب"
-            disabled={busy}
-            onClick={() => deleteOrder(order.id)}
-          >
-            <Trash2 size={17} />
-          </button>
-        </div>
-      ))
-    )}
-  </div>
-)}
-
-
+  <button
+    type="button"
+    className="delete-order-btn"
+    disabled={busy}
+    onClick={() => deleteOrder(order.id)}
+  >
+    <Trash2 size={17} />
+    حذف الطلب
+  </button>
+</div>
         {adminTab === 'categories' && <>
           <form className="product-form" onSubmit={saveCategories}><h3>{editingCategory ? 'تعديل القسم' : 'إضافة قسم'}</h3>
             <div className="fields"><input className="full" placeholder="اسم القسم" value={categoryDraft} onChange={e => setCategoryDraft(e.target.value)} required/></div>
