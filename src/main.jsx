@@ -749,12 +749,33 @@ const deleteOrder = async id => {
     ))}  
   </div>  
 )}
-          <div className="product-info"><small>{p.category}</small><h3>{p.name}</h3>
+  <div className="product-info"><small>{p.category}</small><h3>{p.name}</h3>
             <div className="price">{money(p.price)}{Number(p.oldPrice || p.old_price) > Number(p.price) && <del>{money(p.oldPrice || p.old_price)}</del>}</div>
             <div className="meta">
   {p.sizes && <span>المقاسات: {p.sizes}</span>}
   <span>متاح: {p.stock ?? '—'}</span>
 </div>
+    <button
+  type="button"
+  className="details-toggle"
+  onClick={() =>
+    setExpandedDetails(prev => ({
+      ...prev,
+      [p.id]: !prev[p.id]
+    }))
+  }
+>
+  <span>تفاصيل المنتج</span>
+  <span>{expandedDetails[p.id] ? '−' : '+'}</span>
+</button>
+
+{expandedDetails[p.id] && (
+  <div className="product-details">
+    {p.description?.trim()
+      ? p.description
+      : 'لا توجد تفاصيل إضافية لهذا المنتج.'}
+  </div>
+)}
 
 {getProductSizes(p).length > 0 && (
   <select
