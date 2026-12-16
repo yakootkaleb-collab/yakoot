@@ -109,7 +109,8 @@ function App() {
   const [selectedSizes, setSelectedSizes] = useState({});
 const [selectedColors, setSelectedColors] = useState({});
 const [selectedImages, setSelectedImages] = useState({});
-  const [trackingNumber, setTrackingNumber] = useState('');
+const [expandedDetails, setExpandedDetails] = useState({});
+const [trackingNumber, setTrackingNumber] = useState('');
 const [trackingPhone, setTrackingPhone] = useState('');
 const [trackingResult, setTrackingResult] = useState(null);
 const [trackingBusy, setTrackingBusy] = useState(false);
