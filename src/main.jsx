@@ -1001,6 +1001,7 @@ const deleteOrder = async id => {
         </>}
 
      
+
 {adminTab === 'orders' && (
   <div className="orders">
     <h3>الطلبات ({orders.length})</h3>
@@ -1012,39 +1013,45 @@ const deleteOrder = async id => {
         <div className="order" key={order.id}>
           <div>
             <b>{order.customer_name}</b>
+
             <small>
               {order.order_number || order.id} · {order.phone} ·
               {order.governorate} / {order.city}
             </small>
+
             <small>{order.address}</small>
+
             <strong>{money(order.total)}</strong>
           </div>
 
-          <select
-            value={order.order_status || 'new'}
-            onChange={e => updateOrder(order.id, e.target.value)}
           <div className="order-actions">
-  <select
-    value={order.order_status || 'new'}
-    onChange={e => updateOrder(order.id, e.target.value)}
-  >
-    <option value="new">جديد</option>
-    <option value="processing">قيد التجهيز</option>
-    <option value="shipped">تم الشحن</option>
-    <option value="delivered">تم التسليم</option>
-    <option value="cancelled">ملغي</option>
-  </select>
+            <select
+              value={order.order_status || 'new'}
+              onChange={e => updateOrder(order.id, e.target.value)}
+            >
+              <option value="new">جديد</option>
+              <option value="processing">قيد التجهيز</option>
+              <option value="shipped">تم الشحن</option>
+              <option value="delivered">تم التسليم</option>
+              <option value="cancelled">ملغي</option>
+            </select>
 
-  <button
-    type="button"
-    className="delete-order-btn"
-    disabled={busy}
-    onClick={() => deleteOrder(order.id)}
-  >
-    <Trash2 size={18} />
-    حذف الطلب
-  </button>
-</div>
+            <button
+              type="button"
+              className="delete-order-btn"
+              disabled={busy}
+              onClick={() => deleteOrder(order.id)}
+            >
+              <Trash2 size={18} />
+              حذف الطلب
+            </button>
+          </div>
+        </div>
+      ))
+    )}
+  </div>
+)}
+
    
         {adminTab === 'categories' && <>
           <form className="product-form" onSubmit={saveCategories}><h3>{editingCategory ? 'تعديل القسم' : 'إضافة قسم'}</h3>
