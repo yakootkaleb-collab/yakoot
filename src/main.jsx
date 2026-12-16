@@ -729,6 +729,26 @@ const deleteOrder = async id => {
           
       <button className="heart" onClick={() => setFavorites(f => f.includes(p.id) ? f.filter(x => x !== p.id) : [...f, p.id])}><Heart size={17} fill={favorites.includes(p.id) ? 'currentColor' : 'none'}/></button>
           </div>
+          {getProductImages(p).length > 1 && (
+
+  <div className="media-thumb-row">  
+    {getProductImages(p).map((url, index) => (  
+      <button  
+        type="button"  
+        className="media-thumb"  
+        key={`${p.id}-${index}`}  
+        onClick={() =>  
+          setSelectedImages(prev => ({  
+            ...prev,  
+            [p.id]: url  
+          }))  
+        }  
+      >  
+        <img src={url} alt={`${p.name} - صورة ${index + 1}`} />  
+      </button>  
+    ))}  
+  </div>  
+)}
           <div className="product-info"><small>{p.category}</small><h3>{p.name}</h3>
             <div className="price">{money(p.price)}{Number(p.oldPrice || p.old_price) > Number(p.price) && <del>{money(p.oldPrice || p.old_price)}</del>}</div>
             <div className="meta">
