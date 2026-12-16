@@ -683,13 +683,6 @@ const deleteOrder = async id => {
     setBusy(false);
   }
 };
-    if (sb) {
-      if (!isAdmin) return notify('غير مسموح.');
-      const { error } = await sb.from('orders').update({ order_status: status }).eq('id', id);
-      if (error) return notify(error.message);
-      await loadData();
-    } else setOrders(prev => prev.map(order => order.id === id ? { ...order, order_status: status } : order));
-  };
   const adminOpen = () => { setPage('admin'); setAdminTab('products'); };
   const mainMedia = p =>
   selectedImages[p.id] || getProductImages(p)[0] || '';
