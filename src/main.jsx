@@ -1049,7 +1049,16 @@ const deleteOrder = async id => {
    
         {adminTab === 'categories' && <>
           <form className="product-form" onSubmit={saveCategories}><h3>{editingCategory ? 'تعديل القسم' : 'إضافة قسم'}</h3>
-            <div className="fields"><input className="full" placeholder="اسم القسم" value={categoryDraft} onChange={e => setCategoryDraft(e.target.value)} required/></div>
+   <div className="fields"><input className="full" placeholder="اسم القسم" value={categoryDraft} onChange={e => setCategoryDraft(e.target.value)} required/></div> <select
+  className="full"
+  value={parentCategoryDraft}
+  onChange={e => setParentCategoryDraft(e.target.value)}
+>
+  <option value="">قسم رئيسي جديد</option>
+  {categories.filter(c => !c.parent_id).map(c => (
+    <option key={c.id} value={c.id}>{c.name}</option>
+  ))}
+</select>
             <div className="form-actions"><button className="gold" disabled={busy}><Plus size={16}/> حفظ القسم</button>
               {editingCategory && <button type="button" className="outline" onClick={() => { setEditingCategory(null); setCategoryDraft(''); }}>إلغاء</button>}
             </div>
