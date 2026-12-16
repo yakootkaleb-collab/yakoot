@@ -203,7 +203,7 @@ const [trackingBusy, setTrackingBusy] = useState(false);
     const requests = [
       sb.from('products').select('*, categories(name), product_media(*), product_variants(*)')
         .order('created_at', { ascending: false }),
-      sb.from('categories').select('id,name,is_active').eq('is_active', true).order('name')
+      sb.from('categories').select('id,name,is_active,parent_id').eq('is_active', true).order('name')
     ];
     if (isAdmin) requests.push(sb.from('orders').select('*').order('created_at', { ascending: false }));
     const results = await Promise.all(requests);
