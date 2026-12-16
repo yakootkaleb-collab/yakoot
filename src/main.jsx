@@ -546,8 +546,18 @@ const trackOrder = async () => {
     try {
       if (sb) {
         const query = editingCategory
-          ? sb.from('categories').update({ name, slug: slugify(name), is_active: true }).eq('id', editingCategory)
-          : sb.from('categories').insert({ name, slug: slugify(name), is_active: true });
+  ? sb.from('categories').update({
+      name,
+      slug: slugify(name),
+      is_active: true,
+      parent_id: parentCategoryDraft || null
+    }).eq('id', editingCategory)
+  : sb.from('categories').insert({
+      name,
+      slug: slugify(name),
+      is_active: true,
+      parent_id: parentCategoryDraft || null
+    });
         const { error } = await query;
         if (error) throw error;
       } else {
