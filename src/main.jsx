@@ -1072,7 +1072,11 @@ const deleteOrder = async id => {
   ))}
 </select>
             <div className="form-actions"><button className="gold" disabled={busy}><Plus size={16}/> حفظ القسم</button>
-              {editingCategory && <button type="button" className="outline" onClick={() => { setEditingCategory(null); setCategoryDraft(''); }}>إلغاء</button>}
+              {editingCategory && <button type="button" className="outline" onClick={() => {
+  setEditingCategory(null);
+  setCategoryDraft('');
+  setParentCategoryDraft('');
+}}>إلغاء</button>}
             </div>
           </form>
           <div className="admin-products"><h3>الأقسام</h3>{categories.map(c => <div className="admin-product" key={c.id}>
