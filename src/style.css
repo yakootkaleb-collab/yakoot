@@ -124,3 +124,18 @@
   font-weight: bold;
   cursor: pointer;
 }
+/* شارة الخصم على صورة المنتج */
+.discount-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 5;
+  background: linear-gradient(135deg, #e4c477, #b58a35);
+  color: #111;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 900;
+  direction: rtl;
+  box-shadow: 0 3px 12px rgba(0,0,0,.25);
+}
