@@ -565,7 +565,9 @@ const trackOrder = async () => {
           ? prev.map(c => c.id === editingCategory ? { ...c, name } : c)
           : [...prev, { id: `local-${Date.now()}`, name }]);
       }
-      setCategoryDraft(''); setEditingCategory(null);
+      setCategoryDraft('');
+setEditingCategory(null);
+setParentCategoryDraft('');
       await loadData(); notify('تم حفظ القسم.');
     } catch (err) { notify(`تعذر حفظ القسم: ${err.message || err}`); }
     finally { setBusy(false); }
