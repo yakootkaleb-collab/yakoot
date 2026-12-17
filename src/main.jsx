@@ -735,7 +735,41 @@ const deleteOrder = async id => {
         <div className="section-head"><div><small>OUR PRODUCTS</small><h2>تسوق المنتجات</h2></div>
           <div className="search"><Search size={17}/><input placeholder="ابحث عن منتج..." value={search} onChange={e => setSearch(e.target.value)}/></div>
         </div>
-        <div className="chips">{categoriesForView.map(c => <button key={c} className={category === c ? 'selected' : ''} onClick={() => setCategory(c)}>{c}</button>)}</div>
+<div className="chips">
+  <button
+    className={category === 'الكل' ? 'selected' : ''}
+    onClick={() => setCategory('الكل')}
+  >
+    الكل
+  </button>
+
+  {categories.filter(c => !c.parent_id).map(c => (
+    <button
+      key={c.id}
+      className={category === c.name ? 'selected' : ''}
+      onClick={() => setCategory(c.name)}
+    >
+      {c.name}
+    </button>
+  ))}
+</div>
+
+{categories.some(c => c.parent_id === categories.find(p => p.name === category)?.id) && (
+  <div className="chips">
+    {categories
+      .filter(c => c.parent_id === categories.find(p => p.name === category)?.id)
+      .map(c => (
+        <button
+          key={c.id}
+          className={category === c.name ? 'selected' : ''}
+          onClick={() => setCategory(c.name)}
+        >
+          {c.name}
+        </button>
+      ))}
+  </div>
+)}
+
         <div className="products">{filtered.map(p => <article className="product" key={p.id}>
           <div className="product-img">{mainMedia(p) ? <img src={mainMedia(p)} alt={p.name}/> : <div className="image-placeholder"><span>YAKOOT</span><Package size={40}/></div>}
           
