@@ -204,7 +204,7 @@ parent_category_id: p.categories?.parent_id || null,
       return true;
     }
     const requests = [
-      sb.from('products').select('*, categories(name), product_media(*), product_variants(*)')
+      sb.from('products').select('*, categories(id,name,parent_id), product_media(*), product_variants(*)')
         .order('created_at', { ascending: false }),
       sb.from('categories').select('id,name,is_active,parent_id').eq('is_active', true).order('name')
     ];
