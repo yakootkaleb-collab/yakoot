@@ -787,7 +787,24 @@ const deleteOrder = async id => {
 )}
 
         <div className="products">{filtered.map(p => <article className="product" key={p.id}>
-          <div className="product-img">{mainMedia(p) ? <img src={mainMedia(p)} alt={p.name}/> : <div className="image-placeholder"><span>YAKOOT</span><Package size={40}/></div>}
+          <div className="product-img">
+  {mainMedia(p) ? (
+    <img src={mainMedia(p)} alt={p.name}/>
+  ) : (
+    <div className="image-placeholder">
+      <span>YAKOOT</span>
+      <Package size={40}/>
+    </div>
+  )}
+
+  {Number(p.oldPrice || p.old_price) > Number(p.price) && (
+    <span className="discount-badge">
+      خصم {Math.round(
+        ((Number(p.oldPrice || p.old_price) - Number(p.price)) /
+        Number(p.oldPrice || p.old_price)) * 100
+      )}%
+    </span>
+  )}
           
       <button className="heart" onClick={() => setFavorites(f => f.includes(p.id) ? f.filter(x => x !== p.id) : [...f, p.id])}><Heart size={17} fill={favorites.includes(p.id) ? 'currentColor' : 'none'}/></button>
           </div>
