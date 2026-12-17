@@ -135,7 +135,7 @@ const [trackingBusy, setTrackingBusy] = useState(false);
   });
   const [editing, setEditing] = useState(null);
   const [categoryDraft, setCategoryDraft] = useState('');
-const [categoryDraft, setCategoryDraft] = useState('');
+const [editingCategory, setEditingCategory] = useState(null);
 const [parentCategoryDraft, setParentCategoryDraft] = useState('');
   const [settings, setSettings] = useState(defaultSettings);
   const [draftSettings, setDraftSettings] = useState(defaultSettings);
