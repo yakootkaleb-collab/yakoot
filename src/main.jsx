@@ -562,8 +562,14 @@ const trackOrder = async () => {
         if (error) throw error;
       } else {
         setCategories(prev => editingCategory
-          ? prev.map(c => c.id === editingCategory ? { ...c, name } : c)
-          : [...prev, { id: `local-${Date.now()}`, name }]);
+  ? prev.map(c => c.id === editingCategory
+      ? { ...c, name, parent_id: parentCategoryDraft || null }
+      : c)
+  : [...prev, {
+      id: `local-${Date.now()}`,
+      name,
+      parent_id: parentCategoryDraft || null
+    }]);
       }
       setCategoryDraft('');
 setEditingCategory(null);
