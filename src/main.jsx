@@ -259,9 +259,23 @@ parent_category_id: p.categories?.parent_id || null,
   const categoriesForView = useMemo(() => [
     'الكل', ...new Set([...categories.map(c => c.name), ...products.map(p => p.category)].filter(Boolean))
   ], [categories, products]);
-  const filtered = products.filter(p => p.is_active !== false &&
-    (category === 'الكل' || p.category === category) &&
-    `${p.name} ${p.category} ${p.description || ''}`.toLowerCase().includes(search.toLowerCase()));
+  const selectedCategory = categories.find(c => c.name === category);
+
+const filtered = products.filter(p => {
+  if (p.is_active === false) return false;
+
+  const matchesCategory =
+    category === 'الكل' ||
+    p.category === category ||
+    (selectedCategory && p.parent_category_id === selectedCategory.id);
+
+  const matchesSearch =
+    `${p.name} ${p.category} ${p.description || ''}`
+      .toLowerCase()
+      .includes(search.toLowerCase());
+
+  return matchesCategory && matchesSearch;
+});
   const total = cart.reduce((sum, item) => sum + Number(item.price || 0) * item.qty, 0);
   const shippingFee = getShippingFee(form.governorate);
 const grandTotal = total + (shippingFee ?? 0);
