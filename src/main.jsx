@@ -1075,7 +1075,16 @@ const deleteOrder = async id => {
           </form>
           <div className="admin-products"><h3>الأقسام</h3>{categories.map(c => <div className="admin-product" key={c.id}>
             <div className="grow"><b>{c.name}</b></div>
-            <button className="outline" onClick={() => { setEditingCategory(c.id); setCategoryDraft(c.name); }}>تعديل</button>
+            <button
+  className="outline"
+  onClick={() => {
+    setEditingCategory(c.id);
+    setCategoryDraft(c.name);
+    setParentCategoryDraft(c.parent_id || '');
+  }}
+>
+  تعديل
+</button>
             <button className="icon-btn" onClick={() => removeCategory(c.id)}><Trash2 size={16}/></button>
           </div>)}</div>
         </>}
