@@ -1079,21 +1079,62 @@ const deleteOrder = async id => {
 }}>إلغاء</button>}
             </div>
           </form>
-          <div className="admin-products"><h3>الأقسام</h3>{categories.map(c => <div className="admin-product" key={c.id}>
-            <div className="grow"><b>{c.name}</b></div>
-            <button
-  className="outline"
-  onClick={() => {
-    setEditingCategory(c.id);
-    setCategoryDraft(c.name);
-    setParentCategoryDraft(c.parent_id || '');
-  }}
->
-  تعديل
-</button>
-            <button className="icon-btn" onClick={() => removeCategory(c.id)}><Trash2 size={16}/></button>
-          </div>)}</div>
-        </>}
+          
+<div className="admin-products">
+  <h3>الأقسام</h3>
+
+  {categories
+    .filter(c => !c.parent_id || !categories.some(parent => parent.id === c.parent_id))
+    .map(c => (
+      <div key={c.id}>
+        <div className="admin-product">
+          <div className="grow">
+            <b>{c.name}</b>
+            <small>قسم رئيسي</small>
+          </div>
+          <button
+            className="outline"
+            onClick={() => {
+              setEditingCategory(c.id);
+              setCategoryDraft(c.name);
+              setParentCategoryDraft(c.parent_id || '');
+            }}
+          >
+            تعديل
+          </button>
+          <button className="icon-btn" onClick={() => removeCategory(c.id)}>
+            <Trash2 size={16}/>
+          </button>
+        </div>
+
+        {categories
+          .filter(child => child.parent_id === c.id)
+          .map(child => (
+            <div className="admin-product" key={child.id} style={{marginInlineStart: '25px'}}>
+              <div className="grow">
+                <b>↳ {child.name}</b>
+                <small>قسم فرعي تابع لـ {c.name}</small>
+              </div>
+              <button
+                className="outline"
+                onClick={() => {
+                  setEditingCategory(child.id);
+                  setCategoryDraft(child.name);
+                  setParentCategoryDraft(child.parent_id || '');
+                }}
+              >
+                تعديل
+              </button>
+              <button className="icon-btn" onClick={() => removeCategory(child.id)}>
+                <Trash2 size={16}/>
+              </button>
+            </div>
+          ))}
+      </div>
+    ))}
+</div>
+</>}
+
 
         {adminTab === 'settings' && <form className="product-form" onSubmit={saveStoreSettings}>
           <h3>إعدادات المتجر والتواصل والدفع</h3>
