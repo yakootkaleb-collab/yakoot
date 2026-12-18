@@ -139,3 +139,72 @@
   direction: rtl;
   box-shadow: 0 3px 12px rgba(0,0,0,.25);
 }
+/* تصغير كروت المنتجات على الموبايل */
+@media (max-width: 600px) {
+
+  .products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .product {
+    border-radius: 10px;
+  }
+
+  .product-img {
+    height: 145px !important;
+    border-radius: 10px 10px 0 0;
+  }
+
+  .media-thumb-row {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding: 6px;
+    gap: 5px;
+  }
+
+  .media-thumb {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+  }
+
+  .product-info {
+    padding: 8px;
+  }
+
+  .product-info h3 {
+    font-size: 14px;
+    margin: 5px 0 8px;
+  }
+
+  .price {
+    font-size: 15px;
+    gap: 5px;
+  }
+
+  .meta {
+    font-size: 10px;
+    gap: 5px;
+    margin: 7px 0;
+  }
+
+  .details-toggle {
+    padding: 8px;
+    margin: 7px 0;
+    font-size: 13px;
+  }
+
+  .size-select {
+    padding: 8px;
+    margin: 6px 0;
+    font-size: 13px;
+  }
+
+  .add {
+    padding: 9px 5px;
+    font-size: 13px;
+  }
+}
