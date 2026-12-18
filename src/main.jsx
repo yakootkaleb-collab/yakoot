@@ -742,7 +742,13 @@ const deleteOrder = async id => {
 
     {page === 'store' && <>
       <section className="hero">
-        <div className="hero-copy"><span className="eyebrow">YAKOOT COLLECTION</span><<h1>اختار.<br/><span>استايلك.</span></h1>
+        <div className="hero-copy">
+  <span className="eyebrow">YAKOOT COLLECTION</span>
+  <h1>
+    اختار
+    <br />
+    <span>استايلك</span>
+  </h1>
           <p>اكتشف قطع مختارة بتصميم مميز وراحة تناسب يومك.</p>
           <button className="gold" onClick={() => document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' })}>تسوق المجموعة <ArrowRight size={17}/></button>
         </div><div className="hero-symbol">Y<span>✦</span></div>
