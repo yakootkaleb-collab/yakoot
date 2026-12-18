@@ -844,8 +844,7 @@ const deleteOrder = async id => {
   padding: '8px',
   zIndex: 99
 }}>
-  اختبار الخصم
-</span><del>{money(p.oldPrice || p.old_price)}</del>}</div>
+<del>{money(p.oldPrice || p.old_price)}</del>}</div>
             <div className="meta">
   {p.sizes && <span>المقاسات: {p.sizes}</span>}
   <span>متاح: {p.stock ?? '—'}</span>
