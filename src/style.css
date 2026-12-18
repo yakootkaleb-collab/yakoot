@@ -278,3 +278,6 @@
     font-size: 11px !important;
   }
 }
+.product {
+  outline: 5px solid red !important;
+}
