@@ -829,7 +829,17 @@ const deleteOrder = async id => {
   </div>  
 )}
   <div className="product-info"><small>{p.category}</small><h3>{p.name}</h3>
-            <div className="price">{money(p.price)}{Number(p.oldPrice || p.old_price) > Number(p.price) && <del>{money(p.oldPrice || p.old_price)}</del>}</div>
+            <div className="price">{money(p.price)}<span style={{
+  position: 'absolute',
+  top: '12px',
+  right: '12px',
+  background: 'red',
+  color: 'white',
+  padding: '8px',
+  zIndex: 99
+}}>
+  اختبار الخصم
+</span><del>{money(p.oldPrice || p.old_price)}</del>}</div>
             <div className="meta">
   {p.sizes && <span>المقاسات: {p.sizes}</span>}
   <span>متاح: {p.stock ?? '—'}</span>
