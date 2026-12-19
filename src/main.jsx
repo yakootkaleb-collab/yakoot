@@ -194,6 +194,27 @@ const [trackingBusy, setTrackingBusy] = useState(false);
   form.city,
   form.address
 ]);
+    useEffect(() => {
+  const saved = localStorage.getItem('yakoot_customer_data');
+
+  if (!saved) return;
+
+  try {
+    const customer = JSON.parse(saved);
+
+    if (!customer.name) return;
+
+    setWelcomeMessage(`مرحبًا ${customer.name}، نورت ياقوت ستور ❤️`);
+
+    const timer = setTimeout(() => {
+      setWelcomeMessage('');
+    }, 5000);
+
+    return () => clearTimeout(timer);
+  } catch {
+    // تجاهل البيانات غير الصالحة
+  }
+}, []);
   const [editing, setEditing] = useState(null);
   const [categoryDraft, setCategoryDraft] = useState('');
 const [editingCategory, setEditingCategory] = useState(null);
