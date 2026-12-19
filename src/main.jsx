@@ -130,6 +130,7 @@ const [trackingBusy, setTrackingBusy] = useState(false);
   const [checkout, setCheckout] = useState(false);
   const [mediaFiles, setMediaFiles] = useState([]);
   const [form, setForm] = useState(() => {
+    const [welcomeMessage, setWelcomeMessage] = useState('');
   const saved = localStorage.getItem('yakoot_customer_data');
 
   if (saved) {
