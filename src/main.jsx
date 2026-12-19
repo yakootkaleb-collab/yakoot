@@ -107,6 +107,9 @@ function App() {
   const [orders, setOrders] = useState([]);
   const [categories, setCategories] = useState([]);
   const [cart, setCart] = useState(() => localRead(customerCartKey, []));
+  useEffect(() => {
+  localStorage.setItem(customerCartKey, JSON.stringify(cart));
+}, [cart]);
   const [selectedSizes, setSelectedSizes] = useState({});
 const [selectedColors, setSelectedColors] = useState({});
 const [selectedImages, setSelectedImages] = useState({});
