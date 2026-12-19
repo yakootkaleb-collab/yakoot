@@ -176,6 +176,27 @@ const [trackingBusy, setTrackingBusy] = useState(false);
     'yakoot_customer_data',
     JSON.stringify(customerData)
   );
+    useEffect(() => {
+  const saved = localStorage.getItem('yakoot_customer_data');
+
+  if (saved) {
+    try {
+      const customer = JSON.parse(saved);
+
+      if (customer.name) {
+        setWelcomeMessage(`مرحبًا ${customer.name}، نورت ياقوت ستور ❤️`);
+
+        const timer = setTimeout(() => {
+          setWelcomeMessage('');
+        }, 5000);
+
+        return () => clearTimeout(timer);
+      }
+    } catch {
+      // تجاهل البيانات غير الصالحة
+    }
+  }
+}, []);
 }, [
   form.name,
   form.phone,
