@@ -14,6 +14,7 @@ const sb = supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabaseKey) :
 const mediaBucket = 'yakoot-products';
 const localProductsKey = 'yakoot_products_local_v2';
 const localOrdersKey = 'yakoot_orders_local_v2';
+const customerCartKey = 'yakoot_customer_cart_v1';
 const localSettingsKey = 'yakoot_store_settings_v1';
 const money = v => `${Number(v || 0).toLocaleString('ar-EG')} ج.م`;
 const slugify = value => String(value || '').trim().toLowerCase()
