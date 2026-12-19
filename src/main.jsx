@@ -106,9 +106,17 @@ function App() {
   const [products, setProducts] = useState([]);
   const [orders, setOrders] = useState([]);
   const [categories, setCategories] = useState([]);
-  const [cart, setCart] = useState(() => localRead(customerCartKey, []));
-  useEffect(() => {
-  localStorage.setItem(customerCartKey, JSON.stringify(cart));
+  const [cart, setCart] = useState(() => {
+  const savedCart = localRead(customerCartKey, []);
+  return Array.isArray(savedCart) ? savedCart : [];
+});
+
+useEffect(() => {
+  try {
+    localStorage.setItem(customerCartKey, JSON.stringify(cart));
+  } catch (error) {
+    console.error('خطأ في حفظ عربة التسوق:', error);
+  }
 }, [cart]);
   const [selectedSizes, setSelectedSizes] = useState({});
 const [selectedColors, setSelectedColors] = useState({});
