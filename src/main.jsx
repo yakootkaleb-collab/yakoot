@@ -808,7 +808,13 @@ const deleteOrder = async id => {
   const draftEnabledPayments = String(draftSettings.payment_methods ?? defaultSettings.payment_methods).split(',').filter(Boolean);
 
   return <div className="app">
-    <header className="site-header">
+  {welcomeMessage && (
+    <div className="welcome-toast">
+      {welcomeMessage}
+    </div>
+  )}
+
+  <header className="site-header">
       <div className="brand"><span className="brandmark">Y</span><div><b>YAKOOT</b><small>STORE</small></div></div>
       <nav>
         <button className={page === 'store' ? 'active' : ''} onClick={() => setPage('store')}><Store size={16}/> المتجر</button>
