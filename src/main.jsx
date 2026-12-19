@@ -836,7 +836,7 @@ const deleteOrder = async id => {
       <div className="brand"><span className="brandmark">Y</span><div><b>YAKOOT</b><small>STORE</small></div></div>
       <nav>
         <button className={page === 'store' ? 'active' : ''} onClick={() => setPage('store')}><Store size={16}/> المتجر</button>
-        <button className={page === 'cart' ? 'active' : ''} onClick={() => setPage('cart')}><ShoppingBag size={16}/> السلة <em>{cart.reduce((s, x) => s + x.qty, 0)}</em></button>
+        <button className={page === 'cart' ? 'active' : ''} onClick={() => setPage('cart')}><ShoppingBag size={16}/> عربة تسوق <em>{cart.reduce((s, x) => s + x.qty, 0)}</em></button>
         <button className={page === 'admin' ? 'active' : ''} onClick={adminOpen}><LayoutDashboard size={16}/> الإدارة</button>
         <button
   className={page === 'tracking' ? 'active' : ''}
