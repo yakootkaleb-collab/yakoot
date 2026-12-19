@@ -161,6 +161,28 @@ const [trackingBusy, setTrackingBusy] = useState(false);
     payment_method: 'cash_on_delivery'
   };
 });
+  useEffect(() => {
+  const customerData = {
+    name: form.name,
+    phone: form.phone,
+    phone2: form.phone2,
+    governorate: form.governorate,
+    city: form.city,
+    address: form.address,
+  };
+
+  localStorage.setItem(
+    'yakoot_customer_data',
+    JSON.stringify(customerData)
+  );
+}, [
+  form.name,
+  form.phone,
+  form.phone2,
+  form.governorate,
+  form.city,
+  form.address
+]);
   const [editing, setEditing] = useState(null);
   const [categoryDraft, setCategoryDraft] = useState('');
 const [editingCategory, setEditingCategory] = useState(null);
