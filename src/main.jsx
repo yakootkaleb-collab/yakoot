@@ -194,7 +194,8 @@ const [trackingBusy, setTrackingBusy] = useState(false);
   form.city,
   form.address
 ]);
-    useEffect(() => {
+
+useEffect(() => {
   const saved = localStorage.getItem('yakoot_customer_data');
 
   if (!saved) return;
