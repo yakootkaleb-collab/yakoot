@@ -129,10 +129,38 @@ const [trackingBusy, setTrackingBusy] = useState(false);
   const [busy, setBusy] = useState(false);
   const [checkout, setCheckout] = useState(false);
   const [mediaFiles, setMediaFiles] = useState([]);
-  const [form, setForm] = useState({
-    name: '', phone: '', phone2: '', governorate: '', city: '', address: '', notes: '',
+  const [form, setForm] = useState(() => {
+  const saved = localStorage.getItem('yakoot_customer_data');
+
+  if (saved) {
+    try {
+      return {
+        name: '',
+        phone: '',
+        phone2: '',
+        governorate: '',
+        city: '',
+        address: '',
+        notes: '',
+        payment_method: 'cash_on_delivery',
+        ...JSON.parse(saved),
+      };
+    } catch {
+      // في حالة وجود بيانات محفوظة غير صالحة
+    }
+  }
+
+  return {
+    name: '',
+    phone: '',
+    phone2: '',
+    governorate: '',
+    city: '',
+    address: '',
+    notes: '',
     payment_method: 'cash_on_delivery'
-  });
+  };
+});
   const [editing, setEditing] = useState(null);
   const [categoryDraft, setCategoryDraft] = useState('');
 const [editingCategory, setEditingCategory] = useState(null);
