@@ -370,35 +370,48 @@ const grandTotal = total + (shippingFee ?? 0);
   if (!size) return notify('من فضلك اختر المقاس أولًا.');
   if (!color) return notify('من فضلك اختر اللون أولًا.');
 
-  const productQty = cart
-    .filter(item => item.id === p.id)
-    .reduce((sum, item) => sum + item.qty, 0);
-
-  if (productQty >= Number(p.stock || 0)) {
-    return notify('الكمية المطلوبة غير متاحة في المخزون.');
-  }
-
   const cartKey = `${p.id}::${color}::${size}`;
 
   setCart(current => {
     const found = current.find(item => item.cartKey === cartKey);
 
-    return found
-      ? current.map(item =>
-          item.cartKey === cartKey
-            ? { ...item, qty: item.qty + 1 }
-            : item
-        )
-      : [...current, {
-          ...p,
-          size,
-          color,
-          cartKey,
-          qty: 1
-        }];
+    if (found) {
+      const productQty = current
+        .filter(item => item.id === p.id)
+        .reduce((sum, item) => sum + item.qty, 0);
+
+      if (productQty >= Number(p.stock || 0)) {
+        notify('الكمية المطلوبة غير متاحة في المخزون.');
+        return current;
+      }
+
+      return current.map(item =>
+        item.cartKey === cartKey
+          ? { ...item, qty: item.qty + 1 }
+          : item
+      );
+    }
+
+    if (Number(p.stock || 0) < 1) {
+      notify('المنتج غير متاح حاليًا في المخزون.');
+      return current;
+    }
+
+    return [...current, {
+      id: p.id,
+      name: p.name,
+      price: Number(p.price || 0),
+      image: p.image || p.images?.[0] || '',
+      images: p.images || [],
+      size,
+      color,
+      cartKey,
+      qty: 1,
+      stock: Number(p.stock || 0)
+    }];
   });
 
-  notify(`تمت إضافة ${p.name} - ${color} - ${size} للسلة.`);
+  notify(`تمت إضافة ${p.name} - ${color} - ${size} لعربة التسوق.`);
 };
 const removeFromCart = cartKey =>
   setCart(current => current.filter(item => item.cartKey !== cartKey));
