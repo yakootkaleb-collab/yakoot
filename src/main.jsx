@@ -162,17 +162,8 @@ const [trackingBusy, setTrackingBusy] = useState(false);
     payment_method: 'cash_on_delivery'
   };
 });
-  useEffect(() => {
-  const customerData = {
-    name: form.name,
-    phone: form.phone,
-    phone2: form.phone2,
-    governorate: form.governorate,
-    city: form.city,
-    address: form.address,
-  };
-
-  useEffect(() => {
+  
+useEffect(() => {
   const customerData = {
     name: form.name,
     phone: form.phone,
@@ -216,6 +207,7 @@ useEffect(() => {
     // تجاهل البيانات غير الصالحة
   }
 }, []);
+
   const [editing, setEditing] = useState(null);
   const [categoryDraft, setCategoryDraft] = useState('');
 const [editingCategory, setEditingCategory] = useState(null);
