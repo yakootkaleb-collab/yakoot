@@ -564,10 +564,11 @@ const changeQty = (cartKey, amount) => {
       }
       setCart([]);
       setCheckout(false);
-      setForm({
-        name: '', phone: '', phone2: '', governorate: '', city: '', address: '',
-        notes: '', payment_method: 'cash_on_delivery'
-      });
+      setForm(prev => ({
+  ...prev,
+  notes: '',
+  payment_method: 'cash_on_delivery'
+}));
       await loadData();
       notify(`تم تسجيل طلبك بنجاح. رقم الطلب: ${orderNumber}`);
     } catch (err) {
