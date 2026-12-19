@@ -129,8 +129,8 @@ const [trackingBusy, setTrackingBusy] = useState(false);
   const [busy, setBusy] = useState(false);
   const [checkout, setCheckout] = useState(false);
   const [mediaFiles, setMediaFiles] = useState([]);
+  const [welcomeMessage, setWelcomeMessage] = useState('');
   const [form, setForm] = useState(() => {
-    const [welcomeMessage, setWelcomeMessage] = useState('');
   const saved = localStorage.getItem('yakoot_customer_data');
 
   if (saved) {
@@ -172,31 +172,20 @@ const [trackingBusy, setTrackingBusy] = useState(false);
     address: form.address,
   };
 
+  useEffect(() => {
+  const customerData = {
+    name: form.name,
+    phone: form.phone,
+    phone2: form.phone2,
+    governorate: form.governorate,
+    city: form.city,
+    address: form.address,
+  };
+
   localStorage.setItem(
     'yakoot_customer_data',
     JSON.stringify(customerData)
   );
-    useEffect(() => {
-  const saved = localStorage.getItem('yakoot_customer_data');
-
-  if (saved) {
-    try {
-      const customer = JSON.parse(saved);
-
-      if (customer.name) {
-        setWelcomeMessage(`مرحبًا ${customer.name}، نورت ياقوت ستور ❤️`);
-
-        const timer = setTimeout(() => {
-          setWelcomeMessage('');
-        }, 5000);
-
-        return () => clearTimeout(timer);
-      }
-    } catch {
-      // تجاهل البيانات غير الصالحة
-    }
-  }
-}, []);
 }, [
   form.name,
   form.phone,
