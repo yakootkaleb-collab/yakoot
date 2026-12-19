@@ -108,7 +108,17 @@ function App() {
   const [categories, setCategories] = useState([]);
   const [cart, setCart] = useState(() => localRead(customerCartKey, []));
   useEffect(() => {
-  localStorage.setItem(customerCartKey, JSON.stringify(cart));
+  try {
+    localStorage.setItem(customerCartKey, JSON.stringify(cart));
+
+    const savedCart = JSON.parse(
+      localStorage.getItem(customerCartKey) || '[]'
+    );
+
+    console.log('YAKOOT CART SAVED:', savedCart);
+  } catch (error) {
+    console.error('YAKOOT CART SAVE ERROR:', error);
+  }
 }, [cart]);
   const [selectedSizes, setSelectedSizes] = useState({});
 const [selectedColors, setSelectedColors] = useState({});
