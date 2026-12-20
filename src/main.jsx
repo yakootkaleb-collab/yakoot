@@ -348,7 +348,12 @@ const loadCustomerAccounts = async () => {
     return () => data.subscription.unsubscribe();
   }, []);
 
-  useEffect(() => { if (isAdmin) loadData(); }, [isAdmin]);
+  useEffect(() => {
+  if (isAdmin) {
+    loadData();
+    loadCustomerAccounts();
+  }
+}, [isAdmin]);
   useEffect(() => { if (!sb) localStorage.setItem(localProductsKey, JSON.stringify(products)); }, [products]);
   useEffect(() => { if (!sb) localStorage.setItem(localOrdersKey, JSON.stringify(orders)); }, [orders]);
   useEffect(() => {
