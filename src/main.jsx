@@ -113,6 +113,11 @@ const [registerData, setRegisterData] = useState({
   pin: ''
 });
 const [registerBusy, setRegisterBusy] = useState(false);
+  const [loginData, setLoginData] = useState({
+  phone: '',
+  pin: ''
+});
+const [loginBusy, setLoginBusy] = useState(false);
 const [registerMessage, setRegisterMessage] = useState('');
 const [customerSearch, setCustomerSearch] = useState('');
 const [customerBusy, setCustomerBusy] = useState(false);
