@@ -1297,7 +1297,12 @@ const deleteOrder = async id => {
     ) : customerAccounts.length === 0 ? (
       <p className="empty">لا يوجد عملاء مسجلون بعد</p>
     ) : (
-      customerAccounts.map(customer => (
+      customerAccounts
+  .filter(customer =>
+    customer.full_name.toLowerCase().includes(customerSearch.toLowerCase()) ||
+    customer.phone.includes(customerSearch)
+  )
+  .map(customer => (
         <div className="order" key={customer.id}>
           <div>
             <b>{customer.full_name}</b>
