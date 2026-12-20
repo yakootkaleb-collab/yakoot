@@ -1149,42 +1149,99 @@ const deleteOrder = async id => {
   </div>
 
   {customerProfile ? (
-    <div className="account-profile">
-      <h3>أهلاً {customerProfile.full_name} ❤️</h3>
-      <p>رصيدك: <strong>{customerProfile.points} نقطة</strong></p>
-      <p>كود دعوتك: <strong>{customerProfile.invite_code}</strong></p>
-      <p>قيمة نقاطك: {customerProfile.points * 2} جنيه</p>
-    </div>
-  ) : (
-    <div className="account-form">
-      <input
-        placeholder="الاسم بالكامل"
-        value={registerData.full_name}
-        onChange={e => setRegisterData({...registerData, full_name: e.target.value})}
-      />
-      <input
-        placeholder="رقم الهاتف"
-        inputMode="numeric"
-        value={registerData.phone}
-        onChange={e => setRegisterData({...registerData, phone: e.target.value})}
-      />
-      <input
-        placeholder="رقم سري من 4 أرقام"
-        type="password"
-        inputMode="numeric"
-        maxLength={4}
-        value={registerData.pin}
-        onChange={e => setRegisterData({...registerData, pin: e.target.value})}
-      />
+  {customerProfile ? (
+  <div className="account-profile">
+    <h3>أهلاً {customerProfile.full_name} ❤️</h3>
+    <p>رصيدك: <strong>{customerProfile.points} نقطة</strong></p>
+    <p>كود دعوتك: <strong>{customerProfile.invite_code}</strong></p>
+    <p>قيمة نقاطك: {customerProfile.points * 2} جنيه</p>
+
+    <button
+      className="gold"
+      onClick={() => {
+        localStorage.removeItem('yakoot_customer_access');
+        setCustomerProfile(null);
+      }}
+    >
+      تسجيل الخروج
+    </button>
+  </div>
+) : (
+  <div className="account-form">
+    <div className="account-tabs">
       <button
         className="gold"
-        onClick={registerCustomer}
-        disabled={registerBusy}
+        onClick={() => setRegisterMessage('register')}
       >
-        {registerBusy ? 'جاري إنشاء الحساب...' : 'إنشاء حساب والحصول على 5 نقاط'}
+        إنشاء حساب جديد
+      </button>
+      <button
+        onClick={() => setRegisterMessage('login')}
+      >
+        تسجيل الدخول
       </button>
     </div>
-  )}
+
+    {registerMessage !== 'login' ? (
+      <>
+        <input
+          placeholder="الاسم بالكامل"
+          value={registerData.full_name}
+          onChange={e => setRegisterData({...registerData, full_name: e.target.value})}
+        />
+        <input
+          placeholder="رقم الهاتف"
+          inputMode="numeric"
+          value={registerData.phone}
+          onChange={e => setRegisterData({...registerData, phone: e.target.value})}
+        />
+        <input
+          placeholder="رقم سري من 4 أرقام"
+          type="password"
+          inputMode="numeric"
+          maxLength={4}
+          value={registerData.pin}
+          onChange={e => setRegisterData({...registerData, pin: e.target.value})}
+        />
+        <button
+          className="gold"
+          onClick={registerCustomer}
+          disabled={registerBusy}
+        >
+          {registerBusy ? 'جاري إنشاء الحساب...' : 'إنشاء حساب والحصول على 5 نقاط'}
+        </button>
+      </>
+    ) : (
+      <>
+        <input
+          placeholder="رقم الهاتف"
+          inputMode="numeric"
+          value={loginData.phone}
+          onChange={e => setLoginData({...loginData, phone: e.target.value})}
+        />
+        <input
+          placeholder="الرقم السري"
+          type="password"
+          inputMode="numeric"
+          maxLength={4}
+          value={loginData.pin}
+          onChange={e => setLoginData({...loginData, pin: e.target.value})}
+        />
+        <button
+          className="gold"
+          onClick={loginCustomer}
+          disabled={loginBusy}
+        >
+          {loginBusy ? 'جاري تسجيل الدخول...' : 'دخول إلى حسابي'}
+        </button>
+      </>
+    )}
+
+    {registerMessage && registerMessage !== 'register' && registerMessage !== 'login' && (
+      <p>{registerMessage}</p>
+    )}
+  </div>
+)}
 
   {registerMessage && <p className="account-message">{registerMessage}</p>}
 </section>
