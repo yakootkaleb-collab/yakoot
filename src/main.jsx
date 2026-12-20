@@ -107,6 +107,7 @@ function App() {
   const [orders, setOrders] = useState([]);
   const [customerAccounts, setCustomerAccounts] = useState([]);
   const [customerProfile, setCustomerProfile] = useState(null);
+  const [accountMode, setAccountMode] = useState('register');
 const [registerData, setRegisterData] = useState({
   full_name: '',
   phone: '',
