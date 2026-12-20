@@ -985,3 +985,80 @@ footer span {
   max-width: calc(100% - 24px);
   width: max-content;
 }
+/* YAKOOT CUSTOMER ACCOUNT */
+.customer-account {
+  margin: 25px 0;
+  padding: 22px;
+  border: 1px solid rgba(198, 163, 90, .4);
+  border-radius: 18px;
+  background: linear-gradient(145deg, #171717, #24211b);
+  color: #fff;
+  direction: rtl;
+}
+
+.account-heading {
+  margin-bottom: 18px;
+}
+
+.account-heading h3 {
+  color: #d6b66e;
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+.account-heading p,
+.account-profile p {
+  color: #ddd;
+  font-size: 14px;
+}
+
+.account-form {
+  display: grid;
+  gap: 12px;
+}
+
+.account-form input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  border: 1px solid #51452e;
+  border-radius: 10px;
+  background: #111;
+  color: #fff;
+  font-size: 15px;
+  outline: none;
+}
+
+.account-form input:focus {
+  border-color: #d6b66e;
+}
+
+.account-form .gold {
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.account-form .gold:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.account-profile {
+  padding: 15px;
+  border-radius: 12px;
+  background: #111;
+}
+
+.account-profile strong {
+  color: #e0bd70;
+}
+
+.account-message {
+  margin: 14px 0 0;
+  color: #e0bd70;
+  font-size: 14px;
+}
