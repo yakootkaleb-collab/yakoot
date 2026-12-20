@@ -318,7 +318,24 @@ parent_category_id: p.categories?.parent_id || null,
     if (ord && !ord.error) setOrders(ord.data || []);
     return !pr.error && !cr.error && (!ord || !ord.error);
   };
+const loadCustomerAccounts = async () => {
+  if (!sb || !isAdmin) return;
 
+  setCustomerBusy(true);
+
+  const { data, error } = await sb
+    .from('customer_accounts')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    notify(`تعذر تحميل العملاء: ${error.message}`);
+  } else {
+    setCustomerAccounts(data || []);
+  }
+
+  setCustomerBusy(false);
+};
   useEffect(() => {
     loadData();
     loadSettings();
