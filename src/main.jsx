@@ -1286,7 +1286,12 @@ const deleteOrder = async id => {
 {adminTab === 'customers' && (
   <div className="orders">
     <h3>العملاء والنقاط ({customerAccounts.length})</h3>
-
+<input
+  type="text"
+  placeholder="ابحث بالاسم أو رقم الهاتف..."
+  value={customerSearch}
+  onChange={e => setCustomerSearch(e.target.value)}
+/>
     {customerBusy ? (
       <p className="empty">جاري تحميل العملاء...</p>
     ) : customerAccounts.length === 0 ? (
