@@ -409,6 +409,41 @@ const loadCustomerAccounts = async () => {
   setRegisterData({ full_name: '', phone: '', pin: '' });
   setRegisterMessage('تم إنشاء حسابك بنجاح! حصلت على 5 نقاط 🎉');
 };
+  
+  useEffect(() => {
+    const restoreCustomer = async () => {
+      if (!sb) return;
+
+      const accessToken = localStorage.getItem('yakoot_customer_access');
+      if (!accessToken) return;
+
+      const { data, error } = await sb.rpc(
+        'get_yakoot_customer_profile',
+        { p_access_token: accessToken }
+      );
+
+      if (error) {
+        console.error('تعذر استعادة حساب العميل:', error.message);
+        return;
+      }
+
+      const account = Array.isArray(data) ? data[0] : data;
+
+      if (!account) {
+        localStorage.removeItem('yakoot_customer_access');
+        setCustomerProfile(null);
+        return;
+      }
+
+      setCustomerProfile({
+        ...account,
+        access_token: accessToken
+      });
+    };
+
+    restoreCustomer();
+  }, []);
+
   const changeCustomerPoints = async (customer, amount) => {
   if (!sb || !isAdmin) return;
 
