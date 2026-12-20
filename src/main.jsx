@@ -1283,7 +1283,27 @@ const deleteOrder = async id => {
     )}
   </div>
 )}
+{adminTab === 'customers' && (
+  <div className="orders">
+    <h3>العملاء والنقاط ({customerAccounts.length})</h3>
 
+    {customerBusy ? (
+      <p className="empty">جاري تحميل العملاء...</p>
+    ) : customerAccounts.length === 0 ? (
+      <p className="empty">لا يوجد عملاء مسجلون بعد</p>
+    ) : (
+      customerAccounts.map(customer => (
+        <div className="order" key={customer.id}>
+          <div>
+            <b>{customer.full_name}</b>
+            <small>{customer.phone}</small>
+            <strong>{customer.points} نقطة</strong>
+          </div>
+        </div>
+      ))
+    )}
+  </div>
+)}
    
         {adminTab === 'categories' && <>
           <form className="product-form" onSubmit={saveCategories}><h3>{editingCategory ? 'تعديل القسم' : 'إضافة قسم'}</h3>
