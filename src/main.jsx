@@ -1180,13 +1180,16 @@ const deleteOrder = async id => {
         إنشاء حساب جديد
       </button>
       <button
-        onClick={() => setRegisterMessage('login')}
+        onClick={() => {
+  setAccountMode('login');
+  setRegisterMessage('');
+}}
       >
         تسجيل الدخول
       </button>
     </div>
 
-    {registerMessage !== 'login' ? (
+    {accountMode === 'register' ? (
       <>
         <input
           placeholder="الاسم بالكامل"
