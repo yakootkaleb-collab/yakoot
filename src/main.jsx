@@ -118,6 +118,9 @@ useEffect(() => {
     console.error('خطأ في حفظ عربة التسوق:', error);
   }
 }, [cart]);
+  useEffect(() => {
+  console.log('بيانات عربة التسوق المحفوظة:', localStorage.getItem(customerCartKey));
+}, [cart]);
   const [selectedSizes, setSelectedSizes] = useState({});
 const [selectedColors, setSelectedColors] = useState({});
 const [selectedImages, setSelectedImages] = useState({});
