@@ -336,6 +336,31 @@ const loadCustomerAccounts = async () => {
 
   setCustomerBusy(false);
 };
+  const changeCustomerPoints = async (customer, amount) => {
+  if (!sb || !isAdmin) return;
+
+  const newPoints = Number(customer.points || 0) + amount;
+
+  if (newPoints < 0) {
+    return notify('لا يمكن أن يكون رصيد النقاط أقل من صفر.');
+  }
+
+  setCustomerBusy(true);
+
+  const { error } = await sb
+    .from('customer_accounts')
+    .update({ points: newPoints })
+    .eq('id', customer.id);
+
+  if (error) {
+    notify(`تعذر تعديل النقاط: ${error.message}`);
+  } else {
+    notify('تم تعديل النقاط بنجاح.');
+    await loadCustomerAccounts();
+  }
+
+  setCustomerBusy(false);
+};
   useEffect(() => {
     loadData();
     loadSettings();
