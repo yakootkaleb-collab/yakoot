@@ -1030,7 +1030,52 @@ const deleteOrder = async id => {
       ))}
   </div>
 )}
+<section className="customer-account">
+  <div className="account-heading">
+    <h3>🎁 حساب ياقوت والنقاط</h3>
+    <p>سجّل حسابك واكسب 5 نقاط هدية عند التسجيل.</p>
+  </div>
 
+  {customerProfile ? (
+    <div className="account-profile">
+      <h3>أهلاً {customerProfile.full_name} ❤️</h3>
+      <p>رصيدك: <strong>{customerProfile.points} نقطة</strong></p>
+      <p>كود دعوتك: <strong>{customerProfile.invite_code}</strong></p>
+      <p>قيمة نقاطك: {customerProfile.points * 2} جنيه</p>
+    </div>
+  ) : (
+    <div className="account-form">
+      <input
+        placeholder="الاسم بالكامل"
+        value={registerData.full_name}
+        onChange={e => setRegisterData({...registerData, full_name: e.target.value})}
+      />
+      <input
+        placeholder="رقم الهاتف"
+        inputMode="numeric"
+        value={registerData.phone}
+        onChange={e => setRegisterData({...registerData, phone: e.target.value})}
+      />
+      <input
+        placeholder="رقم سري من 4 أرقام"
+        type="password"
+        inputMode="numeric"
+        maxLength={4}
+        value={registerData.pin}
+        onChange={e => setRegisterData({...registerData, pin: e.target.value})}
+      />
+      <button
+        className="gold"
+        onClick={registerCustomer}
+        disabled={registerBusy}
+      >
+        {registerBusy ? 'جاري إنشاء الحساب...' : 'إنشاء حساب والحصول على 5 نقاط'}
+      </button>
+    </div>
+  )}
+
+  {registerMessage && <p className="account-message">{registerMessage}</p>}
+</section>
         <div className="products">{filtered.map(p => <article className="product" key={p.id}>
           <div className="product-img">
   {mainMedia(p) ? (
