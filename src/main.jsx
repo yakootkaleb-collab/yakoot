@@ -7,7 +7,6 @@ import {
   LockKeyhole, Settings, Tags, Save, ImagePlus, RefreshCw
 } from 'lucide-react';
 import './style.css';
-
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 const sb = supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabaseKey) : null;
@@ -1333,6 +1332,24 @@ const deleteOrder = async id => {
             <b>{customer.full_name}</b>
             <small>{customer.phone}</small>
             <strong>{customer.points} نقطة</strong>
+
+<div className="order-actions">
+  <button
+    type="button"
+    disabled={customerBusy}
+    onClick={() => changeCustomerPoints(customer, 10)}
+  >
+    +10 نقاط
+  </button>
+
+  <button
+    type="button"
+    disabled={customerBusy || customer.points < 10}
+    onClick={() => changeCustomerPoints(customer, -10)}
+  >
+    -10 نقاط
+  </button>
+</div>
           </div>
         </div>
       ))
