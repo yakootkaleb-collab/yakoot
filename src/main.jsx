@@ -1026,7 +1026,7 @@ const deleteOrder = async id => {
     )
   }
 >
-  {Number(p.stock) ? 'أضف للعربه' : 'نفد المخزون'}
+  {Number(p.stock) ? 'أضف للعربة' : 'نفد المخزون'}
   <Plus size={16}/>
 </button>
           </div>
@@ -1035,7 +1035,7 @@ const deleteOrder = async id => {
       </section>
     </>}
     {page === 'cart' && <main className="panel"><h2>عربة تسوق</h2>
-      {!cart.length ? <p className="empty">العربه فارغة حاليًا.</p> : <>
+      {!cart.length ? <p className="empty">عربة التسوق فارغة حاليًا.</p> : <>
         <div className="cart-list">{cart.map(item => <div className="cart-row" key={item.cartKey}>
           <div className="mini-img">{(item.image || item.image_url) ? <img src={item.image || item.image_url} alt={item.name}/> : <span>Y</span>}</div>
           <div className="grow"><b>{item.name}</b><small>{money(item.price)}</small>
