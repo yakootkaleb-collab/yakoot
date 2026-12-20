@@ -414,7 +414,53 @@ const loadCustomerAccounts = async () => {
   setRegisterData({ full_name: '', phone: '', pin: '' });
   setRegisterMessage('تم إنشاء حسابك بنجاح! حصلت على 5 نقاط 🎉');
 };
-  
+  const loginCustomer = async () => {
+  if (!sb || loginBusy) return;
+
+  const phone = loginData.phone.trim();
+  const pin = loginData.pin.trim();
+
+  if (!/^01[0-9]{9}$/.test(phone) || !/^[0-9]{4}$/.test(pin)) {
+    setRegisterMessage('تأكد من رقم الهاتف والرقم السري');
+    return;
+  }
+
+  setLoginBusy(true);
+  setRegisterMessage('');
+
+  const { data, error } = await sb.rpc(
+    'login_yakoot_customer_secure',
+    {
+      p_phone: phone,
+      p_pin: pin
+    }
+  );
+
+  setLoginBusy(false);
+
+  if (error || !data || !data.length) {
+    setRegisterMessage('رقم الهاتف أو الرقم السري غير صحيح');
+    return;
+  }
+
+  const account = Array.isArray(data) ? data[0] : data;
+
+  localStorage.setItem(
+    'yakoot_customer_access',
+    account.access_token
+  );
+
+  setCustomerProfile({
+    full_name: account.full_name,
+    phone,
+    points: account.points,
+    invite_code: account.invite_code,
+    access_token: account.access_token
+  });
+
+  setLoginData({ phone: '', pin: '' });
+  setRegisterMessage('تم تسجيل الدخول بنجاح 🎉');
+};
   useEffect(() => {
     const restoreCustomer = async () => {
       if (!sb) return;
