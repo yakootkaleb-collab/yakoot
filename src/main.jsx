@@ -443,7 +443,33 @@ const loadCustomerAccounts = async () => {
 
     restoreCustomer();
   }, []);
+useEffect(() => {
+  const accessToken = localStorage.getItem('yakoot_customer_access');
 
+  if (!sb || !accessToken) return;
+
+  let active = true;
+
+  const restoreCustomer = async () => {
+    const { data, error } = await sb.rpc(
+      'get_yakoot_customer_profile',
+      { p_access_token: accessToken }
+    );
+
+    if (!active || error || !data) return;
+
+    setCustomerProfile({
+      ...data,
+      access_token: accessToken
+    });
+  };
+
+  restoreCustomer();
+
+  return () => {
+    active = false;
+  };
+}, []);
   const changeCustomerPoints = async (customer, amount) => {
   if (!sb || !isAdmin) return;
 
