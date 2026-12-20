@@ -1172,7 +1172,10 @@ const deleteOrder = async id => {
     <div className="account-tabs">
       <button
         className="gold"
-        onClick={() => setRegisterMessage('register')}
+       onClick={() => {
+  setAccountMode('register');
+  setRegisterMessage('');
+}}
       >
         إنشاء حساب جديد
       </button>
