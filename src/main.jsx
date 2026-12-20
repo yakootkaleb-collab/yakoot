@@ -106,6 +106,14 @@ const getShippingFee = governorate => {
 function App() {
   const [products, setProducts] = useState([]);
   const [orders, setOrders] = useState([]);
+  const [customerAccounts, setCustomerAccounts] = useState([]);
+const [customerSearch, setCustomerSearch] = useState('');
+const [customerBusy, setCustomerBusy] = useState(false);
+const [customerDraft, setCustomerDraft] = useState({
+  full_name: '',
+  phone: '',
+  points: 0
+});
   const [categories, setCategories] = useState([]);
   const [cart, setCart] = useState(() => {
   const savedCart = localRead(customerCartKey, []);
