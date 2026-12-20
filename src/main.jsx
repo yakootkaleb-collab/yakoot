@@ -343,6 +343,72 @@ const loadCustomerAccounts = async () => {
 
   setCustomerBusy(false);
 };
+  const registerCustomer = async () => {
+  if (!sb || registerBusy) return;
+
+  const full_name = registerData.full_name.trim();
+  const phone = registerData.phone.trim();
+  const pin = registerData.pin.trim();
+
+  if (full_name.length < 2) {
+    setRegisterMessage('اكتب الاسم بشكل صحيح');
+    return;
+  }
+
+  if (!/^01[0-9]{9}$/.test(phone)) {
+    setRegisterMessage('اكتب رقم هاتف مصري صحيح');
+    return;
+  }
+
+  if (!/^[0-9]{4}$/.test(pin)) {
+    setRegisterMessage('الرقم السري يجب أن يكون 4 أرقام');
+    return;
+  }
+
+  setRegisterBusy(true);
+  setRegisterMessage('');
+
+  const { data, error } = await sb.rpc(
+    'register_yakoot_customer_secure',
+    {
+      p_full_name: full_name,
+      p_phone: phone,
+      p_pin: pin
+    }
+  );
+
+  setRegisterBusy(false);
+
+  if (error) {
+    setRegisterMessage(error.message.includes('مسجل')
+      ? 'رقم الهاتف مسجل بالفعل'
+      : `تعذر إنشاء الحساب: ${error.message}`);
+    return;
+  }
+
+  const account = Array.isArray(data) ? data[0] : data;
+
+  if (!account?.access_token) {
+    setRegisterMessage('تم التسجيل لكن تعذر استلام بيانات الحساب');
+    return;
+  }
+
+  localStorage.setItem(
+    'yakoot_customer_access',
+    account.access_token
+  );
+
+  setCustomerProfile({
+    full_name,
+    phone,
+    points: account.points,
+    invite_code: account.invite_code,
+    access_token: account.access_token
+  });
+
+  setRegisterData({ full_name: '', phone: '', pin: '' });
+  setRegisterMessage('تم إنشاء حسابك بنجاح! حصلت على 5 نقاط 🎉');
+};
   const changeCustomerPoints = async (customer, amount) => {
   if (!sb || !isAdmin) return;
 
