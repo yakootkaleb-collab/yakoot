@@ -106,6 +106,14 @@ function App() {
   const [products, setProducts] = useState([]);
   const [orders, setOrders] = useState([]);
   const [customerAccounts, setCustomerAccounts] = useState([]);
+  const [customerProfile, setCustomerProfile] = useState(null);
+const [registerData, setRegisterData] = useState({
+  full_name: '',
+  phone: '',
+  pin: ''
+});
+const [registerBusy, setRegisterBusy] = useState(false);
+const [registerMessage, setRegisterMessage] = useState('');
 const [customerSearch, setCustomerSearch] = useState('');
 const [customerBusy, setCustomerBusy] = useState(false);
 const [customerDraft, setCustomerDraft] = useState({
