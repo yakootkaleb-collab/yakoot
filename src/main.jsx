@@ -1184,6 +1184,7 @@ const deleteOrder = async id => {
         <div className="admin-tabs">
           <button className={adminTab === 'products' ? 'sel' : ''} onClick={() => setAdminTab('products')}><Package size={16}/> المنتجات</button>
           <button className={adminTab === 'orders' ? 'sel' : ''} onClick={() => setAdminTab('orders')}><ClipboardList size={16}/> الطلبات ({orders.length})</button>
+          <button className={adminTab === 'customers' ? 'sel' : ''} onClick={() => setAdminTab('customers')}><ShoppingBag size={16}/> العملاء والنقاط ({customerAccounts.length})</button>
           <button className={adminTab === 'categories' ? 'sel' : ''} onClick={() => setAdminTab('categories')}><Tags size={16}/> الأقسام</button>
           <button className={adminTab === 'settings' ? 'sel' : ''} onClick={() => setAdminTab('settings')}><Settings size={16}/> إعدادات المتجر</button>
         </div>
