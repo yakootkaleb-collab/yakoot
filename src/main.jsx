@@ -587,7 +587,43 @@ useEffect(() => {
     checkAdmin();
     return () => { cancelled = true; };
   }, [session]);
+useEffect(() => {
+  let cancelled = false;
 
+  const restoreCustomer = async () => {
+    if (!sb) return;
+
+    const accessToken = localStorage.getItem('yakoot_customer_access');
+    if (!accessToken) return;
+
+    const { data, error } = await sb.rpc(
+      'get_yakoot_customer_profile',
+      { p_access_token: accessToken }
+    );
+
+    if (cancelled) return;
+
+    if (error) {
+      if (error.message.includes('مفتاح الوصول غير صحيح')) {
+        localStorage.removeItem('yakoot_customer_access');
+      }
+      return;
+    }
+
+    if (data) {
+      setCustomerProfile({
+        ...data,
+        access_token: accessToken
+      });
+    }
+  };
+
+  restoreCustomer();
+
+  return () => {
+    cancelled = true;
+  };
+}, []);
   const categoriesForView = useMemo(() => [
     'الكل', ...new Set([...categories.map(c => c.name), ...products.map(p => p.category)].filter(Boolean))
   ], [categories, products]);
