@@ -365,7 +365,7 @@ const loadCustomerAccounts = async () => {
   const full_name = registerData.full_name.trim();
   const phone = registerData.phone.trim();
   const pin = registerData.pin.trim();
-
+const inviteCode = registerData.invite_code.trim().toUpperCase();
   if (full_name.length < 2) {
     setRegisterMessage('اكتب الاسم بشكل صحيح');
     return;
