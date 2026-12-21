@@ -1966,9 +1966,7 @@ const deleteOrder = async id => {
             </button>
           )}
         </div>
-      )}
-    </div>
-
+            )}
     </div>
   );
 }
