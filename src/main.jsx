@@ -422,7 +422,12 @@ const inviteCode = registerData.invite_code.trim().toUpperCase();
     access_token: account.access_token
   });
 
-  setRegisterData({ full_name: '', phone: '', pin: '' });
+  setRegisterData({
+  full_name: '',
+  phone: '',
+  pin: '',
+  invite_code: ''
+});
   setRegisterMessage('تم إنشاء حسابك بنجاح! حصلت على 5 نقاط 🎉');
 };
   const loginCustomer = async () => {
