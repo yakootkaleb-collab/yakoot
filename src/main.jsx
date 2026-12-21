@@ -1894,8 +1894,77 @@ const deleteOrder = async id => {
         <textarea className="full" placeholder="ملاحظات (اختياري)" value={form.notes} onChange={e => setForm({ ...form, notes: e.target.value })}/>
       </div>
       <button className="gold wide" disabled={busy}>{busy ? 'جارٍ إرسال الطلب...' : 'تأكيد الطلب'}</button>
-    </form></div>}
+        </form></div>}
+
+    <div className="bottom-nav">
+      <button
+        className={page === 'store' ? 'active' : ''}
+        onClick={() => {
+          setPage('store');
+          setMenuOpen(false);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+      >
+        <Store size={21} />
+        <span>الرئيسية</span>
+      </button>
+
+      <button
+        onClick={() => {
+          setPage('store');
+          setMenuOpen(false);
+          setTimeout(() => {
+            document.querySelector('.customer-account')?.scrollIntoView({
+              behavior: 'smooth'
+            });
+          }, 150);
+        }}
+      >
+        <span className="nav-user-icon">♙</span>
+        <span>حسابك</span>
+      </button>
+
+      <button
+        className={page === 'cart' ? 'active' : ''}
+        onClick={() => {
+          setPage('cart');
+          setMenuOpen(false);
+        }}
+      >
+        <ShoppingBag size={21} />
+        <span>عربة التسوق</span>
+        <em>{cart.reduce((s, x) => s + x.qty, 0)}</em>
+      </button>
+
+      <button
+        className={menuOpen ? 'active' : ''}
+        onClick={() => setMenuOpen(!menuOpen)}
+      >
+        <span className="nav-menu-icon">☰</span>
+        <span>القائمة</span>
+      </button>
+
+      {menuOpen && (
+        <div className="bottom-menu">
+          <button onClick={() => { setPage('favorites'); setMenuOpen(false); }}>
+            <Heart size={17} /> منتجات مهتم بيها
+          </button>
+
+          <button onClick={() => { setPage('tracking'); setMenuOpen(false); }}>
+            <Package size={17} /> متابعة الطلب
+          </button>
+
+          {isAdmin && (
+            <button onClick={() => { setPage('admin'); setMenuOpen(false); }}>
+              <LayoutDashboard size={17} /> الإدارة
+            </button>
+          )}
+        </div>
+      )}
+    </div>
+
   </div>;
+}
 }
 
 createRoot(document.getElementById('root')).render(<App />);
