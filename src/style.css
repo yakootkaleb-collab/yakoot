@@ -968,23 +968,6 @@ footer span {
   max-width: calc(100% - 24px);
   width: max-content;
 }
-.welcome-toast {
-  position: fixed;
-  top: 16px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 9999;
-  background: #111;
-  color: #d4af37;
-  border: 1px solid #d4af37;
-  border-radius: 12px;
-  padding: 12px 20px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-  text-align: center;
-  direction: rtl;
-  max-width: calc(100% - 24px);
-  width: max-content;
-}
 /* YAKOOT CUSTOMER ACCOUNT */
 .customer-account {
   margin: 25px 0;
