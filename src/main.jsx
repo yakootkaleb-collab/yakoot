@@ -1456,8 +1456,51 @@ const deleteOrder = async id => {
         <button className="gold wide" onClick={() => setCheckout(true)}>إتمام الطلب</button>
       </>}
     </main>}
+{page === 'favorites' && (
+  <main className="panel">
+    <h2>❤️ منتجات مهتم بيها</h2>
 
+    {favorites.length === 0 ? (
+      <p className="empty">لم تضف أي منتجات إلى المفضلة حتى الآن.</p>
+    ) : (
+      <div className="products">
+        {products
+          .filter(p => favorites.includes(p.id))
+          .map(p => (
+            <article className="product" key={p.id}>
+              <div className="product-img">
+                {mainMedia(p) ? (
+                  <img src={mainMedia(p)} alt={p.name} />
+                ) : (
+                  <div className="image-placeholder">
+                    <span>YAKOOT</span>
+                    <Package size={40} />
+                  </div>
+                )}
+              </div>
 
+              <div className="product-info">
+                <small>{p.category}</small>
+                <h3>{p.name}</h3>
+                <div className="price">{money(p.price)}</div>
+
+                <button
+                  className="outline"
+                  onClick={() =>
+                    setFavorites(current =>
+                      current.filter(id => id !== p.id)
+                    )
+                  }
+                >
+                  <Heart size={16} /> إزالة من المهتم بها
+                </button>
+              </div>
+            </article>
+          ))}
+      </div>
+    )}
+  </main>
+)}
 {page === 'tracking' && (
   <main className="panel">
     <h2>متابعة طلبك</h2>
