@@ -152,7 +152,14 @@ const [trackingNumber, setTrackingNumber] = useState('');
 const [trackingPhone, setTrackingPhone] = useState('');
 const [trackingResult, setTrackingResult] = useState(null);
 const [trackingBusy, setTrackingBusy] = useState(false);
-  const [favorites, setFavorites] = useState([]);
+  const [favorites, setFavorites] = useState(() => {
+  const saved = localRead(favoritesKey, []);
+  return Array.isArray(saved) ? saved : [];
+});
+
+useEffect(() => {
+  localStorage.setItem(favoritesKey, JSON.stringify(favorites));
+}, [favorites]);
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('الكل');
   const [page, setPage] = useState('store');
