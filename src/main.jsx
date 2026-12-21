@@ -1278,7 +1278,17 @@ const deleteOrder = async id => {
           value={registerData.pin}
           onChange={e => setRegisterData({...registerData, pin: e.target.value})}
         />
-
+        <input
+          placeholder="كود دعوة صديق (اختياري)"
+          type="text"
+          value={registerData.invite_code}
+          onChange={e =>
+            setRegisterData({
+              ...registerData,
+              invite_code: e.target.value.toUpperCase()
+            })
+          }
+        />
         <button
           className="gold"
           onClick={registerCustomer}
