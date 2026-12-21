@@ -1971,6 +1971,5 @@ const deleteOrder = async id => {
 
   </div>;
 }
-}
 
 createRoot(document.getElementById('root')).render(<App />);
