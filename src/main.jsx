@@ -421,7 +421,23 @@ const inviteCode = registerData.invite_code.trim().toUpperCase();
     invite_code: account.invite_code,
     access_token: account.access_token
   });
+let inviteMessage = 'تم إنشاء حسابك بنجاح! حصلت على 5 نقاط 🎉';
 
+if (inviteCode) {
+  const { error: inviteError } = await sb.rpc(
+    'apply_yakoot_invite',
+    {
+      p_access_token: account.access_token,
+      p_invite_code: inviteCode
+    }
+  );
+
+  if (inviteError) {
+    inviteMessage += ` لكن تعذر تطبيق كود الدعوة: ${inviteError.message}`;
+  } else {
+    inviteMessage += ' وتمت إضافة 5 نقاط لصاحب الدعوة 🎁';
+  }
+}
   setRegisterData({
   full_name: '',
   phone: '',
