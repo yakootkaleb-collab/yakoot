@@ -1184,9 +1184,7 @@ const deleteOrder = async id => {
     <h3>🎁 حساب ياقوت والنقاط</h3>
     <p>سجّل حسابك واكسب 5 نقاط هدية عند التسجيل.</p>
   </div>
-
-  {customerProfile ? (
-  {customerProfile ? (
+{customerProfile ? (
   <div className="account-profile">
     <h3>أهلاً {customerProfile.full_name} ❤️</h3>
     <p>رصيدك: <strong>{customerProfile.points} نقطة</strong></p>
@@ -1208,18 +1206,19 @@ const deleteOrder = async id => {
     <div className="account-tabs">
       <button
         className="gold"
-       onClick={() => {
-  setAccountMode('register');
-  setRegisterMessage('');
-}}
+        onClick={() => {
+          setAccountMode('register');
+          setRegisterMessage('');
+        }}
       >
         إنشاء حساب جديد
       </button>
+
       <button
         onClick={() => {
-  setAccountMode('login');
-  setRegisterMessage('');
-}}
+          setAccountMode('login');
+          setRegisterMessage('');
+        }}
       >
         تسجيل الدخول
       </button>
@@ -1232,12 +1231,14 @@ const deleteOrder = async id => {
           value={registerData.full_name}
           onChange={e => setRegisterData({...registerData, full_name: e.target.value})}
         />
+
         <input
           placeholder="رقم الهاتف"
           inputMode="numeric"
           value={registerData.phone}
           onChange={e => setRegisterData({...registerData, phone: e.target.value})}
         />
+
         <input
           placeholder="رقم سري من 4 أرقام"
           type="password"
@@ -1246,6 +1247,7 @@ const deleteOrder = async id => {
           value={registerData.pin}
           onChange={e => setRegisterData({...registerData, pin: e.target.value})}
         />
+
         <button
           className="gold"
           onClick={registerCustomer}
@@ -1262,6 +1264,7 @@ const deleteOrder = async id => {
           value={loginData.phone}
           onChange={e => setLoginData({...loginData, phone: e.target.value})}
         />
+
         <input
           placeholder="الرقم السري"
           type="password"
@@ -1270,6 +1273,7 @@ const deleteOrder = async id => {
           value={loginData.pin}
           onChange={e => setLoginData({...loginData, pin: e.target.value})}
         />
+
         <button
           className="gold"
           onClick={loginCustomer}
@@ -1280,8 +1284,8 @@ const deleteOrder = async id => {
       </>
     )}
 
-    {registerMessage && registerMessage !== 'register' && registerMessage !== 'login' && (
-      <p>{registerMessage}</p>
+    {registerMessage && (
+      <p className="account-message">{registerMessage}</p>
     )}
   </div>
 )}
