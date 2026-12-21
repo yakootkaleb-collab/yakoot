@@ -163,6 +163,7 @@ useEffect(() => {
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('الكل');
   const [page, setPage] = useState('store');
+  const [menuOpen, setMenuOpen] = useState(false);
   const [adminTab, setAdminTab] = useState('products');
   const [session, setSession] = useState(null);
   const [isAdmin, setIsAdmin] = useState(false);
