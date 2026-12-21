@@ -1911,14 +1911,20 @@ const deleteOrder = async id => {
 
       <button
         onClick={() => {
-          setPage('store');
-          setMenuOpen(false);
-          setTimeout(() => {
-            document.querySelector('.customer-account')?.scrollIntoView({
-              behavior: 'smooth'
-            });
-          }, 150);
-        }}
+  setPage('store');
+  setMenuOpen(false);
+
+  setTimeout(() => {
+    const accountSection = document.querySelector('.customer-account');
+
+    if (accountSection) {
+      accountSection.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+      });
+    }
+  }, 300);
+}}
       >
         <span className="nav-user-icon">♙</span>
         <span>حسابك</span>
