@@ -444,7 +444,7 @@ if (inviteCode) {
   pin: '',
   invite_code: ''
 });
-  setRegisterMessage('تم إنشاء حسابك بنجاح! حصلت على 5 نقاط 🎉');
+  setRegisterMessage(inviteMessage);
 };
   const loginCustomer = async () => {
   if (!sb || loginBusy) return;
