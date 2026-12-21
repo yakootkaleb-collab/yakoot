@@ -112,7 +112,8 @@ function App() {
 const [registerData, setRegisterData] = useState({
   full_name: '',
   phone: '',
-  pin: ''
+  pin: '',
+  invite_code: ''
 });
 const [registerBusy, setRegisterBusy] = useState(false);
   const [loginData, setLoginData] = useState({
