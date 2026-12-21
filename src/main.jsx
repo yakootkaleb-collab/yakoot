@@ -1190,7 +1190,7 @@ const deleteOrder = async id => {
 )}
 <section className="customer-account">
   <div className="account-heading">
-    <h3>🎁 حساب ياقوت والنقاط</h3>
+    <h3>🎁 مكافآت ياقوت</h3>
     <p>سجّل حسابك واكسب 5 نقاط هدية عند التسجيل.</p>
   </div>
 {customerProfile ? (
