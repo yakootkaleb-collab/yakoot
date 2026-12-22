@@ -1307,9 +1307,7 @@ const deleteOrder = async id => {
           onChange={e => setLoginData({...loginData, phone: e.target.value})}
         />
 
-        <input
-
-{customerAccountOpen ? (
+                <input />
   <section className="customer-account">
     <button
       type="button"
