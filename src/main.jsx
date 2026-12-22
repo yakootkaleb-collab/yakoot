@@ -1424,6 +1424,7 @@ const deleteOrder = async id => {
         {filtered.length === 0 && <p className="empty">لا توجد منتجات مطابقة</p>}
       </section>
     </>}
+    {page === 'account' && (
     {page === 'cart' && <main className="panel"><h2>عربة التسوق</h2>
       {!cart.length ? <p className="empty">عربة التسوق فارغة حاليًا.</p> : <>
         <div className="cart-list">{cart.map(item => <div className="cart-row" key={item.cartKey}>
