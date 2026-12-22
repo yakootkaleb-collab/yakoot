@@ -1528,56 +1528,7 @@ const deleteOrder = async id => {
             onClick={() => {
               setAccountMode('register');
               setRegisterMessage('');
-            }}
-          >
-            إنشاء حساب جديد
-          </button>
 
-          <button
-            type="button"
-            className={accountMode === 'login' ? 'gold' : ''}
-            onClick={() => {
-              setAccountMode('login');
-              setRegisterMessage('');
-            }}
-          >
-            تسجيل الدخول
-          </button>
-        </div>
-
-        {accountMode === 'register' ? (
-          <>
-            <input
-              placeholder="الاسم بالكامل"
-              value={registerData.full_name}
-              onChange={e => setRegisterData({...registerData, full_name: e.target.value})}
-            />
-
-            <input
-              placeholder="رقم الهاتف"
-              inputMode="numeric"
-              value={registerData.phone}
-              onChange={e => setRegisterData({...registerData, phone: e.target.value})}
-            />
-
-            <input
-              placeholder="رقم سري من 4 أرقام"
-              type="password"
-              inputMode="numeric"
-              maxLength={4}
-              value={registerData.pin}
-              onChange={e => setRegisterData({...registerData, pin: e.target.value})}
-            />
-
-            <input
-              placeholder="كود دعوة صديق (اختياري)"
-              type="text"
-              value={registerData.invite_code}
-              onChange={e =>
-                setRegisterData({
-                  ...registerData,
-                  invite_code: e.target.value.toUpperCase()
-                })
               }
             />
 
