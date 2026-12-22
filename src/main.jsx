@@ -1977,25 +1977,16 @@ const deleteOrder = async id => {
       </button>
 
       <button
-        onClick={() => {
-  setPage('store');
-  setMenuOpen(false);
-
-  setTimeout(() => {
-    const accountSection = document.querySelector('.customer-account');
-
-    if (accountSection) {
-      accountSection.scrollIntoView({
-        behavior: 'smooth',
-        block: 'center'
-      });
-    }
-  }, 300);
-}}
-      >
-        <span className="nav-user-icon">♙</span>
-        <span>حسابك</span>
-      </button>
+  className={page === 'account' ? 'active' : ''}
+  onClick={() => {
+    setPage('account');
+    setMenuOpen(false);
+    setCustomerAccountOpen(true);
+  }}
+>
+  <span className="nav-user-icon">♙</span>
+  <span>حسابك</span>
+</button>
 
       <button
         className={page === 'cart' ? 'active' : ''}
