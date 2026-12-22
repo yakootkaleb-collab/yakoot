@@ -1289,64 +1289,7 @@ const deleteOrder = async id => {
               placeholder="رقم سري من 4 أرقام"
               type="password"
               inputMode="numeric"
-              maxLength={4}
-              value={registerData.pin}
-              onChange={e => setRegisterData({...registerData, pin: e.target.value})}
-            />
 
-            <button
-              className="gold"
-              type="button"
-              onClick={registerCustomer}
-              disabled={registerBusy}
-            >
-              {registerBusy ? 'جاري إنشاء الحساب...' : 'إنشاء حساب والحصول على 5 نقاط'}
-            </button>
-          </>
-        ) : (
-          <>
-            <input
-              placeholder="رقم الهاتف"
-              inputMode="numeric"
-              value={loginData.phone}
-              onChange={e => setLoginData({...loginData, phone: e.target.value})}
-            />
-
-            <input
-              placeholder="الرقم السري المكون من 4 أرقام"
-              type="password"
-              inputMode="numeric"
-              maxLength={4}
-              value={loginData.pin}
-              onChange={e => setLoginData({...loginData, pin: e.target.value})}
-            />
-
-            <button
-              className="gold"
-              type="button"
-              onClick={loginCustomer}
-              disabled={loginBusy}
-            >
-              {loginBusy ? 'جارٍ تسجيل الدخول...' : 'تسجيل الدخول'}
-            </button>
-          </>
-        )}
-
-        {registerMessage && (
-          <p className="account-message">{registerMessage}</p>
-        )}
-      </div>
-    )}
-  </section>
-) : (
-  <button
-    type="button"
-    className="account-reopen"
-    onClick={() => setCustomerAccountOpen(true)}
-  >
-    🎁 مكافآت ياقوت
-  </button>
-)}
         
 
         <div className="products">{filtered.map(p => <article className="product" key={p.id}>
