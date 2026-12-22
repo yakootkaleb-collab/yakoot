@@ -1486,6 +1486,152 @@ const deleteOrder = async id => {
     {favorites.length === 0 ? (
       <p className="empty">لم تضف أي منتجات إلى المفضلة حتى الآن.</p>
     ) : (
+    {customerAccountOpen ? (
+  <section className="customer-account">
+    <button
+      type="button"
+      className="account-close"
+      onClick={() => setCustomerAccountOpen(false)}
+      aria-label="إغلاق"
+    >
+      ×
+    </button>
+
+    <div className="account-heading">
+      <h3>🎁 مكافآت ياقوت</h3>
+      <p>سجّل حسابك واكسب 5 نقاط هدية عند التسجيل.</p>
+    </div>
+
+    {customerProfile ? (
+      <div className="account-profile">
+        <h3>أهلاً {customerProfile.full_name} ❤️</h3>
+        <p>رصيدك: <strong>{customerProfile.points} نقطة</strong></p>
+        <p>كود دعوتك: <strong>{customerProfile.invite_code}</strong></p>
+        <p>قيمة نقاطك: {customerProfile.points * 2} جنيه</p>
+
+        <button
+          className="gold"
+          onClick={() => {
+            localStorage.removeItem('yakoot_customer_access');
+            setCustomerProfile(null);
+          }}
+        >
+          تسجيل الخروج
+        </button>
+      </div>
+    ) : (
+      <div className="account-form">
+        <div className="account-tabs">
+          <button
+            type="button"
+            className={accountMode === 'register' ? 'gold' : ''}
+            onClick={() => {
+              setAccountMode('register');
+              setRegisterMessage('');
+            }}
+          >
+            إنشاء حساب جديد
+          </button>
+
+          <button
+            type="button"
+            className={accountMode === 'login' ? 'gold' : ''}
+            onClick={() => {
+              setAccountMode('login');
+              setRegisterMessage('');
+            }}
+          >
+            تسجيل الدخول
+          </button>
+        </div>
+
+        {accountMode === 'register' ? (
+          <>
+            <input
+              placeholder="الاسم بالكامل"
+              value={registerData.full_name}
+              onChange={e => setRegisterData({...registerData, full_name: e.target.value})}
+            />
+
+            <input
+              placeholder="رقم الهاتف"
+              inputMode="numeric"
+              value={registerData.phone}
+              onChange={e => setRegisterData({...registerData, phone: e.target.value})}
+            />
+
+            <input
+              placeholder="رقم سري من 4 أرقام"
+              type="password"
+              inputMode="numeric"
+              maxLength={4}
+              value={registerData.pin}
+              onChange={e => setRegisterData({...registerData, pin: e.target.value})}
+            />
+
+            <input
+              placeholder="كود دعوة صديق (اختياري)"
+              type="text"
+              value={registerData.invite_code}
+              onChange={e =>
+                setRegisterData({
+                  ...registerData,
+                  invite_code: e.target.value.toUpperCase()
+                })
+              }
+            />
+
+            <button
+              className="gold"
+              onClick={registerCustomer}
+              disabled={registerBusy}
+            >
+              {registerBusy ? 'جاري إنشاء الحساب...' : 'إنشاء حساب والحصول على 5 نقاط'}
+            </button>
+          </>
+        ) : (
+          <>
+            <input
+              placeholder="رقم الهاتف"
+              inputMode="numeric"
+              value={loginData.phone}
+              onChange={e => setLoginData({...loginData, phone: e.target.value})}
+            />
+
+            <input
+              placeholder="الرقم السري"
+              type="password"
+              inputMode="numeric"
+              maxLength={4}
+              value={loginData.pin}
+              onChange={e => setLoginData({...loginData, pin: e.target.value})}
+            />
+
+            <button
+              className="gold"
+              onClick={loginCustomer}
+              disabled={loginBusy}
+            >
+              {loginBusy ? 'جاري تسجيل الدخول...' : 'دخول إلى حسابي'}
+            </button>
+          </>
+        )}
+
+        {registerMessage && (
+          <p className="account-message">{registerMessage}</p>
+        )}
+      </div>
+    )}
+  </section>
+) : (
+  <button
+    type="button"
+    className="account-reopen"
+    onClick={() => setCustomerAccountOpen(true)}
+  >
+    🎁 مكافآت ياقوت
+  </button>
+)}
       <div className="products">
         {products
           .filter(p => favorites.includes(p.id))
