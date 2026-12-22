@@ -1212,38 +1212,6 @@ const deleteOrder = async id => {
   </div>
 )}
         
-    {accountMode === 'register' ? (
-      <>
-        <input
-          placeholder="الاسم بالكامل"
-          value={registerData.full_name}
-          onChange={e => setRegisterData({...registerData, full_name: e.target.value})}
-        />
-
-        <input
-          placeholder="رقم الهاتف"
-          inputMode="numeric"
-          value={registerData.phone}
-          onChange={e => setRegisterData({...registerData, phone: e.target.value})}
-        />
-
-        <input
-          placeholder="رقم سري من 4 أرقام"
-          type="password"
-          inputMode="numeric"
-          maxLength={4}
-          value={registerData.pin}
-          onChange={e => setRegisterData({...registerData, pin: e.target.value})}
-        />
-        <input
-          placeholder="كود دعوة صديق (اختياري)"
-          type="text"
-          value={registerData.invite_code}
-          onChange={e =>
-            setRegisterData({
-              ...registerData,
-              invite_code: e.target.value.toUpperCase()
-            })
           }
         />
         <button
@@ -1282,7 +1250,7 @@ const deleteOrder = async id => {
     {customerProfile ? (
       <div className="account-profile">
         <h3>أهلاً {customerProfile.full_name} ❤️</h3>
-        <p>رصيدك: <strong>{customerProfile.points} نقطة</strong></p>
+        <p>رصيدك: <strong>customerProfile.points} نقطة</strong></p>
         <p>كود دعوتك: <strong>{customerProfile.invite_code}</strong></p>
         <p>قيمة نقاطك: {customerProfile.points * 2} جنيه</p>
 
