@@ -1752,21 +1752,39 @@ const deleteOrder = async id => {
             <small>{customer.phone}</small>
             <strong>{customer.points} نقطة</strong>
 
-<div className="order-actions">
+<div className="customer-points-actions">
+  <input
+    type="number"
+    min="1"
+    step="1"
+    placeholder="عدد النقاط"
+    value={customer.pointsAmount || ''}
+    onChange={(e) => {
+      const value = e.target.value;
+      setCustomerAccounts(prev =>
+        prev.map(c =>
+          c.id === customer.id
+            ? { ...c, pointsAmount: value }
+            : c
+        )
+      );
+    }}
+  />
+
   <button
     type="button"
-    disabled={customerBusy}
-    onClick={() => changeCustomerPoints(customer, 10)}
+    disabled={customerBusy || !Number.isInteger(Number(customer.pointsAmount)) || Number(customer.pointsAmount) <= 0}
+    onClick={() => changeCustomerPoints(customer, Number(customer.pointsAmount))}
   >
-    +10 نقاط
+    إضافة نقاط
   </button>
 
   <button
     type="button"
-    disabled={customerBusy || customer.points < 10}
-    onClick={() => changeCustomerPoints(customer, -10)}
+    disabled={customerBusy || !Number.isInteger(Number(customer.pointsAmount)) || Number(customer.pointsAmount) <= 0 || Number(customer.pointsAmount) > Number(customer.points || 0)}
+    onClick={() => changeCustomerPoints(customer, -Number(customer.pointsAmount))}
   >
-    -10 نقاط
+    خصم نقاط
   </button>
 </div>
           </div>
