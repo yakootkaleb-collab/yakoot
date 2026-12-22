@@ -1137,3 +1137,79 @@ footer span {
 body {
   padding-bottom: 75px;
 }
+/* YAKOOT CUSTOMER ACCOUNT - COMPACT */
+.customer-account {
+  position: relative;
+  max-width: 420px;
+  margin: 15px auto;
+  padding: 16px;
+  border-radius: 14px;
+}
+
+.account-close {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid #d6b66e;
+  border-radius: 50%;
+  background: transparent;
+  color: #d6b66e;
+  font-size: 23px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.account-heading {
+  margin-bottom: 12px;
+  padding-left: 25px;
+}
+
+.account-heading h3 {
+  font-size: 17px;
+}
+
+.account-heading p {
+  font-size: 12px;
+  margin-bottom: 0;
+}
+
+.account-tabs {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.account-tabs button {
+  flex: 1;
+  width: 50%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 9px 5px;
+  border: 1px solid #d6b66e;
+  border-radius: 9px;
+  background: #171717;
+  color: #fff;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.account-tabs button.gold {
+  background: #d6b66e;
+  color: #171717;
+}
+
+.account-reopen {
+  display: block;
+  margin: 12px auto;
+  padding: 10px 18px;
+  border: 1px solid #d6b66e;
+  border-radius: 10px;
+  background: #171717;
+  color: #d6b66e;
+  font-weight: bold;
+  cursor: pointer;
+}
