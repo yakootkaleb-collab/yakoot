@@ -1211,51 +1211,7 @@ const deleteOrder = async id => {
       ))}
   </div>
 )}
-<section className="customer-account">
-  <div className="account-heading">
-    <h3>🎁 مكافآت ياقوت</h3>
-    <p>سجّل حسابك واكسب 5 نقاط هدية عند التسجيل.</p>
-  </div>
-{customerProfile ? (
-  <div className="account-profile">
-    <h3>أهلاً {customerProfile.full_name} ❤️</h3>
-    <p>رصيدك: <strong>{customerProfile.points} نقطة</strong></p>
-    <p>كود دعوتك: <strong>{customerProfile.invite_code}</strong></p>
-    <p>قيمة نقاطك: {customerProfile.points * 2} جنيه</p>
-
-    <button
-      className="gold"
-      onClick={() => {
-        localStorage.removeItem('yakoot_customer_access');
-        setCustomerProfile(null);
-      }}
-    >
-      تسجيل الخروج
-    </button>
-  </div>
-) : (
-  <div className="account-form">
-    <div className="account-tabs">
-      <button
-        className="gold"
-        onClick={() => {
-          setAccountMode('register');
-          setRegisterMessage('');
-        }}
-      >
-        إنشاء حساب جديد
-      </button>
-
-      <button
-        onClick={() => {
-          setAccountMode('login');
-          setRegisterMessage('');
-        }}
-      >
-        تسجيل الدخول
-      </button>
-    </div>
-
+        
     {accountMode === 'register' ? (
       <>
         <input
