@@ -1425,6 +1425,209 @@ const deleteOrder = async id => {
       </section>
     </>}
     
+{page === 'account' && (
+  <main className="panel customer-account-page">
+    <h2>حسابك في ياقوت</h2>
+
+    {!customerProfile ? (
+      <section className="account-form">
+        <h3>مرحبًا بك في YAKOOT STORE</h3>
+        <div className="account-tabs">
+          <button
+            type="button"
+            className={accountMode === 'register' ? 'gold' : ''}
+            onClick={() => {
+              setAccountMode('register');
+              setRegisterMessage('');
+            }}
+          >
+            إنشاء حساب جديد
+          </button>
+          <button
+            type="button"
+            className={accountMode === 'login' ? 'gold' : ''}
+            onClick={() => {
+              setAccountMode('login');
+              setRegisterMessage('');
+            }}
+          >
+            تسجيل الدخول
+          </button>
+        </div>
+
+        {accountMode === 'register' ? (
+          <>
+            <input
+              placeholder="الاسم بالكامل"
+              value={registerData.full_name}
+              onChange={e => setRegisterData({
+                ...registerData,
+                full_name: e.target.value
+              })}
+            />
+            <input
+              placeholder="رقم الهاتف"
+              inputMode="numeric"
+              value={registerData.phone}
+              onChange={e => setRegisterData({
+                ...registerData,
+                phone: e.target.value
+              })}
+            />
+            <input
+              placeholder="رقم سري من 4 أرقام"
+              type="password"
+              maxLength={4}
+              value={registerData.pin}
+              onChange={e => setRegisterData({
+                ...registerData,
+                pin: e.target.value
+              })}
+            />
+            <input
+              placeholder="كود دعوة (اختياري)"
+              value={registerData.invite_code}
+              onChange={e => setRegisterData({
+                ...registerData,
+                invite_code: e.target.value
+              })}
+            />
+            <button
+              className="gold"
+              type="button"
+              onClick={registerCustomer}
+              disabled={registerBusy}
+            >
+              {registerBusy ? 'جاري إنشاء الحساب...' : 'إنشاء حساب والحصول على 5 نقاط'}
+            </button>
+          </>
+        ) : (
+          <>
+            <input
+              placeholder="رقم الهاتف"
+              inputMode="numeric"
+              value={loginData.phone}
+              onChange={e => setLoginData({
+                ...loginData,
+                phone: e.target.value
+              })}
+            />
+            <input
+              placeholder="الرقم السري"
+              type="password"
+              maxLength={4}
+              value={loginData.pin}
+              onChange={e => setLoginData({
+                ...loginData,
+                pin: e.target.value
+              })}
+            />
+            <button
+              className="gold"
+              type="button"
+              onClick={loginCustomer}
+              disabled={loginBusy}
+            >
+              {loginBusy ? 'جارٍ تسجيل الدخول...' : 'تسجيل الدخول'}
+            </button>
+          </>
+        )}
+
+        {registerMessage && (
+          <p className="account-message">{registerMessage}</p>
+        )}
+      </section>
+    ) : (
+      <>
+        <section className="account-profile">
+          <div className="account-avatar">Y</div>
+          <h3>{customerProfile.full_name}</h3>
+          <p>{customerProfile.phone}</p>
+        </section>
+
+        <section className="account-points">
+          <h3>رصيد نقاطك</h3>
+          <strong>{Number(customerProfile.points || 0)} نقطة</strong>
+          <p>قيمة نقاطك: {money(Number(customerProfile.points || 0) * 2)}</p>
+        </section>
+
+        <section className="account-invite">
+          <h3>كود الدعوة الخاص بك</h3>
+          <strong>{customerProfile.invite_code || '—'}</strong>
+          <button
+            type="button"
+            className="outline"
+            onClick={() => {
+              navigator.clipboard.writeText(customerProfile.invite_code || '');
+              notify('تم نسخ كود الدعوة.');
+            }}
+          >
+            نسخ كود الدعوة
+          </button>
+        </section>
+
+        <section className="account-favorites">
+          <h3>منتجاتك المفضلة ❤️</h3>
+          <div className="products">
+            {products
+              .filter(p => favorites.includes(p.id))
+              .map(p => (
+                <article className="product" key={p.id}>
+                  <div className="product-img">
+                    {mainMedia(p) ? (
+                      <img src={mainMedia(p)} alt={p.name} />
+                    ) : (
+                      <div className="image-placeholder">YAKOOT</div>
+                    )}
+                  </div>
+                  <div className="product-info">
+                    <h3>{p.name}</h3>
+                    <div className="price">{money(p.price)}</div>
+                    <button
+                      className="outline"
+                      onClick={() => setFavorites(current =>
+                        current.filter(id => id !== p.id)
+                      )}
+                    >
+                      إزالة من المفضلة
+                    </button>
+                  </div>
+                </article>
+              ))}
+          </div>
+          {favorites.filter(id => products.some(p => p.id === id)).length === 0 && (
+            <p className="empty">لم تضف منتجات للمفضلة بعد.</p>
+          )}
+        </section>
+
+        <section className="account-orders">
+          <h3>مشترياتك وطلباتك</h3>
+          <p>يمكنك متابعة طلباتك من صفحة متابعة الطلب باستخدام رقم الطلب ورقم الهاتف.</p>
+          <button
+            className="outline"
+            onClick={() => setPage('tracking')}
+          >
+            متابعة طلباتي
+          </button>
+        </section>
+
+        <button
+          className="outline"
+          type="button"
+          onClick={() => {
+            localStorage.removeItem('yakoot_customer_access');
+            setCustomerProfile(null);
+            setPage('store');
+            setRegisterMessage('');
+          }}
+        >
+          تسجيل الخروج
+        </button>
+      </>
+    )}
+  </main>
+)}
+
     {page === 'cart' && <main className="panel"><h2>عربة التسوق</h2>
       {!cart.length ? <p className="empty">عربة التسوق فارغة حاليًا.</p> : <>
         <div className="cart-list">{cart.map(item => <div className="cart-row" key={item.cartKey}>
