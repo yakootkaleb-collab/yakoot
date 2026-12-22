@@ -2143,4 +2143,3 @@ const deleteOrder = async id => {
   ;
 }
 createRoot(document.getElementById('root')).render(<App />);
-{customerAccountOpen ? (
