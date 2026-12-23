@@ -368,33 +368,40 @@ parent_category_id: p.categories?.parent_id || null,
     setDraftSettings(values);
   };
 const loadCustomerOrders = async () => {
-  const accessToken = customerProfile?.access_token;
-
-  if (!sb || !accessToken) {
+  if (!sb) {
     setCustomerOrders([]);
     return;
   }
 
-  const { data, error } = await sb.rpc(
-    'get_yakoot_customer_orders',
-    { p_access_token: accessToken }
-  );
+  const accessToken = customerProfile?.access_token;
+
+  const { data, error } = accessToken
+    ? await sb.rpc('get_yakoot_customer_orders', {
+        p_access_token: accessToken
+      })
+    : await sb.rpc('get_yakoot_guest_orders', {
+        p_guest_access_token: getGuestAccessToken()
+      });
 
   if (error) {
-    console.error('تعذر تحميل طلبات العميل:', error);
+    console.error('تعذر تحميل الطلبات:', error);
     return;
   }
 
   setCustomerOrders(Array.isArray(data) ? data : []);
 };
-  useEffect(() => {
-  if (page !== 'cart' || !customerProfile?.access_token) return;
+
+useEffect(() => {
+  if (page !== 'cart') return;
 
   loadCustomerOrders();
 
   const timer = setInterval(() => {
     loadCustomerOrders();
   }, 15000);
+
+  return () => clearInterval(timer);
+}, [page, customerProfile?.access_token]);
 
   return () => clearInterval(timer);
 }, [page, customerProfile?.access_token]);
