@@ -1279,3 +1279,38 @@ body {
     height: 280px;
   }
 }
+/* ضبط السلايدر بعرض الشاشة بالكامل */
+.featured-hero {
+  width: 100vw;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  display: block;
+}
+
+.featured-slide {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: #111;
+}
+
+.featured-slide img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+}
+
+/* إلغاء نقاط التنقل */
+.featured-dots {
+  display: none !important;
+}
