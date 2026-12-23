@@ -106,6 +106,7 @@ const getShippingFee = governorate => {
 function App() {
   const [products, setProducts] = useState([]);
   const [orders, setOrders] = useState([]);
+  const [customerOrders, setCustomerOrders] = useState([]);
   const [customerAccounts, setCustomerAccounts] = useState([]);
   const [customerProfile, setCustomerProfile] = useState(null);
   const [accountMode, setAccountMode] = useState('register');
