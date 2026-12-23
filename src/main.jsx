@@ -1289,7 +1289,11 @@ const deleteOrder = async id => {
   </div>
 )}
 
-        <div className="products">{filtered.map(p => <article className="product" key={p.id}>
+        <div className="products">{filtered.map(p => <article
+  id={`product-${p.id}`}
+  className="product"
+  key={p.id}
+>
           <div className="product-img">
   {mainMedia(p) ? (
     <img src={mainMedia(p)} alt={p.name}/>
