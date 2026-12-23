@@ -1314,3 +1314,94 @@ body {
 .featured-dots {
   display: none !important;
 }
+.customer-orders {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(190, 160, 90, 0.3);
+}
+
+.customer-orders > h2 {
+  margin-bottom: 18px;
+}
+
+.order-card {
+  padding: 16px;
+  margin-bottom: 16px;
+  border: 1px solid rgba(190, 160, 90, 0.3);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.order-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.order-card > p {
+  color: #aaa;
+  font-size: 13px;
+}
+
+.order-progress {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+  margin: 20px 0;
+  direction: rtl;
+}
+
+.order-status-step {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.status-dot {
+  width: 17px;
+  height: 17px;
+  border: 2px solid #777;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: transparent;
+  font-size: 10px;
+}
+
+.status-dot.active {
+  background: #16c45b;
+  border-color: #16c45b;
+  color: white;
+  box-shadow: 0 0 10px rgba(22, 196, 91, 0.65);
+}
+
+.order-status-step small {
+  font-size: 11px;
+  color: #bbb;
+}
+
+.order-status-step:has(.status-dot.active) small {
+  color: #16c45b;
+  font-weight: bold;
+}
+
+.order-items {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 12px;
+}
+
+.order-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 0;
+}
+
+.order-item small {
+  color: #aaa;
+}
