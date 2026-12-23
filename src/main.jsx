@@ -165,6 +165,24 @@ useEffect(() => {
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('الكل');
   const [page, setPage] = useState('store');
+  const featuredSlides = [
+  {
+    id: '58920d11-477e-418c-af66-5ae4506c1506',
+    path: '58920d11-477e-418c-af66-5ae4506c1506/file_0000000013ec82108a16bd0c7a393486.png'
+  },
+  {
+    id: 'f237b66d-0c77-45dd-a137-01ea16047f88',
+    path: 'f237b66d-0c77-45dd-a137-01ea16047f88/file_000000002cac81f49d5d7b19db4a8ec1.png'
+  },
+  {
+    id: '7ac3fd3d-29fe-4d51-bbcf-4c552de5e0a9',
+    path: '7ac3fd3d-29fe-4d51-bbcf-4c552de5e0a9/file_00000000c5988210b5cec14d08e88f4c.png'
+  },
+  {
+    id: '2225d6e7-c5cc-4166-86a2-fa8536e21d99',
+    path: '2225d6e7-c5cc-4166-86a2-fa8536e21d99/file_00000000ede88210b4ab03cd2bcb42cc.png'
+  }
+];
   const [menuOpen, setMenuOpen] = useState(false);
   const [adminTab, setAdminTab] = useState('products');
   const [session, setSession] = useState(null);
