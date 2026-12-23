@@ -262,7 +262,7 @@ useEffect(() => {
     payment_method: 'cash_on_delivery'
   };
 });
-  
+  const [paymentReceipt, setPaymentReceipt] = useState(null);
 useEffect(() => {
   const customerData = {
     name: form.name,
