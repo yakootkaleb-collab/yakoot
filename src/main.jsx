@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createClient } from '@supabase/supabase-js';
 import {
-  ShoppingBag, Search, Heart, Plus, Minus, Trash2, ArrowRight, Package,
+  ShoppingBag, ShoppingCart, Search, Heart, Plus, Minus, Trash2, ArrowRight, Package,
   LogIn, LogOut, LayoutDashboard, Store, ClipboardList, Video, X, Upload,
   LockKeyhole, Settings, Tags, Save, ImagePlus, RefreshCw
 } from 'lucide-react';
