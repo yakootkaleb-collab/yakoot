@@ -1408,3 +1408,11 @@ body {
 .order-item small {
   color: #aaa;
 }
+/* تنسيق عنوان عربة التسوق */
+.cart-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(190, 160, 90, 0.25);
+}
