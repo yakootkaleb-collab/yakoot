@@ -425,7 +425,25 @@ return () => clearInterval(timer);
     if (ord?.error) notify(`تعذر تحميل الطلبات: ${ord.error.message}`);
     if (!pr.error) setProducts((pr.data || []).map(normalizeProduct));
     if (!cr.error) setCategories(cr.data || []);
-    if (ord && !ord.error) setOrders(ord.data || []);
+  if (ord && !ord.error) {
+  setOrders(ord.data || []);
+
+  const urls = {};
+
+  for (const order of ord.data || []) {
+    if (!order.payment_receipt_path) continue;
+
+    const { data, error } = await sb.storage
+      .from('payment-receipts')
+      .createSignedUrl(order.payment_receipt_path, 3600);
+
+    if (!error && data?.signedUrl) {
+      urls[order.id] = data.signedUrl;
+    }
+  }
+
+  setReceiptUrls(urls);
+}
     return !pr.error && !cr.error && (!ord || !ord.error);
   };
 const loadCustomerAccounts = async () => {
