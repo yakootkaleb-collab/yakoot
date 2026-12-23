@@ -1041,10 +1041,11 @@ p_order: {
     });
 
   if (uploadError || !uploadResult?.success) {
-    throw new Error(
-      uploadResult?.error || uploadError?.message || 'تعذر رفع إيصال التحويل'
-    );
-  }
+  console.error('فشل رفع إيصال التحويل:', uploadError || uploadResult?.error);
+  notify(`تم تسجيل طلبك برقم ${orderNumber}، لكن تعذر رفع الإيصال. برجاء التواصل معنا لإرساله.`);
+  setCheckout(false);
+  setBusy(false);
+  return;
 }
       } else {
         setOrders(prev => [{
