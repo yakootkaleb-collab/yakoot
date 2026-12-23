@@ -1671,30 +1671,121 @@ const deleteOrder = async id => {
   </main>
 )}
 
-    {page === 'cart' && <main className="panel"><h2>عربة التسوق</h2>
-      {!cart.length ? <p className="empty">عربة التسوق فارغة حاليًا.</p> : <>
-        <div className="cart-list">{cart.map(item => <div className="cart-row" key={item.cartKey}>
-          <div className="mini-img">{(item.image || item.image_url) ? <img src={item.image || item.image_url} alt={item.name}/> : <span>Y</span>}</div>
-          <div className="grow"><b>{item.name}</b><small>{money(item.price)}</small>
-            <div className="stepper">
-  <button onClick={() => changeQty(item.cartKey, -1)}><Minus size={14}/></button>
-  {item.qty}
-  <button onClick={() => changeQty(item.cartKey, 1)}><Plus size={14}/></button>
-</div>
-</div>
-<button className="icon-btn" onClick={() => removeFromCart(item.cartKey)}>
-  <Trash2 size={17}/>
-</button>
-        </div>)}</div>
-        <div className="total">
-  <span>الشحن</span>
-  <strong>يُحدد بعد إدخال المحافظة</strong>
-</div>
-        <div className="total"><span>الشحن</span><strong>{money(shippingFee)}</strong></div>
-        <div className="total"><span>الإجمالي</span><strong>{money(grandTotal)}</strong></div>
-        <button className="gold wide" onClick={() => setCheckout(true)}>إتمام الطلب</button>
-      </>}
-    </main>}
+{page === 'cart' && <main className="panel">
+  <h2>عربة التسوق</h2>
+
+  {!cart.length ? (
+    <p className="empty">عربة التسوق فارغة حاليًا.</p>
+  ) : (
+    <>
+      <div className="cart-list">
+        {cart.map(item => (
+          <div className="cart-row" key={item.cartKey}>
+            <div className="mini-img">
+              {(item.image || item.image_url)
+                ? <img src={item.image || item.image_url} alt={item.name}/>
+                : <span>Y</span>}
+            </div>
+
+            <div className="grow">
+              <b>{item.name}</b>
+              <small>{money(item.price)}</small>
+              <div className="stepper">
+                <button onClick={() => changeQty(item.cartKey, -1)}>
+                  <Minus size={14}/>
+                </button>
+                {item.qty}
+                <button onClick={() => changeQty(item.cartKey, 1)}>
+                  <Plus size={14}/>
+                </button>
+              </div>
+            </div>
+
+            <button className="icon-btn" onClick={() => removeFromCart(item.cartKey)}>
+              <Trash2 size={17}/>
+            </button>
+          </div>
+        ))}
+      </div>
+
+      <div className="total">
+        <span>الشحن</span>
+        <strong>يُحدد بعد إدخال المحافظة</strong>
+      </div>
+      <div className="total">
+        <span>الشحن</span>
+        <strong>{money(shippingFee)}</strong>
+      </div>
+      <div className="total">
+        <span>الإجمالي</span>
+        <strong>{money(grandTotal)}</strong>
+      </div>
+
+      <button className="gold wide" onClick={() => setCheckout(true)}>
+        إتمام الطلب
+      </button>
+    </>
+  )}
+
+  <div className="customer-orders">
+    <h2>طلباتي المؤكدة</h2>
+
+    {!customerProfile ? (
+      <p className="empty">سجّل الدخول إلى حسابك لعرض طلباتك.</p>
+    ) : customerOrders.length === 0 ? (
+      <p className="empty">لا توجد طلبات مؤكدة حتى الآن.</p>
+    ) : (
+      customerOrders.map(order => {
+        const statuses = [
+          { value: 'new', label: 'جديد' },
+          { value: 'processing', label: 'قيد التجهيز' },
+          { value: 'shipped', label: 'تم الشحن' },
+          { value: 'delivered', label: 'تم التسليم' },
+          { value: 'cancelled', label: 'تم الإلغاء' }
+        ];
+
+        return (
+          <article className="order-card" key={order.id}>
+            <div className="order-heading">
+              <b>طلب رقم: {order.order_number}</b>
+              <strong>{money(order.total)}</strong>
+            </div>
+
+            <p>تاريخ الطلب: {new Date(order.created_at).toLocaleDateString('ar-EG')}</p>
+
+            <h4>حالة الطلب</h4>
+
+            <div className="order-progress">
+              {statuses.map(status => {
+                const active = order.order_status === status.value;
+
+                return (
+                  <div className="order-status-step" key={status.value}>
+                    <span className={`status-dot ${active ? 'active' : ''}`}>
+                      {active ? '●' : ''}
+                    </span>
+                    <small>{status.label}</small>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="order-items">
+              { (order.items || []).map((item, index) => (
+                <div className="order-item" key={item.id || index}>
+                  <span>{item.product_name}</span>
+                  <small>
+                    {item.color} - {item.size} × {item.quantity}
+                  </small>
+                </div>
+              ))}
+            </div>
+          </article>
+        );
+      })
+    )}
+  </div>
+</main>}
 {page === 'favorites' && (
   <main className="panel">
     <h2>❤️ منتجات مهتم بيها</h2>
