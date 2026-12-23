@@ -2068,7 +2068,22 @@ const deleteOrder = async id => {
             </small>
 
             <small>{order.address}</small>
-
+{receiptUrls[order.id] && (
+  <div className="payment-receipt">
+    <b>إيصال التحويل:</b>
+    <a
+      href={receiptUrls[order.id]}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <img
+        src={receiptUrls[order.id]}
+        alt="إيصال تحويل العميل"
+        style={{ width: '180px', display: 'block', marginTop: '8px', borderRadius: '8px' }}
+      />
+    </a>
+  </div>
+)}
             <strong>{money(order.total)}</strong>
           </div>
 
