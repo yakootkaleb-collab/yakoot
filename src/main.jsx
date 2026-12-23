@@ -121,6 +121,7 @@ function App() {
   const [customerOrders, setCustomerOrders] = useState([]);
   const [customerAccounts, setCustomerAccounts] = useState([]);
   const [customerProfile, setCustomerProfile] = useState(null);
+  const [pointsToUse, setPointsToUse] = useState(0);
   const [accountMode, setAccountMode] = useState('register');
   const [customerAccountOpen, setCustomerAccountOpen] = useState(true);
 const [registerData, setRegisterData] = useState({
