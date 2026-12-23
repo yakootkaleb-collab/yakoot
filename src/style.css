@@ -1315,21 +1315,24 @@ body {
   display: none !important;
 }
 .customer-orders {
-  margin-top: 30px;
-  padding-top: 20px;
-  border-top: 1px solid rgba(190, 160, 90, 0.3);
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(190, 160, 90, 0.25);
 }
 
 .customer-orders > h2 {
-  margin-bottom: 18px;
+  font-size: 21px;
+  margin: 0 0 14px;
+  font-weight: 700;
 }
 
 .order-card {
-  padding: 16px;
-  margin-bottom: 16px;
+  padding: 12px;
+  margin-bottom: 12px;
   border: 1px solid rgba(190, 160, 90, 0.3);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.02);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.035);
 }
 
 .order-heading {
