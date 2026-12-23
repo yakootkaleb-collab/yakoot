@@ -1199,19 +1199,62 @@ const deleteOrder = async id => {
     </header>
 
     {page === 'store' && <>
-      <section className="hero">
-        <div className="hero-copy">
-  <span className="eyebrow">YAKOOT COLLECTION</span>
-  <h1>
-    اختار
-    <br />
-    <span>استايلك</span>
-  </h1>
-          <p>اكتشف قطع مختارة بتصميم مميز وراحة تناسب يومك.</p>
-          <button className="gold" onClick={() => document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' })}>تسوق المجموعة <ArrowRight size={17}/></button>
-        </div><div className="hero-symbol">Y<span>✦</span></div>
-      </section>
+      {!showFeatured ? (
+  <section className="hero">
+    <div className="hero-copy">
+      <span className="eyebrow">YAKOOT COLLECTION</span>
+      <h1>
+        اختار
+        <br />
+        <span>استايلك</span>
+      </h1>
+      <p>اكتشف قطع مختارة بتصميم مميز وراحة تناسب يومك.</p>
+      <button
+        className="gold"
+        onClick={() => document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' })}
+      >
+        تسوق المجموعة <ArrowRight size={17}/>
+      </button>
+    </div>
+    <div className="hero-symbol">Y<span>✦</span></div>
+  </section>
+) : (
+  <section className="hero featured-hero">
+    {(() => {
+      const slide = featuredSlides[featuredIndex];
+      const imageUrl = sb.storage
+        .from(mediaBucket)
+        .getPublicUrl(slide.path).data.publicUrl;
 
+      return (
+        <button
+          type="button"
+          className="featured-slide"
+          onClick={() => {
+            setSearch('');
+            setCategory('الكل');
+            document.getElementById(`product-${slide.id}`)
+              ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }}
+        >
+          <img src={imageUrl} alt="YAKOOT COLLECTION" />
+        </button>
+      );
+    })()}
+
+    <div className="featured-dots">
+      {featuredSlides.map((slide, index) => (
+        <button
+          key={slide.id}
+          type="button"
+          className={featuredIndex === index ? 'active' : ''}
+          onClick={() => setFeaturedIndex(index)}
+          aria-label={`الصورة ${index + 1}`}
+        />
+      ))}
+    </div>
+  </section>
+)}
 {showFeatured && (
   <section className="featured-slider">
     {(() => {
