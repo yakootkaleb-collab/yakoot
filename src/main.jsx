@@ -1022,7 +1022,7 @@ p_order: {
         }, ...prev]);
       }
       
-      seCheckout(false);
+      setCheckout(false);
       setForm(prev => ({
   ...prev,
   notes: '',
