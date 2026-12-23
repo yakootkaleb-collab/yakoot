@@ -1243,6 +1243,7 @@ body {
   height: 420px;
   object-fit: contain;
   object-position: center;
+  background: #111;
 }
 
 .featured-dots {
