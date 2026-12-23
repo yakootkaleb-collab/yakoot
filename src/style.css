@@ -770,26 +770,30 @@ footer span {
 .checkout {
   background: #fff;
   border-radius: 13px;
-  padding: 22px;
-  width: min(100%, 560px);
-  max-height: 94vh;
-  overflow: auto;
+  padding: 14px;
+  width: min(100%, 500px);
+  max-height: calc(100dvh - 170px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   position: relative;
 }
 
 .checkout h2 {
   margin-top: 0;
+  margin-bottom: 10px;
+  font-size: 20px;
 }
 
 .checkout .fields {
-  margin: 15px 0;
+  margin: 9px 0;
+  gap: 9px;
 }
 
 .close {
   position: absolute;
-  top: 12px;
-  left: 12px;
-  font-size: 26px;
+  top: 8px;
+  left: 10px;
+  font-size: 24px;
   color: #777;
 }
 
