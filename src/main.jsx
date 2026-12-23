@@ -990,6 +990,9 @@ const changeQty = (cartKey, amount) => {
   address: form.address.trim(),
   access_token: customerProfile?.access_token || null
 },
+    guest_access_token: customerProfile?.access_token
+  ? null
+  : getGuestAccessToken()      
           p_order: {
             id: orderId, order_number: orderNumber, customer_id: customerId,
             customer_name: form.name.trim(), phone: form.phone.trim(),
