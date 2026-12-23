@@ -937,11 +937,16 @@ const changeQty = (cartKey, amount) => {
       }));
       if (sb) {
         const { data: savedOrder, error: orderError } = await sb.rpc('create_yakoot_order', {
-          p_customer: {
-            id: customerId, full_name: form.name.trim(), phone: form.phone.trim(),
-            second_phone: form.phone2 || null, governorate: form.governorate.trim(),
-            city: form.city.trim(), address: form.address.trim()
-          },
+      p_customer: {
+  id: customerId,
+  full_name: form.name.trim(),
+  phone: form.phone.trim(),
+  second_phone: form.phone2 || null,
+  governorate: form.governorate.trim(),
+  city: form.city.trim(),
+  address: form.address.trim(),
+  access_token: customerProfile?.access_token || null
+},
           p_order: {
             id: orderId, order_number: orderNumber, customer_id: customerId,
             customer_name: form.name.trim(), phone: form.phone.trim(),
