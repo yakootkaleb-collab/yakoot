@@ -1057,6 +1057,7 @@ p_order: {
       }
       
       setCheckout(false);
+      setPaymentReceipt(null);
       setForm(prev => ({
   ...prev,
   notes: '',
