@@ -1752,9 +1752,7 @@ const deleteOrder = async id => {
   <div className="customer-orders">
     <h2>طلباتي المؤكدة</h2>
 
-    {!customerProfile ? (
-      <p className="empty">سجّل الدخول إلى حسابك لعرض طلباتك.</p>
-    ) : customerOrders.length === 0 ? (
+    customerOrders.length === 0 ? (
       <p className="empty">لا توجد طلبات مؤكدة حتى الآن.</p>
     ) : (
       customerOrders.map(order => {
