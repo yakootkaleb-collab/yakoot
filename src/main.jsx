@@ -2259,6 +2259,27 @@ const deleteOrder = async id => {
         <input placeholder="المحافظة" value={form.governorate} onChange={e => setForm({ ...form, governorate: e.target.value })} required/>
         <input placeholder="المدينة / المنطقة" value={form.city} onChange={e => setForm({ ...form, city: e.target.value })} required/>
         <textarea className="full" placeholder="العنوان بالتفصيل" value={form.address} onChange={e => setForm({ ...form, address: e.target.value })} required/>
+        {customerProfile && availablePoints > 0 && (
+  <div className="full points-redemption">
+    <label>رصيد نقاطك: {availablePoints} نقطة</label>
+    <input
+      type="number"
+      min="0"
+      max={Math.min(availablePoints, Math.floor(total))}
+      value={pointsToUse}
+      onChange={e => setPointsToUse(
+        Math.max(0, Math.min(
+          Number(e.target.value) || 0,
+          availablePoints,
+          Math.floor(total)
+        ))
+      )}
+      placeholder="عدد النقاط المراد استخدامها"
+    />
+    <small>كل نقطة تخصم جنيهًا واحدًا من قيمة المنتجات.</small>
+    <p>الخصم الحالي: {money(pointsDiscount)}</p>
+  </div>
+)}
         <select className="full" value={form.payment_method} onChange={e => setForm({ ...form, payment_method: e.target.value })}>
           {enabledPayments.map(method => <option key={method} value={method}>
             {({ cash_on_delivery: 'الدفع عند الاستلام', vodafone_cash: 'فودافون كاش', instapay: 'InstaPay', bank_transfer: 'تحويل بنكي' })[method] || method}
