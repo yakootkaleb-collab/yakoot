@@ -1241,7 +1241,23 @@ const updateOrder = async (id, status) => {
     notify('تم تحديث حالة الطلب.');
   }
 };
+const updatePaymentStatus = async (id, status) => {
+  if (!sb || !isAdmin) return notify('غير مسموح.');
 
+  const { error } = await sb
+    .from('orders')
+    .update({ payment_status: status })
+    .eq('id', id);
+
+  if (error) return notify(error.message);
+
+  await loadData();
+  notify(
+    status === 'paid'
+      ? 'تم تأكيد الدفع بنجاح.'
+      : 'تم رفض إيصال التحويل.'
+  );
+};
 const deleteOrder = async id => {
   if (!isAdmin && sb) {
     return notify('غير مسموح بحذف الطلبات.');
