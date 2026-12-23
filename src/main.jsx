@@ -1021,6 +1021,31 @@ p_order: {
         });
         if (orderError) throw new Error(`تعذر تسجيل الطلب: ${orderError.message}`);
         if (!savedOrder) throw new Error('لم يتم تأكيد الطلب من قاعدة البيانات.');
+        if (
+  paymentReceipt &&
+  ['vodafone_cash', 'instapay'].includes(form.payment_method)
+) {
+  const uploadData = new FormData();
+  uploadData.append('order_id', orderId);
+  uploadData.append(
+    customerProfile?.access_token
+      ? 'access_token'
+      : 'guest_access_token',
+    customerProfile?.access_token || getGuestAccessToken()
+  );
+  uploadData.append('file', paymentReceipt);
+
+  const { data: uploadResult, error: uploadError } =
+    await sb.functions.invoke('upload-payment-receipt', {
+      body: uploadData
+    });
+
+  if (uploadError || !uploadResult?.success) {
+    throw new Error(
+      uploadResult?.error || uploadError?.message || 'تعذر رفع إيصال التحويل'
+    );
+  }
+}
       } else {
         setOrders(prev => [{
           id: orderId, order_number: orderNumber, customer_name: form.name,
