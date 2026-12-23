@@ -999,8 +999,8 @@ const changeQty = (cartKey, amount) => {
           created_at: new Date().toISOString(), items: orderItems
         }, ...prev]);
       }
-      setCart([]);
-      setCheckout(false);
+      
+      seCheckout(false);
       setForm(prev => ({
   ...prev,
   notes: '',
