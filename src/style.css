@@ -1213,12 +1213,16 @@ body {
   font-weight: bold;
   cursor: pointer;
 }
-.featured-slider {
+..featured-hero {
   width: 100%;
-  max-width: 1200px;
-  margin: 25px auto;
-  padding: 0 15px;
+  min-height: 420px;
+  margin: 0 auto;
+  padding: 20px;
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
   text-align: center;
 }
 
