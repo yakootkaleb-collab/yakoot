@@ -355,7 +355,26 @@ parent_category_id: p.categories?.parent_id || null,
     setSettings(values);
     setDraftSettings(values);
   };
+const loadCustomerOrders = async () => {
+  const accessToken = customerProfile?.access_token;
 
+  if (!sb || !accessToken) {
+    setCustomerOrders([]);
+    return;
+  }
+
+  const { data, error } = await sb.rpc(
+    'get_yakoot_customer_orders',
+    { p_access_token: accessToken }
+  );
+
+  if (error) {
+    console.error('تعذر تحميل طلبات العميل:', error);
+    return;
+  }
+
+  setCustomerOrders(Array.isArray(data) ? data : []);
+};
   const loadData = async () => {
     if (!sb) {
       setProducts(localRead(localProductsKey, []));
