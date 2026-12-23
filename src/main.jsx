@@ -1047,6 +1047,7 @@ p_order: {
   setBusy(false);
   return;
 }
+}
       } else {
         setOrders(prev => [{
           id: orderId, order_number: orderNumber, customer_name: form.name,
