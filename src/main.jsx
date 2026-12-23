@@ -2084,6 +2084,25 @@ const deleteOrder = async id => {
     </a>
   </div>
 )}
+            {order.payment_receipt_path && order.payment_status === 'pending' && (
+  <div className="payment-review">
+    <button
+      type="button"
+      disabled={busy}
+      onClick={() => updatePaymentStatus(order.id, 'paid')}
+    >
+      تأكيد الدفع
+    </button>
+
+    <button
+      type="button"
+      disabled={busy}
+      onClick={() => updatePaymentStatus(order.id, 'rejected')}
+    >
+      رفض الإيصال
+    </button>
+  </div>
+)}
             <strong>{money(order.total)}</strong>
           </div>
 
