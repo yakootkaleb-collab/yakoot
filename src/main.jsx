@@ -2288,6 +2288,20 @@ const deleteOrder = async id => {
         {form.payment_method === 'vodafone_cash' && settings.vodafone_cash && <p className="full">حوّل على فودافون كاش: <b>{settings.vodafone_cash}</b></p>}
         {form.payment_method === 'instapay' && settings.instapay && <p className="full">بيانات InstaPay: <b>{settings.instapay}</b></p>}
         {form.payment_method === 'bank_transfer' && settings.bank_details && <p className="full">{settings.bank_details}</p>}
+        {['vodafone_cash', 'instapay'].includes(form.payment_method) && (
+  <div className="full points-redemption">
+    <label>صورة إيصال التحويل</label>
+    <input
+      type="file"
+      accept="image/jpeg,image/png,image/webp"
+      onChange={e => setPaymentReceipt(e.target.files?.[0] || null)}
+    />
+    <small>ارفع صورة واضحة للإيصال، بحد أقصى 5 ميجابايت.</small>
+    {paymentReceipt && (
+      <p>تم اختيار: {paymentReceipt.name}</p>
+    )}
+  </div>
+)}
         <textarea className="full" placeholder="ملاحظات (اختياري)" value={form.notes} onChange={e => setForm({ ...form, notes: e.target.value })}/>
       </div>
       <button className="gold wide" disabled={busy}>{busy ? 'جارٍ إرسال الطلب...' : 'تأكيد الطلب'}</button>
