@@ -1255,43 +1255,6 @@ const deleteOrder = async id => {
     </div>
   </section>
 )}
-{showFeatured && (
-  <section className="featured-slider">
-    {(() => {
-      const slide = featuredSlides[featuredIndex];
-      const imageUrl = sb.storage
-        .from(mediaBucket)
-        .getPublicUrl(slide.path).data.publicUrl;
-
-      return (
-        <button
-          type="button"
-          className="featured-slide"
-          onClick={() => {
-            setSearch('');
-            setCategory('الكل');
-            document.getElementById(`product-${slide.id}`)
-              ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          }}
-        >
-          <img src={imageUrl} alt="YAKOOT COLLECTION" />
-        </button>
-      );
-    })()}
-
-    <div className="featured-dots">
-      {featuredSlides.map((slide, index) => (
-        <button
-          key={slide.id}
-          type="button"
-          className={featuredIndex === index ? 'active' : ''}
-          onClick={() => setFeaturedIndex(index)}
-          aria-label={`الصورة ${index + 1}`}
-        />
-      ))}
-    </div>
-  </section>
-)}
 
 <section id="catalog" className="catalog">
         <div className="section-head"><div><small>OUR PRODUCTS</small><h2>تسوق المنتجات</h2></div>
