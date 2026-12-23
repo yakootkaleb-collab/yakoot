@@ -183,6 +183,26 @@ useEffect(() => {
     path: '2225d6e7-c5cc-4166-86a2-fa8536e21d99/file_00000000ede88210b4ab03cd2bcb42cc.png'
   }
 ];
+  const [showFeatured, setShowFeatured] = useState(false);
+const [featuredIndex, setFeaturedIndex] = useState(0);
+
+useEffect(() => {
+  const startTimer = setTimeout(() => {
+    setShowFeatured(true);
+  }, 5000);
+
+  return () => clearTimeout(startTimer);
+}, []);
+
+useEffect(() => {
+  if (!showFeatured) return;
+
+  const slideTimer = setInterval(() => {
+    setFeaturedIndex(index => (index + 1) % featuredSlides.length);
+  }, 4000);
+
+  return () => clearInterval(slideTimer);
+}, [showFeatured]);
   const [menuOpen, setMenuOpen] = useState(false);
   const [adminTab, setAdminTab] = useState('products');
   const [session, setSession] = useState(null);
