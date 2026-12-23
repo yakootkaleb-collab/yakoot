@@ -375,6 +375,17 @@ const loadCustomerOrders = async () => {
 
   setCustomerOrders(Array.isArray(data) ? data : []);
 };
+  useEffect(() => {
+  if (page !== 'cart' || !customerProfile?.access_token) return;
+
+  loadCustomerOrders();
+
+  const timer = setInterval(() => {
+    loadCustomerOrders();
+  }, 15000);
+
+  return () => clearInterval(timer);
+}, [page, customerProfile?.access_token]);
   const loadData = async () => {
     if (!sb) {
       setProducts(localRead(localProductsKey, []));
