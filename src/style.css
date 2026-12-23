@@ -1270,6 +1270,11 @@ body {
 }
 
 @media (max-width: 600px) {
+  .featured-hero {
+    min-height: 280px;
+    padding: 10px;
+  }
+
   .featured-slide img {
     height: 280px;
   }
