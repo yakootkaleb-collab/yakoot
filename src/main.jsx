@@ -1211,7 +1211,46 @@ const deleteOrder = async id => {
           <button className="gold" onClick={() => document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' })}>تسوق المجموعة <ArrowRight size={17}/></button>
         </div><div className="hero-symbol">Y<span>✦</span></div>
       </section>
-      <section id="catalog" className="catalog">
+
+{showFeatured && (
+  <section className="featured-slider">
+    {(() => {
+      const slide = featuredSlides[featuredIndex];
+      const imageUrl = sb.storage
+        .from(mediaBucket)
+        .getPublicUrl(slide.path).data.publicUrl;
+
+      return (
+        <button
+          type="button"
+          className="featured-slide"
+          onClick={() => {
+            setSearch('');
+            setCategory('الكل');
+            document.getElementById(`product-${slide.id}`)
+              ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }}
+        >
+          <img src={imageUrl} alt="YAKOOT COLLECTION" />
+        </button>
+      );
+    })()}
+
+    <div className="featured-dots">
+      {featuredSlides.map((slide, index) => (
+        <button
+          key={slide.id}
+          type="button"
+          className={featuredIndex === index ? 'active' : ''}
+          onClick={() => setFeaturedIndex(index)}
+          aria-label={`الصورة ${index + 1}`}
+        />
+      ))}
+    </div>
+  </section>
+)}
+
+<section id="catalog" className="catalog">
         <div className="section-head"><div><small>OUR PRODUCTS</small><h2>تسوق المنتجات</h2></div>
           <div className="search"><Search size={17}/><input placeholder="ابحث عن منتج..." value={search} onChange={e => setSearch(e.target.value)}/></div>
         </div>
