@@ -399,11 +399,7 @@ useEffect(() => {
   const timer = setInterval(() => {
     loadCustomerOrders();
   }, 15000);
-
-  return () => clearInterval(timer);
-}, [page, customerProfile?.access_token]);
-
-  return () => clearInterval(timer);
+  return ()rval(timer);
 }, [page, customerProfile?.access_token]);
   const loadData = async () => {
     if (!sb) {
