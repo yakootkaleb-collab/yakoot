@@ -14,6 +14,18 @@ const mediaBucket = 'yakoot-products';
 const localProductsKey = 'yakoot_products_local_v2';
 const localOrdersKey = 'yakoot_orders_local_v2';
 const customerCartKey = 'yakoot_customer_cart_v2';
+const guestAccessTokenKey = 'yakoot_guest_access_token_v1';
+
+const getGuestAccessToken = () => {
+  let token = localStorage.getItem(guestAccessTokenKey);
+
+  if (!token) {
+    token = crypto.randomUUID();
+    localStorage.setItem(guestAccessTokenKey, token);
+  }
+
+  return token;
+};
 const favoritesKey = 'yakoot_customer_favorites_v1';
 console.log('رابط المتجر:', window.location.origin);
 const localSettingsKey = 'yakoot_store_settings_v1';
