@@ -762,8 +762,19 @@ const filtered = products.filter(p => {
   return matchesCategory && matchesSearch;
 });
   const total = cart.reduce((sum, item) => sum + Number(item.price || 0) * item.qty, 0);
-  const shippingFee = getShippingFee(form.governorate);
-const grandTotal = total + (shippingFee ?? 0);
+const shippingFee = getShippingFee(form.governorate);
+
+const availablePoints = Number(customerProfile?.points || 0);
+
+const pointsDiscount = customerProfile
+  ? Math.min(
+      Math.max(0, Number(pointsToUse) || 0),
+      availablePoints,
+      Math.floor(total)
+    )
+  : 0;
+
+const grandTotal = total - pointsDiscount + (shippingFee ?? 0);
   const addToCart = (p, size, color) => {
   if (!size) return notify('من فضلك اختر المقاس أولًا.');
   if (!color) return notify('من فضلك اختر اللون أولًا.');
