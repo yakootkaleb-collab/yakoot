@@ -1843,6 +1843,16 @@ const deleteOrder = async id => {
             </div>
 
             <p>تاريخ الطلب: {new Date(order.created_at).toLocaleDateString('ar-EG')}</p>
+            <div className="payment-status">
+  <b>حالة الدفع: </b>
+  {order.payment_status === 'paid' ? (
+    <span>تم تأكيد الدفع بنجاح ✓</span>
+  ) : order.payment_status === 'rejected' ? (
+    <span>تم رفض الإيصال</span>
+  ) : (
+    <span>في انتظار مراجعة التحويل</span>
+  )}
+</div>
 
             <h4>حالة الطلب</h4>
 
