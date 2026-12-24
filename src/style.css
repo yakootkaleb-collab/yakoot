@@ -1489,3 +1489,147 @@ body {
   font-weight: 700;
   font-size: 13px;
 }
+
+.gallery-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(0, 0, 0, 0.94);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  direction: rtl;
+}
+
+.gallery-content {
+  position: relative;
+  width: 100%;
+  max-width: 850px;
+  max-height: 95vh;
+  overflow-y: auto;
+  background: #111;
+  border: 1px solid rgba(197, 160, 89, 0.5);
+  border-radius: 16px;
+  padding: 20px;
+  color: #fff;
+}
+
+.gallery-close {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #c5a059;
+  border-radius: 50%;
+  background: #222;
+  color: #d6b56e;
+  font-size: 22px;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.gallery-description {
+  padding: 5px 45px 15px 5px;
+  text-align: right;
+}
+
+.gallery-description h2 {
+  color: #d6b56e;
+  margin: 0 0 8px;
+  font-size: 22px;
+}
+
+.gallery-description p {
+  color: #ddd;
+  line-height: 1.8;
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.gallery-image-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 250px;
+}
+
+.gallery-image-area img {
+  display: block;
+  width: 100%;
+  max-height: 65vh;
+  object-fit: contain;
+  border-radius: 10px;
+  user-select: none;
+}
+
+.gallery-arrow {
+  flex-shrink: 0;
+  width: 38px;
+  height: 45px;
+  background: #222;
+  border: 1px solid #c5a059;
+  color: #d6b56e;
+  border-radius: 8px;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.gallery-counter {
+  text-align: center;
+  color: #d6b56e;
+  margin: 12px 0;
+  direction: ltr;
+}
+
+.gallery-dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+.gallery-dots button {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #666;
+  cursor: pointer;
+}
+
+.gallery-dots button.active {
+  background: #d6b56e;
+  transform: scale(1.35);
+}
+
+@media (max-width: 600px) {
+  .gallery-overlay {
+    padding: 8px;
+  }
+
+  .gallery-content {
+    padding: 14px;
+  }
+
+  .gallery-image-area {
+    gap: 5px;
+  }
+
+  .gallery-image-area img {
+    max-height: 58vh;
+  }
+
+  .gallery-arrow {
+    width: 30px;
+    height: 40px;
+  }
+
+  .gallery-description h2 {
+    font-size: 19px;
+  }
+}
