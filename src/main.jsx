@@ -1433,7 +1433,16 @@ const deleteOrder = async id => {
 >
           <div className="product-img">
   {mainMedia(p) ? (
-    <img src={mainMedia(p)} alt={p.name}/>
+    <img
+  src={mainMedia(p)}
+  alt={p.name}
+  onClick={() => {
+    const images = getProductImages(p);
+    setGalleryProduct(p);
+    setGalleryIndex(Math.max(0, images.indexOf(mainMedia(p))));
+  }}
+  style={{ cursor: 'zoom-in' }}
+/>
   ) : (
     <div className="image-placeholder">
       <span>YAKOOT</span>
