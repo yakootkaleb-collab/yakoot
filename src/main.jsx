@@ -1329,7 +1329,105 @@ const deleteOrder = async id => {
 </button>
       </nav>
     </header>
+{galleryProduct && (() => {
+  const images = getProductImages(galleryProduct);
 
+  if (!images.length) return null;
+
+  const closeGallery = () => {
+    setGalleryProduct(null);
+    setGalleryIndex(0);
+  };
+
+  const changeImage = direction => {
+    setGalleryIndex(prev =>
+      (prev + direction + images.length) % images.length
+    );
+  };
+
+  return (
+    <div
+      className="gallery-overlay"
+      onClick={closeGallery}
+      onTouchStart={e =>
+        setGalleryTouchStart(e.touches[0].clientX)
+      }
+      onTouchEnd={e => {
+        if (galleryTouchStart === null) return;
+
+        const distance =
+          e.changedTouches[0].clientX - galleryTouchStart;
+
+        if (Math.abs(distance) > 45) {
+          changeImage(distance > 0 ? -1 : 1);
+        }
+
+        setGalleryTouchStart(null);
+      }}
+    >
+      <div
+        className="gallery-content"
+        onClick={e => e.stopPropagation()}
+      >
+        <button
+          type="button"
+          className="gallery-close"
+          onClick={closeGallery}
+        >
+          ✕
+        </button>
+
+        <div className="gallery-description">
+          <h2>{galleryProduct.name}</h2>
+          <p>{galleryProduct.description || 'لا توجد تفاصيل إضافية لهذا المنتج.'}</p>
+        </div>
+
+        <div className="gallery-image-area">
+          {images.length > 1 && (
+            <button
+              type="button"
+              className="gallery-arrow"
+              onClick={() => changeImage(-1)}
+            >
+              ‹
+            </button>
+          )}
+
+          <img
+            src={images[galleryIndex]}
+            alt={galleryProduct.name}
+          />
+
+          {images.length > 1 && (
+            <button
+              type="button"
+              className="gallery-arrow"
+              onClick={() => changeImage(1)}
+            >
+              ›
+            </button>
+          )}
+        </div>
+
+        <div className="gallery-counter">
+          {galleryIndex + 1} / {images.length}
+        </div>
+
+        <div className="gallery-dots">
+          {images.map((url, index) => (
+            <button
+              type="button"
+              key={`${galleryProduct.id}-${index}`}
+              className={galleryIndex === index ? 'active' : ''}
+              onClick={() => setGalleryIndex(index)}
+              aria-label={`الصورة ${index + 1}`}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+})()}
     {page === 'store' && <>
       {!showFeatured ? (
   <section className="hero">
