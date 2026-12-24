@@ -2110,6 +2110,16 @@ const deleteOrder = async id => {
     </a>
   </div>
 )}
+            <div className="payment-status">
+  <b>حالة الدفع: </b>
+  {order.payment_status === 'paid' ? (
+    <span>تم تأكيد الدفع ✓</span>
+  ) : order.payment_status === 'rejected' ? (
+    <span>تم رفض الإيصال</span>
+  ) : (
+    <span>في انتظار مراجعة التحويل</span>
+  )}
+</div>
             {order.payment_receipt_path && order.payment_status === 'pending' && (
   <div className="payment-review">
     <button
