@@ -166,6 +166,7 @@ const [selectedColors, setSelectedColors] = useState({});
 const [selectedImages, setSelectedImages] = useState({});
   const [galleryProduct, setGalleryProduct] = useState(null);
 const [galleryIndex, setGalleryIndex] = useState(0);
+  const [galleryTouchStart, setGalleryTouchStart] = useState(null);
 const [expandedDetails, setExpandedDetails] = useState({});
 const [trackingNumber, setTrackingNumber] = useState('');
 const [trackingPhone, setTrackingPhone] = useState('');
