@@ -223,6 +223,39 @@ useEffect(() => {
   return () => clearInterval(slideTimer);
 }, [showFeatured]);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [installPrompt, setInstallPrompt] = useState(null);
+const [showInstallHelp, setShowInstallHelp] = useState(false);
+
+useEffect(() => {
+  const handleInstallAvailable = (event) => {
+    event.preventDefault();
+    setInstallPrompt(event);
+  };
+
+  const handleInstalled = () => {
+    setInstallPrompt(null);
+    setShowInstallHelp(false);
+  };
+
+  window.addEventListener('beforeinstallprompt', handleInstallAvailable);
+  window.addEventListener('appinstalled', handleInstalled);
+
+  return () => {
+    window.removeEventListener('beforeinstallprompt', handleInstallAvailable);
+    window.removeEventListener('appinstalled', handleInstalled);
+  };
+}, []);
+
+const handleInstallApp = async () => {
+  if (!installPrompt) {
+    setShowInstallHelp(true);
+    return;
+  }
+
+  installPrompt.prompt();
+  await installPrompt.userChoice;
+  setInstallPrompt(null);
+};
   const [adminTab, setAdminTab] = useState('products');
   const [session, setSession] = useState(null);
   const [isAdmin, setIsAdmin] = useState(false);
