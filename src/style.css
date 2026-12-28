@@ -1719,8 +1719,7 @@ body {
   box-shadow: 0 0 12px #d7b56d88;
 }
 
-  .category-icon svg {
-    width: 43px;
-    height: 43px;
-  }
+  .category-icons button.selected {
+  border: 3px solid #d7b56d;
+  box-shadow: 0 0 12px #d7b56d88;
 }
