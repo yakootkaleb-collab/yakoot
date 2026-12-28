@@ -1355,11 +1355,19 @@ const deleteOrder = async id => {
         <button className={page === 'store' ? 'active' : ''} onClick={() => setPage('store')}><Store size={16}/> المتجر</button>
         <button className={page === 'cart' ? 'active' : ''} onClick={() => setPage('cart')}><ShoppingCart size={19} strokeWidth={1.8}/> عربة تسوق <em>{cart.reduce((s, x) => s + x.qty, 0)}</em></button>
         <button className={page === 'admin' ? 'active' : ''} onClick={adminOpen}><LayoutDashboard size={16}/> الإدارة</button>
-        <button
+<button
   className={page === 'tracking' ? 'active' : ''}
   onClick={() => setPage('tracking')}
 >
   <Package size={16}/> متابعة الطلب
+</button>
+
+<button
+  type="button"
+  className="install-app-button"
+  onClick={handleInstallApp}
+>
+  <Download size={16}/> تنزيل التطبيق
 </button>
       </nav>
     </header>
