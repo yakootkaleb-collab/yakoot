@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { createClient } from '@supabase/supabase-js';
 import {
   ShoppingBag, ShoppingCart, Search, Heart, Plus, Minus, Trash2, ArrowRight, Package,
-  LogIn, LogOut, LayoutDashboard, Store, ClipboardList, Video, X, Upload,
+  LogIn, LogOut, LayoutDashboard, Store, ClipboardList, Video, X, Upload, Download,
   LockKeyhole, Settings, Tags, Save, ImagePlus, RefreshCw
 } from 'lucide-react';
 import './style.css';
