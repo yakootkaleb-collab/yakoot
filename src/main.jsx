@@ -1539,7 +1539,7 @@ const deleteOrder = async id => {
     const name = c.name.trim();
 
     const isMen = name.includes('رجالي');
-    const isWomen = name.includes('حريمي');
+    const isWomen = name.includes('حريم');
     const isKids = name.includes('أطفال') || name.includes('اطفال');
 
     const imageSrc = isMen
