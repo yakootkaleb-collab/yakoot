@@ -1532,38 +1532,59 @@ const deleteOrder = async id => {
         <div className="section-head"><div><small>OUR PRODUCTS</small><h2>تسوق المنتجات</h2></div>
           <div className="search"><Search size={17}/><input placeholder="ابحث عن منتج..." value={search} onChange={e => setSearch(e.target.value)}/></div>
         </div>
+
 <div className="category-icons">
-
-  <button
-    className={category === 'الكل' ? 'selected' : ''}
-    onClick={() => setCategory('الكل')}
-  >
-    <span className="category-icon">✦</span>
-    <b>الكل</b>
-  </button>
-
   {categories.filter(c => !c.parent_id).map(c => {
     const name = c.name.trim();
 
-    const categoryIcon =
-      name.includes('رجالي') ? '♟' :
-      name.includes('حريمي') ? '♕' :
-      name.includes('أطفال') || name.includes('اطفال') ? '♧' :
-      '✦';
+    const isMen = name.includes('رجالي');
+    const isWomen = name.includes('حريمي');
+    const isKids = name.includes('أطفال') || name.includes('اطفال');
 
     return (
       <button
+        type="button"
         key={c.id}
         className={category === c.name ? 'selected' : ''}
         onClick={() => setCategory(c.name)}
       >
-        <span className="category-icon">{categoryIcon}</span>
+        <span className="category-icon">
+          {isMen ? (
+            <svg viewBox="0 0 80 80">
+              <path d="M25 17 L12 25 L5 48 L20 54 L26 43 L26 69 L54 69 L54 43 L60 54 L75 48 L68 25 L55 17 L47 25 L33 25 Z"
+                fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="round"/>
+              <path d="M33 25 L40 34 L47 25 M40 34 L40 49"
+                fill="none" stroke="currentColor" strokeWidth="2.5"/>
+            </svg>
+          ) : isWomen ? (
+            <svg viewBox="0 0 80 80">
+              <path d="M33 12 Q40 20 47 12 L52 31 L70 68 L10 68 L28 31 Z"
+                fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="round"/>
+              <path d="M33 12 Q40 28 47 12 M28 31 L52 31"
+                fill="none" stroke="currentColor" strokeWidth="2.5"/>
+            </svg>
+          ) : isKids ? (
+            <svg viewBox="0 0 80 80">
+              <circle cx="40" cy="20" r="10" fill="none" stroke="currentColor" strokeWidth="3"/>
+              <circle cx="22" cy="17" r="9" fill="none" stroke="currentColor" strokeWidth="3"/>
+              <circle cx="58" cy="17" r="9" fill="none" stroke="currentColor" strokeWidth="3"/>
+              <path d="M25 42 Q40 30 55 42 L62 65 L18 65 Z"
+                fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="round"/>
+              <circle cx="36" cy="51" r="2" fill="currentColor"/>
+              <circle cx="44" cy="51" r="2" fill="currentColor"/>
+              <path d="M36 57 Q40 61 44 57"
+                fill="none" stroke="currentColor" strokeWidth="2"/>
+            </svg>
+          ) : (
+            <span>✦</span>
+          )}
+        </span>
         <b>{c.name}</b>
       </button>
     );
   })}
-
 </div>
+
 
 {categories.some(c => c.parent_id === categories.find(p => p.name === category)?.id) && (
   <div className="chips">
