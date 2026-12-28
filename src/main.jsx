@@ -1532,23 +1532,37 @@ const deleteOrder = async id => {
         <div className="section-head"><div><small>OUR PRODUCTS</small><h2>تسوق المنتجات</h2></div>
           <div className="search"><Search size={17}/><input placeholder="ابحث عن منتج..." value={search} onChange={e => setSearch(e.target.value)}/></div>
         </div>
-<div className="chips">
+<div className="category-icons">
+
   <button
     className={category === 'الكل' ? 'selected' : ''}
     onClick={() => setCategory('الكل')}
   >
-    الكل
+    <span className="category-icon">✦</span>
+    <b>الكل</b>
   </button>
 
-  {categories.filter(c => !c.parent_id).map(c => (
-    <button
-      key={c.id}
-      className={category === c.name ? 'selected' : ''}
-      onClick={() => setCategory(c.name)}
-    >
-      {c.name}
-    </button>
-  ))}
+  {categories.filter(c => !c.parent_id).map(c => {
+    const name = c.name.trim();
+
+    const categoryIcon =
+      name.includes('رجالي') ? '♟' :
+      name.includes('حريمي') ? '♕' :
+      name.includes('أطفال') || name.includes('اطفال') ? '♧' :
+      '✦';
+
+    return (
+      <button
+        key={c.id}
+        className={category === c.name ? 'selected' : ''}
+        onClick={() => setCategory(c.name)}
+      >
+        <span className="category-icon">{categoryIcon}</span>
+        <b>{c.name}</b>
+      </button>
+    );
+  })}
+
 </div>
 
 {categories.some(c => c.parent_id === categories.find(p => p.name === category)?.id) && (
