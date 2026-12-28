@@ -2640,6 +2640,31 @@ const deleteOrder = async id => {
             )}
         </div>
   </div>
+  {showInstallHelp && (
+  <div className="install-help-overlay">
+    <div className="install-help-box">
+      <button
+        type="button"
+        onClick={() => setShowInstallHelp(false)}
+      >
+        ✕
+      </button>
+
+      <h3>تثبيت YAKOOT STORE</h3>
+      <p>
+        اضغط على قائمة المتصفح ⋮ ثم اختر
+        «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».
+      </p>
+
+      <button
+        type="button"
+        onClick={() => setShowInstallHelp(false)}
+      >
+        فهمت
+      </button>
+    </div>
+  </div>
+)}  
   ;
 }
 registerSW({ immediate: true });
