@@ -1685,3 +1685,69 @@ body {
   color: #d7b56d;
   padding: 9px 15px;
 }
+/* أيقونات أقسام YAKOOT */
+.category-icons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin: 25px auto;
+}
+
+.category-icons button {
+  width: 105px;
+  min-height: 115px;
+  border: 1px solid #d7b56d;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #222, #080808);
+  color: #d7b56d;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: 0.25s ease;
+  box-shadow: 0 5px 15px #00000012;
+}
+
+.category-icons button.selected {
+  background: linear-gradient(145deg, #d7b56d, #a77b32);
+  color: #111;
+  border: 2px solid #111;
+  transform: translateY(-4px);
+}
+
+.category-icon {
+  width: 55px;
+  height: 55px;
+  border: 1px solid #d7b56d;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  color: #d7b56d;
+}
+
+.category-icons button.selected .category-icon {
+  color: #111;
+  border-color: #111;
+}
+
+.category-icons button b {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+@media (max-width: 600px) {
+  .category-icons {
+    gap: 10px;
+  }
+
+  .category-icons button {
+    width: 95px;
+    min-height: 105px;
+  }
+}
