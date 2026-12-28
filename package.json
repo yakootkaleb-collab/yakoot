@@ -10,9 +10,10 @@
     "react": "latest",
     "react-dom": "latest"
   },
-  "devDependencies": {
-    "@vitejs/plugin-react": "latest",
-    "vite": "latest"
-  },
+ "devDependencies": {
+  "@vitejs/plugin-react": "latest",
+  "vite": "latest",
+  "vite-plugin-pwa": "latest"
+}
   "type": "module"
 }
