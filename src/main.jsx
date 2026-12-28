@@ -7,6 +7,7 @@ import {
   LockKeyhole, Settings, Tags, Save, ImagePlus, RefreshCw
 } from 'lucide-react';
 import './style.css';
+import { registerSW } from 'virtual:pwa-register';
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 const sb = supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabaseKey) : null;
