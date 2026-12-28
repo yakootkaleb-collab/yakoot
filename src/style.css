@@ -1633,3 +1633,55 @@ body {
     font-size: 19px;
   }
 }
+/* زر تنزيل تطبيق YAKOOT */
+.install-app-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 13px;
+  border-radius: 24px;
+  background: #191919;
+  color: #d7b56d;
+  border: 1px solid #d7b56d;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* نافذة تعليمات تثبيت التطبيق */
+.install-help-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  background: #0009;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  direction: rtl;
+}
+
+.install-help-box {
+  width: 100%;
+  max-width: 380px;
+  padding: 24px;
+  border: 1px solid #d7b56d;
+  border-radius: 16px;
+  background: #191919;
+  color: #fff;
+  text-align: center;
+}
+
+.install-help-box h3 {
+  color: #d7b56d;
+}
+
+.install-help-box p {
+  line-height: 1.9;
+  color: #eee;
+}
+
+.install-help-box button {
+  color: #d7b56d;
+  padding: 9px 15px;
+}
