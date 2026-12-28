@@ -1686,81 +1686,38 @@ body {
   padding: 9px 15px;
 }
 
-/* YAKOOT - Luxury Category Icons */
+
 .category-icons {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
+  gap: 8px;
   width: 100%;
   margin: 22px auto;
   direction: rtl;
 }
 
 .category-icons button {
-  min-width: 0;
-  height: 125px;
-  padding: 10px 4px;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  padding: 0;
+  overflow: hidden;
   border: 1px solid #c9a653;
-  border-radius: 20px;
-  background: linear-gradient(145deg, #222, #080808);
-  color: #d7b56d;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  box-shadow: 0 5px 14px #00000015;
-  transition: .2s ease;
+  border-radius: 17px;
+  background: #111;
+  cursor: pointer;
+}
+
+.category-icons button img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .category-icons button.selected {
-  background: linear-gradient(145deg, #e4c77f, #b68b3e);
-  color: #111;
-  border: 2px solid #171717;
-  transform: translateY(-3px);
+  border: 3px solid #d7b56d;
+  box-shadow: 0 0 12px #d7b56d88;
 }
-
-.category-icon {
-  width: 65px;
-  height: 65px;
-  border: 1.5px solid #d7b56d;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #d7b56d;
-}
-
-.category-icon svg {
-  width: 48px;
-  height: 48px;
-}
-
-.selected .category-icon {
-  border-color: #171717;
-  color: #171717;
-}
-
-.category-icons button b {
-  font-size: 14px;
-  font-weight: 800;
-  white-space: nowrap;
-}
-
-@media (max-width: 600px) {
-  .category-icons {
-    gap: 8px;
-  }
-
-  .category-icons button {
-    height: 115px;
-    border-radius: 17px;
-  }
-
-  .category-icon {
-    width: 58px;
-    height: 58px;
-  }
 
   .category-icon svg {
     width: 43px;
