@@ -1791,29 +1791,28 @@ body {
   font-weight: 800;
   cursor: pointer;
 }
-/* تصغير مربع الفلاتر على الموبايل */
 @media (max-width: 600px) {
   .product-filters {
-    padding: 9px;
-    gap: 7px;
-    margin: 10px 0 15px;
-    border-radius: 12px;
+    padding: 6px;
+    gap: 5px;
+    margin: 8px 0 12px;
+    border-radius: 10px;
   }
 
   .product-filters select,
   .product-filters input {
-    height: 46px;
-    min-height: 46px;
-    padding: 7px 9px;
-    font-size: 14px;
-    border-radius: 7px;
+    height: 38px;
+    min-height: 38px;
+    padding: 5px 7px;
+    font-size: 12px;
+    border-radius: 6px;
   }
 
   .product-filters button {
-    height: 48px;
-    min-height: 48px;
-    padding: 7px;
-    font-size: 15px;
-    border-radius: 8px;
+    height: 40px;
+    min-height: 40px;
+    padding: 5px;
+    font-size: 13px;
+    border-radius: 7px;
   }
 }
