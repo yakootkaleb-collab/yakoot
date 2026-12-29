@@ -837,15 +837,10 @@ const filtered = products.filter(p => {
 
 const searchText = normalizeSearch(search);
 
-const matchesSearch =
-  !searchText ||
-  normalizeSearch([
-    p.name,
-    p.category,
-    p.description,
-    p.sizes,
-    p.colors
-  ].join(' ')).includes(searchText);
+const matchesSearch = !searchText ||
+  normalizeSearch(
+    `${p.name || ''} ${p.category || ''} ${p.description || ''} ${p.sizes || ''} ${p.colors || ''}`
+  ).includes(searchText);
 
 const price = Number(p.price || 0);
 
