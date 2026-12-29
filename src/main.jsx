@@ -2814,7 +2814,7 @@ const deleteOrder = async id => {
     </div>
   </div>
 )}
-  );
+  </div>;
 }
 
 registerSW({ immediate: true });
