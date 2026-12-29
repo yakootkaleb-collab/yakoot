@@ -2553,7 +2553,7 @@ const deleteOrder = async id => {
   onChange={e => setParentCategoryDraft(e.target.value)}
 >
   <option value="">قسم رئيسي جديد</option>
-  {categories.filter(c => !c.parent_id).map(c => (
+  mainCategories.map(c => (
     <option key={c.id} value={c.id}>{c.name}</option>
   ))}
 </select>
