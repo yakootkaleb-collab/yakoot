@@ -812,7 +812,14 @@ useEffect(() => {
     'الكل', ...new Set([...categories.map(c => c.name), ...products.map(p => p.category)].filter(Boolean))
   ], [categories, products]);
   const selectedCategory = categories.find(c => c.name === category);
+const mainCategories = categories.filter(c => {
+  const name = String(c.name || '')
+    .trim()
+    .replace(/[أإآ]/g, 'ا');
 
+  return !c.parent_id &&
+    ['رجالي', 'حريمي', 'اطفال'].includes(name);
+});
 const filtered = products.filter(p => {
   if (p.is_active === false) return false;
 
