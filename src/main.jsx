@@ -2727,4 +2727,97 @@ const deleteOrder = async id => {
       <button className="gold wide" disabled={busy}>{busy ? 'جارٍ إرسال الطلب...' : 'تأكيد الطلب'}</button>
         </form></div>}
 
-    className={page === 'store' ?
+    <div className="bottom-nav">
+  <button
+    className={page === 'store' ? 'active' : ''}
+    onClick={() => {
+      setPage('store');
+      setMenuOpen(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }}
+  >
+    <Store size={21} />
+    <span>الرئيسية</span>
+  </button>
+
+  <button
+    className={page === 'account' ? 'active' : ''}
+    onClick={() => {
+      setPage('account');
+      setMenuOpen(false);
+      setCustomerAccountOpen(true);
+    }}
+  >
+    <span className="nav-user-icon">♙</span>
+    <span>حسابك</span>
+  </button>
+
+  <button
+    className={page === 'cart' ? 'active' : ''}
+    onClick={() => {
+      setPage('cart');
+      setMenuOpen(false);
+    }}
+  >
+    <ShoppingBag size={21} />
+    <span>عربة التسوق</span>
+    <em>{cart.reduce((s, x) => s + x.qty, 0)}</em>
+  </button>
+
+  <button
+    className={menuOpen ? 'active' : ''}
+    onClick={() => setMenuOpen(!menuOpen)}
+  >
+    <span className="nav-menu-icon">☰</span>
+    <span>القائمة</span>
+  </button>
+
+  {menuOpen && (
+    <div className="bottom-menu">
+      <button onClick={() => { setPage('favorites'); setMenuOpen(false); }}>
+        <Heart size={17} /> منتجات مهتم بيها
+      </button>
+
+      <button onClick={() => { setPage('tracking'); setMenuOpen(false); }}>
+        <Package size={17} /> متابعة الطلب
+      </button>
+
+      {isAdmin && (
+        <button onClick={() => { setPage('admin'); setMenuOpen(false); }}>
+          <LayoutDashboard size={17} /> الإدارة
+        </button>
+      )}
+    </div>
+  )}
+</div>
+
+{showInstallHelp && (
+  <div className="install-help-overlay">
+    <div className="install-help-box">
+      <button
+        type="button"
+        onClick={() => setShowInstallHelp(false)}
+      >
+        ✕
+      </button>
+
+      <h3>تثبيت YAKOOT STORE</h3>
+      <p>
+        اضغط على قائمة المتصفح ⋮ ثم اختر
+        «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».
+      </p>
+
+      <button
+        type="button"
+        onClick={() => setShowInstallHelp(false)}
+      >
+        فهمت
+      </button>
+    </div>
+  </div>
+)}
+  );
+}
+
+registerSW({ immediate: true });
+createRoot(document.getElementById('root')).render(<App />);
