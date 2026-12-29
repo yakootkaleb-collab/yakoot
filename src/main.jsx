@@ -2223,6 +2223,18 @@ const deleteOrder = async id => {
               <input placeholder="المقاسات (افصل بفاصلة)" value={draft.sizes} onChange={e => setDraft({ ...draft, sizes: e.target.value })}/>
               <input placeholder="الألوان (افصل بفاصلة)" value={draft.colors} onChange={e => setDraft({ ...draft, colors: e.target.value })}/>
               <textarea className="full" placeholder="وصف المنتج" value={draft.description} onChange={e => setDraft({ ...draft, description: e.target.value })}/>
+              <select
+  className="full"
+  value={draft.badge || ''}
+  onChange={e =>
+    setDraft({ ...draft, badge: e.target.value })
+  }
+>
+  <option value="">بدون شارة</option>
+  <option value="وصل حديثًا">وصل حديثًا</option>
+  <option value="الأكثر مبيعًا">الأكثر مبيعًا</option>
+  <option value="عرض خاص">عرض خاص</option>
+</select>
               <label className="media-picker full"><Upload size={18}/> اختر صور أو فيديو من الهاتف
                 <input type="file" accept="image/*,video/*" multiple onChange={e => setMediaFiles(Array.from(e.target.files || []))}/>
               </label>
