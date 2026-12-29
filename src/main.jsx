@@ -1850,8 +1850,9 @@ const deleteOrder = async id => {
           </div>
         </article>)}</div>
         {filtered.length === 0 && <p className="empty">لا توجد منتجات مطابقة</p>}
-      </section>
-    </>}
+      </div>
+</section>
+</>}
     
 {page === 'account' && (
   <main className="panel customer-account-page">
