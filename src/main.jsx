@@ -1847,7 +1847,6 @@ const deleteOrder = async id => {
           </div>
         </article>)}</div>
         {filtered.length === 0 && <p className="empty">لا توجد منتجات مطابقة</p>}
-      </div>
 </section>
 </>}
     
