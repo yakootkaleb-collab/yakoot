@@ -960,7 +960,8 @@ const changeQty = (cartKey, amount) => {
         discount_percent: draft.oldPrice && Number(draft.oldPrice) > Number(draft.price)
           ? Math.round((Number(draft.oldPrice) - Number(draft.price)) / Number(draft.oldPrice) * 100) : 0,
         is_featured: !!draft.isFeatured, is_active: true,
-        size_chart: { sizes: draft.sizes, colors: draft.colors }
+        size_chart: { sizes: draft.sizes, colors: draft.colors },
+badge: draft.badge || ''
       };
       let productId;
       if (sb) {
