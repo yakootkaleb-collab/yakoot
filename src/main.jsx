@@ -2852,6 +2852,68 @@ const submitProductReview = async productId => {
           </div>
           <div className="form-actions"><button className="gold" disabled={busy}><Save size={16}/>{busy ? 'جارٍ الحفظ...' : 'حفظ الإعدادات'}</button></div>
         </form>}
+       {adminTab === 'reviews' && (
+  <div className="orders">
+    <h3>تقييمات العملاء ({adminReviews.length})</h3>
+
+    {adminReviewsBusy ? (
+      <p className="empty">جاري تحميل التقييمات...</p>
+    ) : adminReviews.length === 0 ? (
+      <p className="empty">لا توجد تقييمات حتى الآن</p>
+    ) : (
+      adminReviews.map(review => (
+        <div className="order" key={review.review_id}>
+          <div>
+            <b>{review.product_name}</b>
+
+            <small>العميل: {review.customer_name}</small>
+
+            <strong>
+              {'★'.repeat(Number(review.rating))}
+              {'☆'.repeat(5 - Number(review.rating))}
+            </strong>
+
+            <p>{review.comment || 'بدون تعليق'}</p>
+
+            <small>
+              الحالة: {
+                review.status === 'pending'
+                  ? 'في انتظار الاعتماد'
+                  : review.status === 'approved'
+                    ? 'معتمد'
+                    : 'مرفوض'
+              }
+            </small>
+
+            {review.status === 'pending' && (
+              <div className="payment-review">
+                <button
+                  type="button"
+                  disabled={adminReviewsBusy}
+                  onClick={() =>
+                    moderateReview(review.review_id, 'approved')
+                  }
+                >
+                  اعتماد التقييم
+                </button>
+
+                <button
+                  type="button"
+                  disabled={adminReviewsBusy}
+                  onClick={() =>
+                    moderateReview(review.review_id, 'rejected')
+                  }
+                >
+                  رفض التقييم
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      ))
+    )}
+  </div>
+)} 
       </>}
     </main>}
 
