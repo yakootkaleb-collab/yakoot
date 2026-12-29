@@ -1432,7 +1432,50 @@ const loadProductReviews = async () => {
 
   setProductReviews(grouped);
 };
+const loadAdminReviews = async () => {
+  if (!sb || !isAdmin) return;
 
+  setAdminReviewsBusy(true);
+
+  const { data, error } = await sb.rpc(
+    'get_yakoot_admin_product_reviews'
+  );
+
+  if (error) {
+    notify(`تعذر تحميل التقييمات: ${error.message}`);
+  } else {
+    setAdminReviews(data || []);
+  }
+
+  setAdminReviewsBusy(false);
+};
+
+const moderateReview = async (reviewId, status) => {
+  if (!sb || !isAdmin) return;
+
+  setAdminReviewsBusy(true);
+
+  const { error } = await sb.rpc(
+    'moderate_yakoot_product_review',
+    {
+      p_review_id: reviewId,
+      p_status: status
+    }
+  );
+
+  if (error) {
+    notify(`تعذر تحديث التقييم: ${error.message}`);
+  } else {
+    notify(status === 'approved'
+      ? 'تم اعتماد التقييم بنجاح.'
+      : 'تم رفض التقييم.');
+
+    await loadAdminReviews();
+    await loadProductReviews();
+  }
+
+  setAdminReviewsBusy(false);
+};
 useEffect(() => {
   loadProductReviews();
 }, []);
