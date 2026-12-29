@@ -2816,9 +2816,9 @@ const deleteOrder = async id => {
         فهمت
       </button>
     </div>
-  </div>
-)}  
-  ;
+    </div>
+)}
+  );
 }
 registerSW({ immediate: true });
 createRoot(document.getElementById('root')).render(<App />);
