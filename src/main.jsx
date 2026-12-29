@@ -1004,7 +1004,8 @@ badge: draft.badge || ''
       name: p.name || '', category: p.category || 'ترينجات', price: p.price || '',
       oldPrice: p.oldPrice || p.old_price || '', stock: p.stock || 0,
       sizes: p.sizes || '', colors: p.colors || '', description: p.description || '',
-      isFeatured: !!p.is_featured
+      isFeatured: !!p.is_featured,
+badge: p.badge || ''
     });
     setMediaFiles([]);
     window.scrollTo({ top: 0, behavior: 'smooth' });
