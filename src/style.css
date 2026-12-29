@@ -1897,3 +1897,9 @@ body {
     border-radius: 5px;
   }
 }
+.review-customer {
+  color: #806b3e;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
