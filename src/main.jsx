@@ -1990,7 +1990,45 @@ const submitProductReview = async productId => {
     </div>
   </div>
 )}
+<div className="similar-products">
+  <h4>منتجات مشابهة</h4>
 
+  <div className="similar-products-list">
+    {products
+      .filter(
+        item =>
+          item.id !== p.id &&
+          item.category === p.category
+      )
+      .slice(0, 4)
+      .map(item => (
+        <div className="similar-product" key={item.id}>
+          {mainMedia(item) ? (
+            <img src={mainMedia(item)} alt={item.name}/>
+          ) : (
+            <div className="image-placeholder">YAKOOT</div>
+          )}
+
+          <b>{item.name}</b>
+          <strong>{money(item.price)}</strong>
+
+          <button
+            type="button"
+            onClick={() => {
+              setExpandedDetails(prev => ({
+                ...prev,
+                [item.id]: true
+              }));
+              document.getElementById(`product-${item.id}`)
+                ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }}
+          >
+            عرض المنتج
+          </button>
+        </div>
+      ))}
+  </div>
+</div>
 {getProductSizes(p).length > 0 && (
   <select
     className="size-select"
