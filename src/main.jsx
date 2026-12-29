@@ -1613,6 +1613,20 @@ const deleteOrder = async id => {
   })}
 </div>
 <div className="product-filters">
+<div className="product-filters">
+
+  <select
+    value={category}
+    onChange={e => setCategory(e.target.value)}
+  >
+    <option value="الكل">كل الأقسام</option>
+    {categories.filter(c => !c.parent_id).map(c => (
+      <option key={c.id} value={c.name}>
+        {c.name}
+      </option>
+    ))}
+  </select>
+
   <input
     type="number"
     placeholder="أقل سعر"
@@ -1627,23 +1641,36 @@ const deleteOrder = async id => {
     onChange={e => setMaxPrice(e.target.value)}
   />
 
-  <input
-    type="text"
-    placeholder="المقاس"
+  <select
     value={sizeFilter}
     onChange={e => setSizeFilter(e.target.value)}
-  />
+  >
+    <option value="">كل المقاسات</option>
+    {[...new Set(products.flatMap(p =>
+      String(p.sizes || '').split(/[\/,،]/)
+        .map(x => x.trim()).filter(Boolean)
+    ))].map(size => (
+      <option key={size} value={size}>{size}</option>
+    ))}
+  </select>
 
-  <input
-    type="text"
-    placeholder="اللون"
+  <select
     value={colorFilter}
     onChange={e => setColorFilter(e.target.value)}
-  />
+  >
+    <option value="">كل الألوان</option>
+    {[...new Set(products.flatMap(p =>
+      String(p.colors || '').split(/[\/,،]/)
+        .map(x => x.trim()).filter(Boolean)
+    ))].map(color => (
+      <option key={color} value={color}>{color}</option>
+    ))}
+  </select>
 
   <button
     type="button"
     onClick={() => {
+      setCategory('الكل');
       setMinPrice('');
       setMaxPrice('');
       setSizeFilter('');
@@ -1652,6 +1679,7 @@ const deleteOrder = async id => {
   >
     مسح الفلاتر
   </button>
+
 </div>
 
 
