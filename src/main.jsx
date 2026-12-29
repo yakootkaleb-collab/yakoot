@@ -1639,7 +1639,7 @@ const deleteOrder = async id => {
     onChange={e => setCategory(e.target.value)}
   >
     <option value="الكل">كل الأقسام</option>
-    mainCategories.map(c => (
+        {mainCategories.map(c => (
       <option key={c.id} value={c.name}>
         {c.name}
       </option>
