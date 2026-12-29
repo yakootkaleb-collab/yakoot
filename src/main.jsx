@@ -1611,7 +1611,47 @@ const deleteOrder = async id => {
     );
   })}
 </div>
+<div className="product-filters">
+  <input
+    type="number"
+    placeholder="أقل سعر"
+    value={minPrice}
+    onChange={e => setMinPrice(e.target.value)}
+  />
 
+  <input
+    type="number"
+    placeholder="أعلى سعر"
+    value={maxPrice}
+    onChange={e => setMaxPrice(e.target.value)}
+  />
+
+  <input
+    type="text"
+    placeholder="المقاس"
+    value={sizeFilter}
+    onChange={e => setSizeFilter(e.target.value)}
+  />
+
+  <input
+    type="text"
+    placeholder="اللون"
+    value={colorFilter}
+    onChange={e => setColorFilter(e.target.value)}
+  />
+
+  <button
+    type="button"
+    onClick={() => {
+      setMinPrice('');
+      setMaxPrice('');
+      setSizeFilter('');
+      setColorFilter('');
+    }}
+  >
+    مسح الفلاتر
+  </button>
+</div>
 
 
 {categories.some(c => c.parent_id === categories.find(p => p.name === category)?.id) && (
