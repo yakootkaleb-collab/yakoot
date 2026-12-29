@@ -265,6 +265,8 @@ const handleInstallApp = async () => {
   setInstallPrompt(null);
 };
   const [adminTab, setAdminTab] = useState('products');
+  const [adminReviews, setAdminReviews] = useState([]);
+const [adminReviewsBusy, setAdminReviewsBusy] = useState(false);
   const [session, setSession] = useState(null);
   const [isAdmin, setIsAdmin] = useState(false);
   const [email, setEmail] = useState('');
