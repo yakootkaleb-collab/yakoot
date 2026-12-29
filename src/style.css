@@ -405,6 +405,87 @@ nav em {
   overflow-wrap: anywhere;
 }
 
+/* تقييمات العملاء */
+.product-reviews {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #d7c49a;
+  direction: rtl;
+}
+
+.product-reviews h4 {
+  color: #806b3e;
+  font-size: 14px;
+  margin: 8px 0;
+}
+
+.review-item {
+  padding: 9px;
+  margin: 8px 0;
+  background: #fff;
+  border: 1px solid #eee4d0;
+  border-radius: 8px;
+}
+
+.review-stars {
+  color: #c49a3a;
+  font-size: 20px;
+  letter-spacing: 2px;
+}
+
+.review-item p {
+  margin: 5px 0 0;
+  color: #555;
+  font-size: 13px;
+}
+
+.add-review {
+  margin-top: 12px;
+}
+
+.add-review .review-stars {
+  display: flex;
+  gap: 5px;
+}
+
+.add-review .review-stars button {
+  border: 0;
+  background: transparent;
+  color: #c49a3a;
+  font-size: 27px;
+  padding: 2px;
+  cursor: pointer;
+}
+
+.add-review textarea {
+  width: 100%;
+  min-height: 65px;
+  margin: 9px 0;
+  padding: 9px;
+  border: 1px solid #c9a45c;
+  border-radius: 8px;
+  direction: rtl;
+  font-family: inherit;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.add-review > button {
+  width: 100%;
+  padding: 9px;
+  border: 0;
+  border-radius: 8px;
+  background: #191919;
+  color: #d7b56d;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.add-review > button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
 /* المقاسات والألوان والسلة */
 .size-select {
   width: 100%;
