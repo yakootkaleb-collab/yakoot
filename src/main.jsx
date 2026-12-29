@@ -183,6 +183,10 @@ useEffect(() => {
 }, [favorites]);
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('الكل');
+  const [minPrice, setMinPrice] = useState('');
+const [maxPrice, setMaxPrice] = useState('');
+const [sizeFilter, setSizeFilter] = useState('');
+const [colorFilter, setColorFilter] = useState('');
   const [page, setPage] = useState('store');
   const featuredSlides = [
   {
