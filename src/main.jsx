@@ -1627,7 +1627,15 @@ const deleteOrder = async id => {
       )}%
     </span>
   )}
-          
+   {p.badge && (
+  <span className={`product-badge ${
+    p.badge === 'عرض خاص' ? 'special' :
+    p.badge === 'الأكثر مبيعًا' ? 'bestseller' :
+    'new'
+  }`}>
+    {p.badge}
+  </span>
+)}       
       <button className="heart" onClick={() => setFavorites(f => f.includes(p.id) ? f.filter(x => x !== p.id) : [...f, p.id])}><Heart size={17} fill={favorites.includes(p.id) ? 'currentColor' : 'none'}/></button>
           </div>
           {getProductImages(p).length > 1 && (
