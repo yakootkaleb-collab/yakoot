@@ -833,35 +833,50 @@ const filtered = products.filter(p => {
     p.category_id === mainCategory?.id ||
     p.parent_category_id === mainCategory?.id;
 
-  const matchesSearch =
-    `${p.name} ${p.category} ${p.description || ''}`
-      .toLowerCase()
-      .includes(search.toLowerCase());
+  const normalizeSearch = value =>
+  String(value || '')
+    .toLowerCase()
+    .trim()
+    .replace(/[أإآ]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/ى/g, 'ي')
+    .replace(/\s+/g, ' ');
 
-  const price = Number(p.price || 0);
+const searchText = normalizeSearch(search);
 
-  const matchesMinPrice =
-    minPrice === '' || price >= Number(minPrice);
+const matchesSearch =
+  !searchText ||
+  normalizeSearch([
+    p.name,
+    p.category,
+    p.description,
+    p.sizes,
+    p.colors
+  ].join(' ')).includes(searchText);
 
-  const matchesMaxPrice =
-    maxPrice === '' || price <= Number(maxPrice);
+const price = Number(p.price || 0);
 
-  const sizes = String(p.sizes || '')
-    .split(/[\/,،]/)
-    .map(x => x.trim().toLowerCase())
-    .filter(Boolean);
+const matchesMinPrice =
+  minPrice === '' || price >= Number(minPrice);
 
-  const colors = String(p.colors || '')
-    .split(/[\/,،]/)
-    .map(x => x.trim().toLowerCase())
-    .filter(Boolean);
+const matchesMaxPrice =
+  maxPrice === '' || price <= Number(maxPrice);
 
-  const matchesSize =
-    !sizeFilter || sizes.includes(sizeFilter.toLowerCase());
+const sizes = String(p.sizes || '')
+  .split(/[\/,،]/)
+  .map(x => x.trim().toLowerCase())
+  .filter(Boolean);
 
-  const matchesColor =
-    !colorFilter || colors.includes(colorFilter.toLowerCase());
+const colors = String(p.colors || '')
+  .split(/[\/,،]/)
+  .map(x => x.trim().toLowerCase())
+  .filter(Boolean);
 
+const matchesSize =
+  !sizeFilter || sizes.includes(sizeFilter.toLowerCase());
+
+const matchesColor =
+  !colorFilter || colors.includes(colorFilter.toLowerCase());
   return matchesCategory && matchesSearch &&
     matchesMinPrice && matchesMaxPrice &&
     matchesSize && matchesColor;
