@@ -827,7 +827,38 @@ const filtered = products.filter(p => {
       .toLowerCase()
       .includes(search.toLowerCase());
 
-  return matchesCategory && matchesSearch;
+  const price = Number(p.price || 0);
+
+  const matchesMinPrice =
+    minPrice === '' || price >= Number(minPrice);
+
+  const matchesMaxPrice =
+    maxPrice === '' || price <= Number(maxPrice);
+
+  const productSizes = String(p.sizes || '')
+    .split(/[\/,،]/)
+    .map(x => x.trim().toLowerCase())
+    .filter(Boolean);
+
+  const productColors = String(p.colors || '')
+    .split(/[\/,،]/)
+    .map(x => x.trim().toLowerCase())
+    .filter(Boolean);
+
+  const matchesSize =
+    !sizeFilter || productSizes.includes(sizeFilter.trim().toLowerCase());
+
+  const matchesColor =
+    !colorFilter || productColors.includes(colorFilter.trim().toLowerCase());
+
+  return (
+    matchesCategory &&
+    matchesSearch &&
+    matchesMinPrice &&
+    matchesMaxPrice &&
+    matchesSize &&
+    matchesColor
+  );
 });
   const total = cart.reduce((sum, item) => sum + Number(item.price || 0) * item.qty, 0);
 const shippingFee = getShippingFee(form.governorate);
