@@ -372,7 +372,7 @@ const [parentCategoryDraft, setParentCategoryDraft] = useState('');
   const notify = msg => setNotice(msg);
 
   const normalizeProduct = p => {
-  conproduct_variants || [];
+  const variants = p.product_variants || [];
   const media = (p.product_media || []).slice()
     .sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0));
 
