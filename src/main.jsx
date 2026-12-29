@@ -372,6 +372,7 @@ const [parentCategoryDraft, setParentCategoryDraft] = useState('');
   const notify = msg => setNotice(msg);
 
   const normalizeProduct = p => {
+  const normalizeProduct = p => {
   const variants = p.product_variants || [];
 
   const media = (p.product_media || []).slice()
@@ -390,8 +391,8 @@ const [parentCategoryDraft, setParentCategoryDraft] = useState('');
   return {
     ...p,
     category: p.categories?.name || p.category || 'منتجات',
-category_id: p.category_id || null,
-parent_category_id: p.categories?.parent_id || null,
+    category_id: p.category_id || null,
+    parent_category_id: p.categories?.parent_id || null,
     stock: variants.reduce((sum, v) => sum + Number(v.stock || 0), 0),
     sizes,
     colors: sizeChart.colors || p.colors || '',
