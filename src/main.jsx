@@ -1399,7 +1399,76 @@ const deleteOrder = async id => {
   selectedImages[p.id] || getProductImages(p)[0] || '';
   const enabledPayments = String(settings.payment_methods ?? defaultSettings.payment_methods).split(',').filter(Boolean);
   const draftEnabledPayments = String(draftSettings.payment_methods ?? defaultSettings.payment_methods).split(',').filter(Boolean);
+const loadProductReviews = async () => {
+  if (!sb) return;
 
+  const { data, error } = await sb
+    .from('product_reviews')
+    .select('id, product_id, rating, comment, created_at')
+    .eq('status', 'approved')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    console.error('تعذر تحميل التقييمات:', error);
+    return;
+  }
+
+  const grouped = {};
+
+  (data || []).forEach(review => {
+    if (!grouped[review.product_id]) {
+      grouped[review.product_id] = [];
+    }
+
+    grouped[review.product_id].push(review);
+  });
+
+  setProductReviews(grouped);
+};
+
+useEffect(() => {
+  loadProductReviews();
+}, []);
+
+const submitProductReview = async productId => {
+  const rating = Number(reviewRatings[productId]);
+  const comment = reviewComments[productId] || '';
+  const accessToken = customerProfile?.access_token;
+
+  if (!accessToken) {
+    alert('سجل دخولك أولاً لإضافة تقييم');
+    return;
+  }
+
+  if (!rating || rating < 1 || rating > 5) {
+    alert('اختر عدد النجوم أولاً');
+    return;
+  }
+
+  setReviewBusy(prev => ({ ...prev, [productId]: true }));
+
+  const { error } = await sb.rpc(
+    'submit_yakoot_product_review',
+    {
+      p_access_token: accessToken,
+      p_product_id: productId,
+      p_rating: rating,
+      p_comment: comment
+    }
+  );
+
+  setReviewBusy(prev => ({ ...prev, [productId]: false }));
+
+  if (error) {
+    alert(error.message || 'تعذر إرسال التقييم');
+    return;
+  }
+
+  alert('تم إرسال تقييمك بنجاح، وسيظهر بعد المراجعة');
+
+  setReviewRatings(prev => ({ ...prev, [productId]: '' }));
+  setReviewComments(prev => ({ ...prev, [productId]: '' }));
+};
   return <div className="app">
   {welcomeMessage && (
     <div className="welcome-toast">
