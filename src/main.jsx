@@ -1586,7 +1586,7 @@ const deleteOrder = async id => {
 
 
 <div className="category-icons">
-  {categories.filter(c => !c.parent_id).map(c => {
+  mainCategories.map(c => {
     const name = c.name.trim();
 
     const isMen = name.includes('رجالي');
