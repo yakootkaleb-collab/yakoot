@@ -1723,3 +1723,32 @@ body {
   border: 3px solid #d7b56d;
   box-shadow: 0 0 12px #d7b56d88;
 }
+.product-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  padding: 6px 12px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #d7b56d, #a98235);
+  color: #111;
+  font-size: 11px;
+  font-weight: 800;
+  box-shadow: 0 3px 10px #0005;
+}
+
+.product-badge.special {
+  background: #b3261e;
+  color: #fff;
+}
+
+.product-badge.bestseller {
+  background: #111;
+  color: #d7b56d;
+  border: 1px solid #d7b56d;
+}
+
+.product-badge.new {
+  background: linear-gradient(135deg, #d7b56d, #a98235);
+  color: #111;
+}
