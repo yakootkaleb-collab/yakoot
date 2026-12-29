@@ -1949,3 +1949,17 @@ body {
   min-height: 30px;
 }
 }
+.similar-products {
+  height: 5vh !important;
+  max-height: 5vh !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  box-sizing: border-box;
+  padding: 4px !important;
+  margin-top: 5px !important;
+}
+
+.similar-products h4 {
+  margin: 0 !important;
+  font-size: 12px !important;
+}
