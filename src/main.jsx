@@ -818,10 +818,15 @@ useEffect(() => {
 const filtered = products.filter(p => {
   if (p.is_active === false) return false;
 
+  const mainCategory = categories.find(
+    c => !c.parent_id && c.name === category
+  );
+
   const matchesCategory =
     category === 'الكل' ||
     p.category === category ||
-    (selectedCategory && p.parent_category_id === selectedCategory.id);
+    p.category_id === mainCategory?.id ||
+    p.parent_category_id === mainCategory?.id;
 
   const matchesSearch =
     `${p.name} ${p.category} ${p.description || ''}`
@@ -836,30 +841,25 @@ const filtered = products.filter(p => {
   const matchesMaxPrice =
     maxPrice === '' || price <= Number(maxPrice);
 
-  const productSizes = String(p.sizes || '')
+  const sizes = String(p.sizes || '')
     .split(/[\/,،]/)
     .map(x => x.trim().toLowerCase())
     .filter(Boolean);
 
-  const productColors = String(p.colors || '')
+  const colors = String(p.colors || '')
     .split(/[\/,،]/)
     .map(x => x.trim().toLowerCase())
     .filter(Boolean);
 
   const matchesSize =
-    !sizeFilter || productSizes.includes(sizeFilter.trim().toLowerCase());
+    !sizeFilter || sizes.includes(sizeFilter.toLowerCase());
 
   const matchesColor =
-    !colorFilter || productColors.includes(colorFilter.trim().toLowerCase());
+    !colorFilter || colors.includes(colorFilter.toLowerCase());
 
-  return (
-    matchesCategory &&
-    matchesSearch &&
-    matchesMinPrice &&
-    matchesMaxPrice &&
-    matchesSize &&
-    matchesColor
-  );
+  return matchesCategory && matchesSearch &&
+    matchesMinPrice && matchesMaxPrice &&
+    matchesSize && matchesColor;
 });
   const total = cart.reduce((sum, item) => sum + Number(item.price || 0) * item.qty, 0);
 const shippingFee = getShippingFee(form.governorate);
