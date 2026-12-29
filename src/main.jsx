@@ -1887,11 +1887,18 @@ const submitProductReview = async productId => {
       ) : (
         (productReviews[p.id] || []).map(review => (
           <div className="review-item" key={review.id}>
-            <div className="review-stars">
-              {'★'.repeat(review.rating)}
-              {'☆'.repeat(5 - review.rating)}
-            </div>
-            {review.comment && <p>{review.comment}</p>}
+            
+<div className="review-customer">
+  👤 {review.customer_name}
+</div>
+
+<div className="review-stars">
+  {'★'.repeat(review.rating)}
+  {'☆'.repeat(5 - review.rating)}
+</div>
+
+{review.comment && <p>{review.comment}</p>}
+
           </div>
         ))
       )}
