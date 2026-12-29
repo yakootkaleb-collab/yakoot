@@ -2518,7 +2518,7 @@ const submitProductReview = async productId => {
           <button className={adminTab === 'categories' ? 'sel' : ''} onClick={() => setAdminTab('categories')}><Tags size={16}/> الأقسام</button>
           <button className={adminTab === 'settings' ? 'sel' : ''} onClick={() => setAdminTab('settings')}><Settings size={16}/> إعدادات المتجر</button>
           <button
-  className={adminTab === 'reviews' ? 'active' : ''}
+  className={adminTab === 'reviews' ? 'sel' : ''}
   onClick={() => {
     setAdminTab('reviews');
     loadAdminReviews();
