@@ -1611,7 +1611,6 @@ const deleteOrder = async id => {
   })}
 </div>
 <div className="product-filters">
-<div className="product-filters">
 
   <select
     value={category}
