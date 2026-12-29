@@ -353,9 +353,17 @@ const [parentCategoryDraft, setParentCategoryDraft] = useState('');
   const [settings, setSettings] = useState(defaultSettings);
   const [draftSettings, setDraftSettings] = useState(defaultSettings);
   const emptyDraft = {
-    name: '', category: 'ترينجات', price: '', oldPrice: '', stock: '',
-    sizes: '', colors: '', description: '', isFeatured: false
-  };
+  name: '',
+  category: 'ترينجات',
+  price: '',
+  oldPrice: '',
+  stock: '',
+  sizes: '',
+  colors: '',
+  description: '',
+  isFeatured: false,
+  badge: ''
+};
   const [draft, setDraft] = useState(emptyDraft);
   const notify = msg => setNotice(msg);
 
