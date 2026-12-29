@@ -1872,6 +1872,64 @@ const submitProductReview = async productId => {
     {p.description?.trim()
       ? p.description
       : 'لا توجد تفاصيل إضافية لهذا المنتج.'}
+
+    <div className="product-reviews">
+      <h4>⭐ تقييمات العملاء</h4>
+
+      {(productReviews[p.id] || []).length === 0 ? (
+        <p>لا توجد تقييمات معتمدة حتى الآن.</p>
+      ) : (
+        (productReviews[p.id] || []).map(review => (
+          <div className="review-item" key={review.id}>
+            <div className="review-stars">
+              {'★'.repeat(review.rating)}
+              {'☆'.repeat(5 - review.rating)}
+            </div>
+            {review.comment && <p>{review.comment}</p>}
+          </div>
+        ))
+      )}
+
+      <div className="add-review">
+        <h4>أضف تقييمك للمنتج</h4>
+
+        <div className="review-stars">
+          {[1, 2, 3, 4, 5].map(star => (
+            <button
+              type="button"
+              key={star}
+              onClick={() =>
+                setReviewRatings(prev => ({
+                  ...prev,
+                  [p.id]: star
+                }))
+              }
+            >
+              {star <= (reviewRatings[p.id] || 0) ? '★' : '☆'}
+            </button>
+          ))}
+        </div>
+
+        <textarea
+          placeholder="اكتب تعليقك (اختياري)"
+          value={reviewComments[p.id] || ''}
+          onChange={e =>
+            setReviewComments(prev => ({
+              ...prev,
+              [p.id]: e.target.value
+            }))
+          }
+        />
+
+        <button
+          type="button"
+          disabled={reviewBusy[p.id]}
+          onClick={() => submitProductReview(p.id)}
+        >
+          {reviewBusy[p.id] ? 'جاري الإرسال...' : 'إرسال التقييم'}
+        </button>
+      </div>
+    </div>
   </div>
 )}
 
