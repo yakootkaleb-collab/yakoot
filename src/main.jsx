@@ -1399,14 +1399,13 @@ const deleteOrder = async id => {
   selectedImages[p.id] || getProductImages(p)[0] || '';
   const enabledPayments = String(settings.payment_methods ?? defaultSettings.payment_methods).split(',').filter(Boolean);
   const draftEnabledPayments = String(draftSettings.payment_methods ?? defaultSettings.payment_methods).split(',').filter(Boolean);
+
 const loadProductReviews = async () => {
   if (!sb) return;
 
-  const { data, error } = await sb
-    .from('product_reviews')
-    .select('id, product_id, rating, comment, created_at')
-    .eq('status', 'approved')
-    .order('created_at', { ascending: false });
+  const { data, error } = await sb.rpc(
+    'get_yakoot_product_reviews'
+  );
 
   if (error) {
     console.error('تعذر تحميل التقييمات:', error);
@@ -1420,7 +1419,13 @@ const loadProductReviews = async () => {
       grouped[review.product_id] = [];
     }
 
-    grouped[review.product_id].push(review);
+    grouped[review.product_id].push({
+      id: review.review_id,
+      rating: review.rating,
+      comment: review.comment,
+      customer_name: review.customer_name,
+      created_at: review.created_at
+    });
   });
 
   setProductReviews(grouped);
@@ -1429,6 +1434,7 @@ const loadProductReviews = async () => {
 useEffect(() => {
   loadProductReviews();
 }, []);
+
 
 const submitProductReview = async productId => {
   const rating = Number(reviewRatings[productId]);
