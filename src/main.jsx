@@ -1705,7 +1705,46 @@ const submitProductReview = async productId => {
     </div>
   </section>
 )}
+<section className="recommended-section">
+  <h2>مقترحة لك</h2>
 
+  <div className="recommended-list">
+    {products
+      .filter(p => p.is_active !== false)
+      .slice(0, 8)
+      .map(p => (
+        <div
+          className="recommended-item"
+          key={p.id}
+          onClick={() => {
+            setCategory('الكل');
+            setSearch('');
+            setMinPrice('');
+            setMaxPrice('');
+            setSizeFilter('');
+            setColorFilter('');
+            setExpandedDetails(prev => ({
+              ...prev,
+              [p.id]: true
+            }));
+            setTimeout(() => {
+              document.getElementById(`product-${p.id}`)
+                ?.scrollIntoView({
+                  behavior: 'smooth',
+                  block: 'center'
+                });
+            }, 300);
+          }}
+        >
+          {mainMedia(p) && (
+            <img src={mainMedia(p)} alt={p.name}/>
+          )}
+          <h4>{p.name}</h4>
+          <strong>{money(p.price)}</strong>
+        </div>
+      ))}
+  </div>
+</section>
 <section id="catalog" className="catalog">
         <div className="section-head"><div><small>OUR PRODUCTS</small><h2>تسوق المنتجات</h2></div>
           <div className="search"><Search size={17}/><input placeholder="ابحث عن منتج..." value={search} onChange={e => setSearch(e.target.value)}/></div>
