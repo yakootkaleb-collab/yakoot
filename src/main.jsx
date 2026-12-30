@@ -1010,7 +1010,9 @@ const changeQty = (cartKey, amount) => {
         old_price: Number(draft.oldPrice || 0),
         discount_percent: draft.oldPrice && Number(draft.oldPrice) > Number(draft.price)
           ? Math.round((Number(draft.oldPrice) - Number(draft.price)) / Number(draft.oldPrice) * 100) : 0,
-        is_featured: !!draft.isFeatured, is_active: true,
+        is_featured: !!draft.isFeatured,
+is_recommended: !!draft.isRecommended,
+is_active: true,
         size_chart: { sizes: draft.sizes, colors: draft.colors },
 badge: draft.badge || ''
       };
