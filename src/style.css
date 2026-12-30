@@ -1903,62 +1903,59 @@ body {
   font-weight: bold;
   margin-bottom: 5px;
 }
-/* تصغير قسم المنتجات المشابهة */
+/* المنتجات المشابهة - صور مصغرة */
 .similar-products {
-  margin-top: 10px !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  margin-top: 8px !important;
   padding: 8px !important;
-  border-radius: 9px;
+  background: #111;
+  border: 1px solid #b99745;
+  border-radius: 10px;
 }
 
 .similar-products h4 {
+  color: #d4af37;
   font-size: 14px !important;
-  margin-bottom: 8px !important;
+  margin: 0 0 8px !important;
 }
 
 .similar-products-list {
   display: grid !important;
   grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  gap: 6px !important;
+  gap: 7px !important;
 }
 
 .similar-product {
+  min-width: 0;
   padding: 5px !important;
-  gap: 5px !important;
-  border-radius: 7px;
+  gap: 4px !important;
+  text-align: center;
+  align-items: center;
 }
 
 .similar-product img,
 .similar-product .image-placeholder {
+  width: 55px !important;
+  height: 55px !important;
+  max-height: 55px !important;
   aspect-ratio: 1 / 1;
-  max-height: 65px;
   object-fit: contain;
+  border-radius: 6px;
 }
 
 .similar-product b {
-  font-size: 11px !important;
+  font-size: 10px !important;
   line-height: 1.3;
 }
 
 .similar-product strong {
-  font-size: 12px !important;
+  font-size: 11px !important;
 }
 
 .similar-product button {
-  padding: 5px !important;
-  font-size: 10px !important;
-  min-height: 30px;
-}
-.similar-products {
-  height: 5vh !important;
-  max-height: 5vh !important;
-  min-height: 0 !important;
-  overflow: hidden !important;
-  box-sizing: border-box;
+  min-height: 25px !important;
   padding: 4px !important;
-  margin-top: 5px !important;
-}
-
-.similar-products h4 {
-  margin: 0 !important;
-  font-size: 12px !important;
+  font-size: 10px !important;
 }
