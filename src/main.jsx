@@ -372,7 +372,8 @@ const [parentCategoryDraft, setParentCategoryDraft] = useState('');
   colors: '',
   description: '',
   isFeatured: false,
-  badge: ''
+isRecommended: false,
+badge: ''
 };
   const [draft, setDraft] = useState(emptyDraft);
   const notify = msg => setNotice(msg);
