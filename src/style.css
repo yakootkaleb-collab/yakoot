@@ -401,7 +401,7 @@ nav em {
   border-radius: 9px;
   color: #555;
   line-height: 1.8;
-  font-size: 60%;
+  font-size: 12px !important;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
