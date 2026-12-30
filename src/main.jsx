@@ -1058,6 +1058,7 @@ badge: draft.badge || ''
       oldPrice: p.oldPrice || p.old_price || '', stock: p.stock || 0,
       sizes: p.sizes || '', colors: p.colors || '', description: p.description || '',
       isFeatured: !!p.is_featured,
+isRecommended: !!p.is_recommended,
 badge: p.badge || ''
     });
     setMediaFiles([]);
