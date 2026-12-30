@@ -1625,8 +1625,10 @@ body {
 
 .gallery-description p {
   color: #ddd;
-  line-height: 1.8;
-  font-size: 12px !important;
+  line-height: 1.5;
+  font-size: 10px !important;
+  margin: 0;
+  white-space: pre-wrap;
 }
   margin: 0;
   white-space: pre-wrap;
