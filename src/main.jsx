@@ -2604,6 +2604,14 @@ const submitProductReview = async productId => {
                 : <small>اختر ملفات جديدة لإضافتها إلى ملفات المنتج الحالية. الحد الأقصى للصورة 15MB والفيديو 80MB.</small>}
               </div>
               <label className="check-row full"><input type="checkbox" checked={draft.isFeatured} onChange={e => setDraft({ ...draft, isFeatured: e.target.checked })}/> منتج مميز</label>
+              <label className="check-row full">
+  <input
+    type="checkbox"
+    checked={draft.isRecommended}
+    onChange={e => setDraft({ ...draft, isRecommended: e.target.checked })}
+  />
+  إظهار في قسم مقترحة لك
+</label>
             </div>
             <div className="form-actions"><button className="gold" type="submit" disabled={busy}><Plus size={16}/>{busy ? 'جارٍ الحفظ...' : editing ? 'حفظ التعديل' : 'حفظ المنتج'}</button>
               {editing && <button type="button" className="outline" onClick={() => { setEditing(null); setDraft(emptyDraft); setMediaFiles([]); }}>إلغاء</button>}
