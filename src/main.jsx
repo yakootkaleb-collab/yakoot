@@ -1714,8 +1714,8 @@ const submitProductReview = async productId => {
 
   <div className="recommended-list">
     {products
-      .filter(p => p.is_active !== false)
-      .slice(0, 8)
+      .filter(p => p.is_active !== false && p.is_recommended === true)
+.slice(0, 8)
       .map(p => (
         <div
           className="recommended-item"
