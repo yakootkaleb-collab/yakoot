@@ -73,8 +73,8 @@ const defaultSettings = {
   instapay: '',
   bank_details: '',
   shipping_fee: '0',
-  payment_methods: 'cash_on_delivery,vodafone_cash,instapay,bank_transfer'
-  intro_video_url: ''
+  payment_methods: 'cash_on_delivery,vodafone_cash,instapay,bank_transfer',
+intro_video_url: ''
 };
 const getShippingFee = governorate => {
   const name = String(governorate || '')
