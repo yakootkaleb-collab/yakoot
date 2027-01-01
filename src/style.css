@@ -1952,3 +1952,46 @@ body {
   color: #a88a36;
   font-size: 14px;
 }
+.intro-video-section {
+  direction: rtl;
+  margin: 20px 0;
+  padding: 18px 12px;
+  background: #111;
+  color: #fff;
+  text-align: center;
+  border-top: 2px solid #d4af37;
+  border-bottom: 2px solid #d4af37;
+}
+
+.intro-video-heading small {
+  color: #d4af37;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.intro-video-heading h2 {
+  font-size: 21px;
+  margin: 10px 0;
+}
+
+.intro-video-heading p {
+  color: #ccc;
+  font-size: 13px;
+}
+
+.intro-video-frame {
+  width: 100%;
+  max-width: 750px;
+  margin: 15px auto 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #000;
+}
+
+.intro-video-frame video {
+  display: block;
+  width: 100%;
+  max-height: 430px;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
