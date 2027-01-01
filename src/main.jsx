@@ -1709,6 +1709,23 @@ const submitProductReview = async productId => {
     </div>
   </section>
 )}
+  {settings.intro_video_url && (
+  <section className="intro-video-section">
+    <div className="intro-video-heading">
+      <small>DISCOVER YAKOOT</small>
+      <h2>اكتشف مميزات YAKOOT STORE</h2>
+      <p>كل اللي تحتاج تعرفه عن تجربة التسوق في ياقوت ستور.</p>
+    </div>
+    <div className="intro-video-frame">
+      <video
+        controls
+        playsInline
+        preload="metadata"
+        src={settings.intro_video_url}
+      />
+    </div>
+  </section>
+)}
 <section className="recommended-section">
   <h2>مقترحة لك</h2>
 
