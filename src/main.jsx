@@ -2901,6 +2901,16 @@ const submitProductReview = async productId => {
             <input placeholder="رقم واتساب (بالكود الدولي)" value={draftSettings.whatsapp || ''} onChange={e => setDraftSettings({ ...draftSettings, whatsapp: e.target.value })}/>
             <input placeholder="اسم حساب إنستجرام" value={draftSettings.instagram || ''} onChange={e => setDraftSettings({ ...draftSettings, instagram: e.target.value })}/>
             <input placeholder="رابط إنستجرام" value={draftSettings.instagram_url || ''} onChange={e => setDraftSettings({ ...draftSettings, instagram_url: e.target.value })}/>
+            <input
+  className="full"
+  type="url"
+  placeholder="رابط فيديو تعريف المتجر (MP4)"
+  value={draftSettings.intro_video_url || ''}
+  onChange={e => setDraftSettings({
+    ...draftSettings,
+    intro_video_url: e.target.value
+  })}
+/>
             <input placeholder="رقم فودافون كاش" value={draftSettings.vodafone_cash || ''} onChange={e => setDraftSettings({ ...draftSettings, vodafone_cash: e.target.value })}/>
             <input placeholder="بيانات InstaPay" value={draftSettings.instapay || ''} onChange={e => setDraftSettings({ ...draftSettings, instapay: e.target.value })}/>
             <input type="number" min="0" placeholder="مصاريف الشحن" value={draftSettings.shipping_fee || '0'} onChange={e => setDraftSettings({ ...draftSettings, shipping_fee: e.target.value })}/>
