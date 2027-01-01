@@ -1718,12 +1718,15 @@ const submitProductReview = async productId => {
       <p>كل اللي تحتاج تعرفه عن تجربة التسوق في ياقوت ستور.</p>
     </div>
     <div className="intro-video-frame">
-      <video
-        controls
-        playsInline
-        preload="metadata"
-        src={settings.intro_video_url}
-      />
+      <iframe
+  src={settings.intro_video_url}
+  title="YAKOOT STORE Introduction"
+  width="100%"
+  height="430"
+  style={{ border: 0 }}
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+/>
     </div>
   </section>
 )}
