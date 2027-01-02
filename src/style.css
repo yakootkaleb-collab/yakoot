@@ -1630,12 +1630,9 @@ body {
   margin: 0;
   white-space: pre-wrap;
 }
-  margin: 0;
-  white-space: pre-wrap;
-}
-
+  
 .gallery-image-area {
-  display: flex;
+ display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
